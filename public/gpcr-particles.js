@@ -64,7 +64,7 @@ export function initParticleHero(hero) {
     for (var i = b.p.length / 7; i < N; i++) {
       var d = sph(),
         r = 0.9 + R() * 1.1;
-      b.add(d[0] * r * 1.35, d[1] * r * 0.9, d[2] * r, 4, 0.8, 0.26);
+      b.add(d[0] * r * 1.35, d[1] * r * 0.9, d[2] * r, 5, 0.8, 0.26);
     }
     var idx = new Uint32Array(N),
       k,
@@ -127,7 +127,7 @@ export function initParticleHero(hero) {
           p[0] + j(0.03),
           p[1] + j(0.03),
           p[2] + j(0.03),
-          k ? 0 : 1,
+          k ? 0 : 3,
           1.4,
           0.95,
         );
@@ -146,7 +146,7 @@ export function initParticleHero(hero) {
             p[0] + (q[0] - p[0]) * u,
             p[1] + (q[1] - p[1]) * u,
             p[2] + (q[2] - p[2]) * u,
-            2,
+            1,
             2,
             1,
           );
@@ -272,7 +272,7 @@ export function initParticleHero(hero) {
           0.03 * sin(x * 3) * cos(z * 2.5) +
           j(0.024),
         z,
-        4,
+        5,
         1,
         0.5,
       );
@@ -431,7 +431,7 @@ export function initParticleHero(hero) {
     A.forEach(function (a) {
       var het = a[2] !== "C",
         rad = het ? 0.07 : 0.05,
-        tone = a[2] === "O" ? 2 : a[2] === "N" ? 0 : 3;
+        tone = a[2] === "O" ? 1 : a[2] === "N" ? 0 : 3;
       for (k = per; k--;) {
         var d = sph(),
           q = rad * Math.pow(R(), 0.3);
@@ -556,7 +556,7 @@ export function initParticleHero(hero) {
 
   var LV = 8,
     col = [],
-    labelCol = "#17171a",
+    labelCol = "#1d1d1d",
     labelFont = '"IBM Plex Mono",ui-monospace,monospace';
   var solid = true;
   function hex(value) {
@@ -568,17 +568,23 @@ export function initParticleHero(hero) {
   }
   function readColors() {
     const style = getComputedStyle(hero);
-    const tokens = ["--green", "--yellow", "--red", "--blue", "--ink-2"];
-    const fallback = ["#178553", "#f6c51b", "#d92d1c", "#1e4fc2", "#6a6a70"];
-    tokens.forEach(function (token, tone) {
-      const rgb = hex(style.getPropertyValue(token) || fallback[tone]);
+    const tones = [
+      ["--ku-blue-400", "#103f65"],
+      ["--ku-red", "#901a1e"],
+      ["--ku-green-300", "#446c5a"],
+      ["--ku-teal-300", "#2a7481"],
+      ["--ink-2", "#666666"],
+      ["--ku-green-200", "#b0cabe"],
+    ];
+    tones.forEach(function ([token, fallback], tone) {
+      const rgb = hex(style.getPropertyValue(token) || fallback);
       col[tone] = Array.from(
         { length: LV },
         (_, level) =>
           "rgba(" + rgb.join(",") + "," + (level / (LV - 1)).toFixed(3) + ")",
       );
     });
-    labelCol = style.getPropertyValue("--ink").trim() || "#17171a";
+    labelCol = style.getPropertyValue("--ink").trim() || "#1d1d1d";
     labelFont = style.getPropertyValue("--f-mono").trim() || labelFont;
   }
   function resize() {
@@ -588,7 +594,7 @@ export function initParticleHero(hero) {
     W = cv.width = Math.round(bounds.width * DPR);
     H = cv.height = Math.round(bounds.height * DPR);
     cx = W * 0.5;
-    cy = H * (cur === 1 ? 0.51 : 0.47);
+    cy = H * (cur === 1 ? 0.55 : 0.47);
     U = sceneScale();
     readColors();
     solid = true;
@@ -598,13 +604,13 @@ export function initParticleHero(hero) {
   }
   function sceneScale() {
     return cur === 1
-      ? Math.min(W * 0.43, H * 0.45)
+      ? Math.min(W * 0.48, H * 0.45)
       : Math.min(W * 0.36, H * 0.39);
   }
   /* ---------- render ---------- */
   function draw(advance, snap) {
     const targetScale = sceneScale();
-    const targetCenter = H * (cur === 1 ? 0.51 : 0.47);
+    const targetCenter = H * (cur === 1 ? 0.55 : 0.47);
     if (advance) {
       U += (targetScale - U) * 0.08;
       cy += (targetCenter - cy) * 0.08;
@@ -702,7 +708,7 @@ export function initParticleHero(hero) {
       var al = sh.al[i] * (0.35 + 0.65 * clamp(0.5 - z2 * 0.45)) + bst * 0.6;
       var lv = (Math.min(1, al) * (LV - 1) + 0.5) | 0;
       if (!lv) continue;
-      var c = col[sh.tone[i]][lv];
+      var c = col[cur === 1 && sh.role[i] ? 1 : sh.tone[i]][lv];
       if (c !== last) {
         ctx.fillStyle = c;
         last = c;

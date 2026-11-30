@@ -61,32 +61,29 @@ export const joinOptions = [
 export const GROUP_PAGE =
   "https://drug.ku.dk/research-sections/pharmaceutical-informatics/pharmacoinformatics/";
 
-// The four scales a receptor variant is followed through, from residue to
-// patient. `example` names concrete work at that scale.
-export const scales = [
+export const researchLines = [
   {
-    name: "in silico",
+    title: "Pharmacogenomics and personalised medicine",
+    text: "Two people can carry different versions of the same drug target. We study which GPCR variants change receptor function and how those differences relate to human health.",
+    icon: "variant",
     color: "b",
-    text: "Predict how a variant changes drug response.",
-    example:
-      "Structure prediction and co-evolution, also to find peptide–receptor pairs across species.",
+    link: "GIP receptor variants and metabolic traits",
+    href: "https://doi.org/10.1038/s42255-024-01061-4",
   },
   {
-    name: "in vitro",
-    color: "r",
-    text: "Measure that change in cells.",
-    example: "Binding, selectivity and signalling assays with approved drugs.",
-  },
-  {
-    name: "in human",
+    title: "Peptide–receptor pairs across species",
+    text: "Which receptor recognises a peptide from another species? We look for sequences that evolved together and model how the peptide fits into the receptor.",
+    icon: "peptide",
     color: "y",
-    text: "Link variants to disease and to changes in therapy.",
-    example: "Missense variants in UK Biobank and the Danish registries.",
+    link: "Predicting peptide binding to GPCRs",
+    href: "https://doi.org/10.1093/bib/bbaf186",
   },
   {
-    name: "in field",
-    color: "g",
-    text: "Make it a shared resource for personalised medicine.",
-    example: "A public platform that phenotypes GPCR variants.",
+    title: "Molecular pharmacology of GPCRs",
+    text: "A ligand can activate several signalling pathways through the same receptor. We measure G protein activation and β-arrestin recruitment to see how ligands and receptor variants change the response.",
+    icon: "signalling",
+    color: "r",
+    link: "Mapping GPCR–G protein coupling",
+    href: "https://doi.org/10.7554/eLife.74107",
   },
-] satisfies { name: string; color: Primary; text: string; example: string }[];
+] as const;

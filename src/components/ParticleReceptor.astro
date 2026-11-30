@@ -38,11 +38,11 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
 
 <style>
   .particle-hero {
-    width: min(650px, 100%);
+    width: 100%;
   }
   .particle-stage {
     position: relative;
-    aspect-ratio: 1.15;
+    aspect-ratio: 1.4;
     /* A circular glow that fades out fully before the edge of the box, so no
        rectangle shows against the halftone dots. */
     background: radial-gradient(
@@ -74,15 +74,10 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     visibility: hidden;
     touch-action: pan-y;
     cursor: crosshair;
-    /* Fade stray particles out in a circle, so none stop at a straight edge. */
-    -webkit-mask-image: radial-gradient(
-      circle closest-side,
-      #000 72%,
-      transparent 100%
-    );
+    /* Feather only the perimeter; keep the ligand and scene labels legible. */
     mask-image: radial-gradient(
-      circle closest-side,
-      #000 72%,
+      ellipse farthest-side,
+      #000 89%,
       transparent 100%
     );
   }
@@ -91,7 +86,7 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     justify-content: center;
     align-items: center;
     gap: 7px;
-    margin: 4px auto 0;
+    margin: 8px auto 0;
   }
   [data-ready="true"] canvas {
     visibility: visible;
@@ -110,11 +105,12 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     background: var(--white);
   }
   .particle-controls button {
-    padding: 9px 10px;
+    min-height: 44px;
+    padding: 10px 14px;
     border: 0;
     color: var(--ink);
     background: var(--white);
-    font: 500 11px/1.15 var(--f-mono);
+    font: 500 12px/1.15 var(--f-mono);
     cursor: pointer;
   }
   .scene-switch button + button {
@@ -135,7 +131,7 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     display: grid;
     place-items: center;
     align-self: stretch;
-    min-width: 31px;
+    min-width: 44px;
     border: 1.5px solid var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
   }
@@ -151,25 +147,36 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     border-width: 5px 0 5px 8px;
     border-left-color: currentColor;
   }
-  @media (min-width: 1201px) {
-    .particle-hero {
-      width: min(650px, 55%);
+  @media (max-width: 700px) {
+    .particle-stage {
+      aspect-ratio: 1.05;
     }
   }
   @media (max-width: 520px) {
     .particle-stage {
-      aspect-ratio: 1.05;
+      aspect-ratio: 0.85;
     }
     .particle-controls {
       gap: 5px;
     }
     .particle-controls button {
-      padding: 9px 5px;
-      font-size: 10px;
+      padding-inline: 6px;
+      font-size: 11px;
     }
+  }
+  @media (max-width: 390px) {
     .scene-switch {
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .scene-switch button:nth-child(odd) {
+      border-left: 0;
+    }
+    .scene-switch button:nth-child(n + 3) {
+      border-top: 1px solid var(--ink);
+    }
+    .particle-controls [data-particle-pause] {
+      align-self: center;
     }
   }
 </style>

@@ -1,0 +1,88 @@
+---
+import ResearchIcon from "./ResearchIcon.astro";
+import { researchLines } from "../data/site";
+---
+
+<section
+  class="wrap lines"
+  id="three-lines"
+  aria-labelledby="three-lines-title"
+>
+  <div class="head" id="research">
+    <h2 id="three-lines-title">Three Lines Of Work</h2>
+  </div>
+  <div class="line-list">
+    {researchLines.map((line) => (
+      <article class={line.color}>
+        <div class="illustration dots">
+          <ResearchIcon kind={line.icon} />
+        </div>
+        <h3>{line.title}</h3>
+        <p>{line.text}</p>
+        <a href={line.href}>
+          {line.link} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .lines {
+    padding-top: clamp(64px, 8vw, 112px);
+  }
+  .line-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .illustration {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 6/5;
+    overflow: hidden;
+    background: var(--shade);
+  }
+  .b {
+    --shade: var(--ku-blue-200);
+  }
+  .y {
+    --shade: var(--ku-teal-200);
+  }
+  .r {
+    --shade: var(--ku-red-200);
+  }
+  .illustration :global(.research-icon) {
+    width: 78%;
+    max-height: 82%;
+    filter: drop-shadow(3px 5px 0 rgb(29 29 29 / 0.1));
+  }
+  h3 {
+    max-width: 23ch;
+  }
+  p {
+    max-width: 44ch;
+  }
+  a {
+    margin-top: auto;
+    padding-top: 8px;
+    text-underline-offset: 0.18em;
+  }
+  @media (max-width: 760px) {
+    .line-list {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    p {
+      max-width: none;
+    }
+  }
+</style>

@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 34">
-  <rect x="1" y="3" width="4.5" height="28" rx="2.25" fill="#1E4FC2" transform="rotate(-8 3.25 17)"/>
-  <rect x="7.3" y="3" width="4.5" height="28" rx="2.25" fill="#F6C51B" transform="rotate(6 9.55 17)"/>
-  <rect x="13.6" y="3" width="4.5" height="28" rx="2.25" fill="#D92D1C" transform="rotate(-4 15.85 17)"/>
-  <rect x="19.9" y="3" width="4.5" height="28" rx="2.25" fill="#178553" transform="rotate(9 22.15 17)"/>
-  <rect x="26.2" y="3" width="4.5" height="28" rx="2.25" fill="#1E4FC2" transform="rotate(-6 28.45 17)"/>
-  <rect x="32.5" y="3" width="4.5" height="28" rx="2.25" fill="#D92D1C" transform="rotate(4 34.75 17)"/>
-  <rect x="38.8" y="3" width="4.5" height="28" rx="2.25" fill="#F6C51B" transform="rotate(-10 41.05 17)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Hauser Group — Sevenfold with outlined ligand</title>
+  <defs>
+    <path id="helix" d="M27.5 5.2c3.3-1 7.7-.8 11 .5 2.1.9 2.7 2.7 1.5 4.7l-6.2 10.2c-1.1 1.9-2.5 2.4-4.4 1.8l-3.2-1c-2.3-.7-3.3-2.4-3-4.4l1.1-8.4c.3-1.8 1.2-2.8 3.2-3.4Z"/>
+    <g id="receptor">
+      <use href="#helix" fill="#901A1E"/>
+      <use href="#helix" transform="rotate(51.43 32 32)" fill="#2A7481"/>
+      <use href="#helix" transform="rotate(102.86 32 32)" fill="#C73028"/>
+      <use href="#helix" transform="rotate(154.29 32 32)" fill="#1D1D1D"/>
+      <use href="#helix" transform="rotate(205.71 32 32)" fill="#446C5A"/>
+      <use href="#helix" transform="rotate(257.14 32 32)" fill="#666666"/>
+      <use href="#helix" transform="rotate(308.57 32 32)" fill="#2C6694"/>
+    </g>
+  </defs>
+  <use href="#receptor"/>
+  <circle cx="32" cy="32" r="4" fill="none" stroke="#901A1E" stroke-width="2"/>
 </svg>

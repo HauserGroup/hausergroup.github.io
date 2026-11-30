@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { groupEmail } from "../data/contact";
 import { profiles } from "../data/profiles";
 import { publicationSections } from "../data/publications";
-import { GROUP_PAGE, joinOptions, scales } from "../data/site";
+import { GROUP_PAGE, joinOptions, researchLines } from "../data/site";
 import { DEFAULT_DESCRIPTION } from "../data/structuredData";
 
 export const GET: APIRoute = ({ site }) => {
@@ -24,14 +24,17 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "The Hauser Group (Pharmacoinformatics) is led by Associate Professor Alexander Sebastian Hauser at the Department of Drug Design and Pharmacology, University of Copenhagen (Universitetsparken 2, 2100 Copenhagen, Denmark).",
     "",
-    "## Research scales",
+    "## Three lines of work",
     "",
-    ...scales.map((s) => `- **${s.name}:** ${s.text} ${s.example}`),
+    ...researchLines.map(
+      (line) =>
+        `- **${line.title}:** ${line.text} [${line.link}](${line.href})`,
+    ),
     "",
     "## Key pages",
     "",
-    `- [Home](${url("/")}) — Overview, research scales, recent papers, software and team`,
-    `- [About](${url("/about/")}) — Mission and four-scale research approach`,
+    `- [Home](${url("/")}) — Overview, research themes, recent papers, software and team`,
+    `- [About](${url("/about/")}) — Mission and three lines of research`,
     `- [Publications](${url("/publications/")}) — Peer-reviewed papers and preprints with DOIs`,
     `- [Software](${url("/software/")}) — Open-source tools (CurveBook, scikit-opls)`,
     `- [People](${url("/people/")}) — Current researchers, fellows and students`,
