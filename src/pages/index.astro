@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import ParticleReceptor from "../components/ParticleReceptor.astro";
 import Statement from "../components/Statement.astro";
-import Scales from "../components/Scales.astro";
+import ResearchLines from "../components/ResearchLines.astro";
 import Software from "../components/Software.astro";
 import LatestPapers from "../components/LatestPapers.astro";
 import PeopleSection from "../components/PeopleSection.astro";
@@ -17,24 +17,20 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     <div class="sky dots b cut-bottom">
       <div class="sim">
         <ParticleReceptor />
-        <p class="sticker">
-          <i class="tape" aria-hidden="true"></i>
-          <b>34%</b>
-          of approved drugs act on a G protein-coupled receptor.
-        </p>
       </div>
-      <h1>Every Genome Reads The Same Drug Differently</h1>
+      <h1>What shapes a receptor’s response?</h1>
       <p class="hero-lead">
-        At the University of Copenhagen we combine genomics, structural biology,
-        pharmacology and health-care data to learn how human genetic variation
-        changes the way receptors respond to drugs.
+        At the University of Copenhagen, we study G protein-coupled receptors.
+        We map peptide–receptor pairs across species, measure the signals they
+        trigger in cells, and investigate how genetic differences affect drug
+        response.
       </p>
     </div>
   </section>
 
   <Statement />
 
-  <Scales />
+  <ResearchLines />
 
   <LatestPapers />
 

@@ -5,20 +5,38 @@
   small software windows.
 */
 :root {
-  --white: #ffffff;
-  --bg: #fbfbf9;
-  --ink: #17171a;
-  --ink-2: #6a6a70;
-  --line: #e3e2de;
-  --blue: #1e4fc2;
-  --red: #d92d1c;
-  --yellow: #f6c51b;
-  --green: #178553;
-  --blue-t: #e5ecfb;
-  --red-t: #fbe7e3;
-  --yellow-t: #fdf4d2;
-  --green-t: #e1f1e8;
-  --yellow-text: #b58a00;
+  /* University of Copenhagen digital colour palette. */
+  --ku-red: #901a1e;
+  --ku-red-100: #f4e9ea;
+  --ku-red-200: #edcfd4;
+  --ku-red-300: #c73028;
+  --ku-red-400: #a5000c;
+  --ku-blue-100: #f0f4f7;
+  --ku-blue-200: #afcde3;
+  --ku-blue-300: #2c6694;
+  --ku-blue-400: #103f65;
+  --ku-teal-100: #e2eef1;
+  --ku-teal-200: #b7d7de;
+  --ku-teal-300: #2a7481;
+  --ku-teal-400: #0e5969;
+  --ku-green-100: #e9f0ed;
+  --ku-green-200: #b0cabe;
+  --ku-green-300: #446c5a;
+  --ku-green-400: #244c3a;
+  --white: #fff;
+  --bg: var(--white);
+  --ink: #1d1d1d;
+  --ink-2: #666;
+  --line: var(--ku-green-200);
+  --blue: var(--ku-blue-300);
+  --red: var(--ku-red-400);
+  --yellow: var(--ku-teal-400);
+  --green: var(--ku-green-400);
+  --blue-t: var(--ku-blue-100);
+  --red-t: var(--ku-red-100);
+  --yellow-t: var(--ku-teal-100);
+  --green-t: var(--ku-green-100);
+  --yellow-text: var(--ku-teal-400);
   --f-sans:
     "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-display:
@@ -103,7 +121,7 @@ code {
   color: var(--ink-2);
 }
 .cap.accent {
-  color: var(--red);
+  color: var(--ku-green-300);
 }
 
 /* Halftone field: the stud grid, fading upward. */
@@ -201,7 +219,7 @@ code {
 
 /* Buttons: hard-shadow bricks that seat when pressed. */
 .btn {
-  --c: var(--blue);
+  --c: var(--ku-green-400);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -227,6 +245,7 @@ code {
   font-weight: 500;
 }
 .btn.y {
+  --c: var(--ku-teal-200);
   --fg: var(--ink);
 }
 .btn.lg {
@@ -235,6 +254,9 @@ code {
 }
 
 /* Header and footer. */
+.top .btn {
+  --c: var(--ku-red);
+}
 .top {
   display: flex;
   justify-content: space-between;
@@ -374,36 +396,32 @@ code {
   );
 }
 
-/* A strip of tape, used on the post-it. */
-.tape {
-  position: absolute;
-  width: 76px;
-  height: 24px;
-  background: rgb(255 255 255 / 0.55);
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
-  pointer-events: none;
-}
-
-/* Hero: the receptor animation, with one post-it stuck to its corner. */
+/* Hero animation and introductory text. */
 .hero {
   padding-block: 8px 0;
 }
 .sky {
-  padding: 56px 32px 72px;
+  padding: 16px 32px 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 32px;
 }
 .sim {
-  position: relative;
-  width: min(650px, 100%);
+  width: min(1020px, 100%);
 }
-.hero .sim .particle-hero {
-  width: 100%;
+.sky.dots {
+  background: linear-gradient(
+    120deg,
+    var(--ku-blue-200),
+    var(--ku-blue-100) 44%,
+    var(--ku-teal-100) 72%,
+    var(--ku-green-200)
+  );
 }
 /* In the hero the dots sit behind the animation and fade out toward the text. */
 .sky.dots::before {
+  opacity: 0.22;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
@@ -417,34 +435,8 @@ code {
     transparent 70%
   );
 }
-.sticker {
-  position: absolute;
-  z-index: 2;
-  top: -34px;
-  right: -52px;
-  width: 172px;
-  padding: 18px 16px 14px;
-  background: var(--yellow);
-  color: var(--ink);
-  font: 500 14px/1.3 var(--f-sans);
-  transform: rotate(6deg);
-  box-shadow:
-    0 2px 0 rgb(0 0 0 / 0.08),
-    0 10px 18px rgb(0 0 0 / 0.14);
-}
-.sticker b {
-  display: block;
-  font: 500 54px/0.9 var(--f-display);
-  font-variation-settings: "SHRP" 100;
-  letter-spacing: -0.05em;
-  padding-bottom: 6px;
-}
-.sticker .tape {
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-5deg);
-}
 .sky h1 {
+  color: var(--ku-blue-400);
   text-align: center;
   max-width: 13ch;
 }
@@ -541,7 +533,7 @@ code {
 }
 .tool {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-columns: 144px minmax(0, 1fr);
   gap: 22px;
   align-items: start;
   padding-top: 22px;
@@ -642,7 +634,7 @@ code {
 
 @media (max-width: 1000px) {
   .sky {
-    padding: 40px 18px 64px;
+    padding: 12px 18px 64px;
   }
   .tools {
     grid-template-columns: minmax(0, 1fr);
@@ -675,18 +667,15 @@ code {
     padding: 48px 18px 24px;
     min-height: 0;
   }
-  .sticker {
-    top: -40px;
-    right: -6px;
-    width: 140px;
-    padding: 14px 12px 12px;
-    font-size: 13px;
+  .sky {
+    padding: 8px 0 56px;
   }
-  .sticker b {
-    font-size: 40px;
+  .sky h1,
+  .hero-lead {
+    padding-inline: 14px;
   }
   .tool {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 100px minmax(0, 1fr);
     gap: 16px;
   }
 }
