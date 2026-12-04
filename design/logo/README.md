@@ -19,8 +19,13 @@ minimum size and usage) is in [SPEC.md](SPEC.md).
 - `build_mark.py`: the geometry, the design rules it follows, the corner radii
   and the colours. Run `python3 design/logo/build_mark.py` to rebuild the files
   (needs `~/.local/bin/vectorcraft-cli`). It also prints balance measurements.
-- `explorations/`: studies kept for reference. `outline-options.png` shows the
-  six outline styles; the canonical style is F.
+- `explorations/`: studies kept for reference, in the order they were made:
+  - `ku-colour-options.png`: six ways to colour the mark from the KU palette.
+  - `two-tone-pairs.png`: six clashing h/g pairs of KU colours, with a
+    greyscale check.
+  - `colour-theory.png`: calmer pairs built in OKLCH, including teal and coral.
+  - `coral-alignment.png`: the coral stepped toward KU red.
+  - `outline-options.png`: six outline styles; the canonical style is F.
 
 ## Colour
 
