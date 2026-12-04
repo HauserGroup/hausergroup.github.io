@@ -194,6 +194,7 @@ rotated. No caption: they name no receptor, so they make no claim.
 | Header, footer, page head | `src/layouts/Base.astro`        |
 | Sections and software     | `src/pages/index.astro`         |
 | Logo or receptor drawing  | `src/components/`               |
+| Proposed hg logo mark     | `design/logo/` (see `SPEC.md`)  |
 
 ## Open questions
 

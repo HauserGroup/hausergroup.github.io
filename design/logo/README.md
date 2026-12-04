@@ -4,6 +4,9 @@ A logo mark that spells "hg" with four transmembrane helices. The g's tail is a
 flat helix, like helix 8 of a GPCR. The site does not use it yet: the header and
 favicon still use `public/favicon.svg`.
 
+The full specification (grid, shapes, corner radii, colours, clear space,
+minimum size and usage) is in [SPEC.md](SPEC.md).
+
 - `hg-mark-colour.svg`, `hg-mark-colour.png`: the mark in colour on transparent.
   The h is KU Teal 400 `#0E5969`; the g is coral `#CF7855`.
 - `hg-mark.svg`, `hg-mark.png`: the mark in black, for single-colour use.
