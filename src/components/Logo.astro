@@ -1,8 +1,9 @@
 ---
 interface Props {
-  width?: number;
+  height?: number;
 }
-const { width = 34 } = Astro.props;
+const { height = 36 } = Astro.props;
+const width = Math.round((height * 136) / 111.2);
 ---
 
-<img src="/favicon.svg" width={width} height={width} alt="" />
+<img src="/hg-mark-flat.svg" width={width} height={height} alt="" />

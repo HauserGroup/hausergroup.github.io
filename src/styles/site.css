@@ -273,13 +273,21 @@ code {
 .mark {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   font-family: var(--f-display);
   font-weight: 600;
   font-variation-settings: "SHRP" 100;
   font-size: 22px;
+  line-height: 1.1;
   letter-spacing: -0.03em;
+}
+.mark img {
+  display: block;
+  width: auto;
+  height: 36px;
+  margin-left: -2px;
+  transform: translateY(-1px);
 }
 .top-right {
   display: flex;
@@ -336,8 +344,15 @@ code {
   }
 }
 @media (max-width: 480px) {
+  .top {
+    column-gap: 12px;
+  }
   .mark {
     font-size: 19px;
+    gap: 8px;
+  }
+  .mark img {
+    height: 30px;
   }
   .top nav {
     gap: 14px;

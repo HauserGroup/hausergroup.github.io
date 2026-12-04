@@ -20,7 +20,7 @@ export function organizationJsonLd(site: URL): JsonLd {
     name: SITE_NAME,
     alternateName: ["Hauser Lab", "Hauser Group · Pharmacoinformatics"],
     url: new URL("/", site).href,
-    logo: new URL("/favicon.svg", site).href,
+    logo: new URL("/hg-mark-flat.svg", site).href,
     image: new URL(DEFAULT_OG_IMAGE, site).href,
     email: groupEmail,
     description: DEFAULT_DESCRIPTION,
