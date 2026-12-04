@@ -1,7 +1,5 @@
 ---
 import Receptor from "./Receptor.astro";
-
-const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
 ---
 
 <div class="particle-hero" data-particle-hero>
@@ -14,23 +12,6 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
       role="img"
       aria-label="Animated GPCR research illustration"
     ></canvas>
-  </div>
-  <div class="particle-controls" role="group" aria-label="Animation controls">
-    <div class="scene-switch" role="group" aria-label="Choose a scene">
-      {scenes.map((scene, i) => (
-        <button type="button" data-particle-mode={i} aria-pressed={i === 1}>
-          {scene}
-        </button>
-      ))}
-    </div>
-    <button
-      type="button"
-      data-particle-pause
-      aria-label="Pause animation"
-      aria-pressed="false"
-    >
-      <span aria-hidden="true" class="pause-symbol"></span>
-    </button>
   </div>
 </div>
 
@@ -74,108 +55,20 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     touch-action: pan-y;
     cursor: crosshair;
   }
-  .particle-controls {
-    display: none;
-    justify-content: center;
-    align-items: center;
-    gap: 7px;
-    margin: 6px auto 0;
-  }
   [data-ready="true"] canvas {
     visibility: visible;
   }
   [data-ready="true"] .receptor-poster {
     display: none;
   }
-  [data-ready="true"] .particle-controls {
-    display: flex;
-  }
-  .scene-switch {
-    display: flex;
-    align-items: stretch;
-    border: 1.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    background: var(--white);
-  }
-  .particle-controls button {
-    min-height: 36px;
-    padding: 7px 12px;
-    border: 0;
-    color: var(--ink);
-    background: var(--white);
-    font: 500 11.5px/1.15 var(--f-mono);
-    cursor: pointer;
-  }
-  .scene-switch button + button {
-    border-left: 1px solid var(--ink);
-  }
-  .scene-switch button[aria-pressed="true"] {
-    color: var(--white);
-    background: var(--sun-blue);
-  }
-  .particle-controls button:hover:not([aria-pressed="true"]) {
-    background: var(--sun-yellow-t);
-  }
-  .particle-controls button:focus-visible {
-    position: relative;
-    z-index: 1;
-  }
-  .particle-controls [data-particle-pause] {
-    display: grid;
-    place-items: center;
-    align-self: stretch;
-    min-width: 36px;
-    border: 1.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-  .pause-symbol {
-    width: 7px;
-    height: 9px;
-    border-inline: 2.5px solid currentColor;
-  }
-  [data-particle-pause][aria-pressed="true"] .pause-symbol {
-    width: 0;
-    height: 0;
-    border: solid transparent;
-    border-width: 4.5px 0 4.5px 7px;
-    border-left-color: currentColor;
-  }
   @media (max-width: 700px) {
     .particle-stage {
       aspect-ratio: 1.15;
-    }
-    .particle-controls button {
-      min-height: 44px;
-    }
-    .particle-controls [data-particle-pause] {
-      min-width: 44px;
     }
   }
   @media (max-width: 520px) {
     .particle-stage {
       aspect-ratio: 0.95;
-    }
-    .particle-controls {
-      gap: 5px;
-    }
-    .particle-controls button {
-      padding-inline: 6px;
-      font-size: 11px;
-    }
-  }
-  @media (max-width: 390px) {
-    .scene-switch {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .scene-switch button:nth-child(odd) {
-      border-left: 0;
-    }
-    .scene-switch button:nth-child(n + 3) {
-      border-top: 1px solid var(--ink);
-    }
-    .particle-controls [data-particle-pause] {
-      align-self: center;
     }
   }
 </style>
