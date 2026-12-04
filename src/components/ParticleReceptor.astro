@@ -42,13 +42,12 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
   }
   .particle-stage {
     position: relative;
-    aspect-ratio: 1.4;
-    /* A circular glow that fades out fully before the edge of the box, so no
-       rectangle shows against the halftone dots. */
+    aspect-ratio: 1.52;
+    /* Circular paper-white glow that fades cleanly into the powder-blue halftone. */
     background: radial-gradient(
       circle closest-side at center,
-      var(--bg) 55%,
-      color-mix(in srgb, var(--bg) 55%, transparent) 78%,
+      var(--white) 56%,
+      color-mix(in srgb, var(--white) 55%, transparent) 78%,
       transparent 100%
     );
     isolation: isolate;
@@ -80,7 +79,7 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     justify-content: center;
     align-items: center;
     gap: 7px;
-    margin: 8px auto 0;
+    margin: 6px auto 0;
   }
   [data-ready="true"] canvas {
     visibility: visible;
@@ -99,12 +98,12 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     background: var(--white);
   }
   .particle-controls button {
-    min-height: 44px;
-    padding: 10px 14px;
+    min-height: 36px;
+    padding: 7px 12px;
     border: 0;
     color: var(--ink);
     background: var(--white);
-    font: 500 12px/1.15 var(--f-mono);
+    font: 500 11.5px/1.15 var(--f-mono);
     cursor: pointer;
   }
   .scene-switch button + button {
@@ -112,10 +111,10 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
   }
   .scene-switch button[aria-pressed="true"] {
     color: var(--white);
-    background: var(--blue);
+    background: var(--sun-blue);
   }
   .particle-controls button:hover:not([aria-pressed="true"]) {
-    background: var(--blue-t);
+    background: var(--sun-yellow-t);
   }
   .particle-controls button:focus-visible {
     position: relative;
@@ -125,30 +124,36 @@ const scenes = ["Genomics", "Structure", "Pharmacology", "Health care"];
     display: grid;
     place-items: center;
     align-self: stretch;
-    min-width: 44px;
+    min-width: 36px;
     border: 1.5px solid var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
   }
   .pause-symbol {
-    width: 8px;
-    height: 10px;
-    border-inline: 3px solid currentColor;
+    width: 7px;
+    height: 9px;
+    border-inline: 2.5px solid currentColor;
   }
   [data-particle-pause][aria-pressed="true"] .pause-symbol {
     width: 0;
     height: 0;
     border: solid transparent;
-    border-width: 5px 0 5px 8px;
+    border-width: 4.5px 0 4.5px 7px;
     border-left-color: currentColor;
   }
   @media (max-width: 700px) {
     .particle-stage {
-      aspect-ratio: 1.05;
+      aspect-ratio: 1.15;
+    }
+    .particle-controls button {
+      min-height: 44px;
+    }
+    .particle-controls [data-particle-pause] {
+      min-width: 44px;
     }
   }
   @media (max-width: 520px) {
     .particle-stage {
-      aspect-ratio: 0.85;
+      aspect-ratio: 0.95;
     }
     .particle-controls {
       gap: 5px;

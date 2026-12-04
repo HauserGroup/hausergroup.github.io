@@ -30,7 +30,7 @@ const Heading = standalone ? "h1" : "h2";
                 eager={standalone}
               />
               <span class="open-profile" aria-hidden="true">
-                ↗
+                →
               </span>
             </div>
           </div>
@@ -45,19 +45,31 @@ const Heading = standalone ? "h1" : "h2";
 
 <style>
   .person {
-    --tilt: -2deg;
+    --tilt: -2.2deg;
     text-decoration: none;
   }
+  .person.b {
+    --sheet: var(--sun-blue-p);
+  }
+  .person.r {
+    --sheet: var(--ku-red-200);
+  }
+  .person.y {
+    --sheet: var(--sun-yellow);
+  }
+  .person.g {
+    --sheet: var(--sun-teal-p);
+  }
   .person:nth-child(4n + 2) {
-    --tilt: 1.6deg;
+    --tilt: 1.8deg;
   }
   .person:nth-child(4n + 3) {
-    --tilt: -1deg;
+    --tilt: -1.1deg;
   }
   .person:nth-child(4n) {
-    --tilt: 2.2deg;
+    --tilt: 2.3deg;
   }
-  /* Each portrait is pasted on a sheet of its person's color, slightly askew. */
+  /* Each portrait sits on a slightly tilted cut-paper sheet in an airy KU -200 tint. */
   .frame {
     position: relative;
     margin: 0 8px 8px 0;
@@ -65,20 +77,21 @@ const Heading = standalone ? "h1" : "h2";
   .paper {
     position: absolute;
     inset: 0;
-    background: var(--c);
-    transform: translate(8px, 8px) rotate(var(--tilt));
-    transition: transform 160ms ease-out;
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    transform: translate(7px, 7px) rotate(var(--tilt));
+    transition: transform 150ms ease-out;
   }
   .person:hover .paper,
   .person:focus-visible .paper {
-    transform: translate(5px, 5px) rotate(0deg);
+    transform: translate(4px, 4px) rotate(0deg);
   }
   .portrait {
     position: relative;
     overflow: hidden;
     aspect-ratio: 1;
     border: 1.5px solid var(--ink);
-    background: var(--t);
+    background: var(--sheet);
   }
   .open-profile {
     display: grid;
@@ -86,21 +99,29 @@ const Heading = standalone ? "h1" : "h2";
     position: absolute;
     bottom: -1px;
     right: -1px;
-    width: 32px;
-    height: 32px;
-    border: 1.5px solid var(--ink);
-    background: var(--t);
+    width: 26px;
+    height: 26px;
+    border-top: 1.5px solid var(--ink);
+    border-left: 1.5px solid var(--ink);
+    background: var(--sheet);
     color: var(--ink);
-    font: 20px/1 var(--f-mono);
+    font: 15px/1 var(--f-mono);
+    opacity: 0;
+    transition:
+      opacity 120ms ease,
+      background-color 120ms ease,
+      color 120ms ease;
   }
   .person:hover .name,
   .person:focus-visible .name {
+    color: var(--ku-red-300);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .person:hover .open-profile,
   .person:focus-visible .open-profile {
+    opacity: 1;
     background: var(--ink);
-    color: white;
+    color: var(--white);
   }
 </style>

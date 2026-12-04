@@ -32,7 +32,7 @@ const { kind } = Astro.props;
         stroke-width="5"
       />
       <circle cx="115" cy="91" r="10" fill="white" />
-      <circle cx="115" cy="91" r="4" stroke="none" fill="var(--ku-red-300)" />
+      <circle cx="115" cy="91" r="4.5" stroke="none" fill="var(--ku-red-300)" />
     </g>
   )}
   {kind === "peptide" && (
@@ -53,7 +53,7 @@ const { kind } = Astro.props;
           {cx}
           {cy}
           r="7"
-          fill={i === 2 ? "var(--ku-red-200)" : "white"}
+          fill={i === 2 ? "var(--sun-yellow)" : "white"}
         />
       ))}
       <path d="M99 60v26m-7-7 7 7 7-7" stroke-width="3" />

@@ -1,46 +1,59 @@
 /*
-  Hauser Group site styles. See design/DESIGN.md for the reasoning.
-  Layout: mostly white space. One primary per view, used as a pale halftone
-  field (dots = studs) with a single cut-paper object on it. Facts live in
-  small software windows.
+  Hauser Group site styles — "KU on a sunny day".
+  Built on the University of Copenhagen's Copenhagen-inspired hues (red brick,
+  lakes & sky, weathered copper roofs, green parks) lifted from November
+  overcast into crisp June daylight, plus Indre By's warm yellow plaster and
+  sunlit cream paper — keeping official KU Red (#901a1e) on the UCPH anchor.
 */
 :root {
-  /* University of Copenhagen digital colour palette. */
+  /* Official KU anchor + sunlit Copenhagen hue family. */
   --ku-red: #901a1e;
   --ku-red-100: #f4e9ea;
   --ku-red-200: #edcfd4;
   --ku-red-300: #c73028;
-  --ku-red-400: #a5000c;
-  --ku-blue-100: #f0f4f7;
-  --ku-blue-200: #afcde3;
-  --ku-blue-300: #2c6694;
-  --ku-blue-400: #103f65;
-  --ku-teal-100: #e2eef1;
-  --ku-teal-200: #b7d7de;
-  --ku-teal-300: #2a7481;
-  --ku-teal-400: #0e5969;
-  --ku-green-100: #e9f0ed;
-  --ku-green-200: #b0cabe;
-  --ku-green-300: #446c5a;
-  --ku-green-400: #244c3a;
-  --white: #fff;
-  --bg: var(--white);
+
+  --sun-blue: #2570ac;
+  --sun-blue-p: #afcde3;
+  --sun-blue-t: #e4eff8;
+
+  --sun-teal: #1e8794;
+  --sun-teal-p: #b7d7de;
+  --sun-teal-t: #e2f1f3;
+
+  --sun-green: #2d8259;
+  --sun-green-p: #b0cabe;
+  --sun-green-t: #e6f2ec;
+
+  --sun-yellow: #f3de9b;
+  --sun-yellow-p: #f6e8bc;
+  --sun-yellow-t: #fbf3d9;
+  --sun-yellow-dot: #b88b1e;
+  --sun-yellow-ink: #8f6b12;
+
+  /* Sunlit cream paper ground + crisp ink. */
+  --white: #ffffff;
+  --bg: #fcf9f2;
+  --surface-alt: #f2ece0;
   --ink: #1d1d1d;
-  --ink-2: #666;
-  --line: var(--ku-green-200);
-  --blue: var(--ku-blue-300);
-  --red: var(--ku-red-400);
-  --yellow: var(--ku-teal-400);
-  --green: var(--ku-green-400);
-  --blue-t: var(--ku-blue-100);
+  --ink-2: #5d5b56;
+  --line: #e2dccf;
+
+  /* Semantic aliases. */
+  --blue: var(--sun-blue);
+  --red: var(--ku-red-300);
+  --yellow: var(--sun-yellow);
+  --green: var(--sun-green);
+  --teal: var(--sun-teal);
+
+  --blue-t: var(--sun-blue-t);
   --red-t: var(--ku-red-100);
-  --yellow-t: var(--ku-teal-100);
-  --green-t: var(--ku-green-100);
-  --yellow-text: var(--ku-teal-400);
-  --f-sans:
-    "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-display:
-    "Geologica Variable", "Inter Tight Variable", system-ui, sans-serif;
+  --yellow-t: var(--sun-yellow-t);
+  --green-t: var(--sun-green-t);
+  --yellow-text: var(--sun-yellow-ink);
+
+  --f-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Fraunces Variable", "EB Garamond Variable", Georgia, serif;
+  --f-serif: "EB Garamond Variable", Georgia, "Times New Roman", serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme: light;
@@ -59,7 +72,7 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 400 17px/1.55 var(--f-sans);
+  font: 400 15.5px/1.6 var(--f-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -69,11 +82,11 @@ body {
   pointer-events: none;
   z-index: 50;
   background-image: var(--grain-img);
-  opacity: 0.05;
+  opacity: 0.035;
   mix-blend-mode: multiply;
 }
 .wrap {
-  max-width: 1320px;
+  max-width: 1180px;
   margin: 0 auto;
   padding-left: max(20px, env(safe-area-inset-left, 0px));
   padding-right: max(20px, env(safe-area-inset-right, 0px));
@@ -84,22 +97,33 @@ h3 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: 450;
-  font-variation-settings: "SHRP" 100;
-  letter-spacing: -0.045em;
+  font-variation-settings:
+    "SOFT" 55,
+    "WONK" 0;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.026em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(3rem, 8.4vw, 8.6rem);
-  line-height: 0.88;
+  font-size: clamp(2.45rem, 4.7vw, 4.15rem);
+  line-height: 1.02;
+}
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings:
+    "SOFT" 65,
+    "WONK" 0;
 }
 h2 {
-  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
-  line-height: 0.92;
+  font-size: clamp(1.95rem, 3.3vw, 2.95rem);
+  line-height: 1.06;
 }
 h3 {
-  font-size: clamp(1.4rem, 2vw, 1.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+  font-weight: 500;
 }
 p {
   margin: 0;
@@ -121,10 +145,10 @@ code {
   color: var(--ink-2);
 }
 .cap.accent {
-  color: var(--ku-green-300);
+  color: var(--ku-red-300);
 }
 
-/* Halftone field: the stud grid, fading upward. */
+/* Halftone field: sunlit Risograph stud grid fading upward. */
 .dots {
   position: relative;
   background: var(--t);
@@ -136,47 +160,47 @@ code {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    var(--c) 0 2.1px,
-    transparent 2.5px
+    var(--c) 0 1.95px,
+    transparent 2.35px
   );
   background-size: 10px 10px;
   -webkit-mask-image: linear-gradient(
     to top,
     #000 0%,
-    rgb(0 0 0 / 0.35) 45%,
-    transparent 80%
+    rgb(0 0 0 / 0.35) 48%,
+    transparent 84%
   );
   mask-image: linear-gradient(
     to top,
     #000 0%,
-    rgb(0 0 0 / 0.35) 45%,
-    transparent 80%
+    rgb(0 0 0 / 0.35) 48%,
+    transparent 84%
   );
-  opacity: 0.5;
+  opacity: 0.44;
 }
 .dots > * {
   position: relative;
 }
 
-/* The four primaries. Each one also names a scale of the work. */
+/* Four sunlit Copenhagen classes: lake blue, brick red, yellow plaster, copper patina. */
 .b {
-  --c: var(--blue);
-  --t: var(--blue-t);
+  --c: var(--sun-blue);
+  --t: var(--sun-blue-t);
 }
 .r {
-  --c: var(--red);
-  --t: var(--red-t);
+  --c: var(--ku-red-300);
+  --t: var(--ku-red-100);
 }
 .y {
-  --c: var(--yellow);
-  --t: var(--yellow-t);
+  --c: var(--sun-yellow-dot);
+  --t: var(--sun-yellow-t);
 }
 .g {
-  --c: var(--green);
-  --t: var(--green-t);
+  --c: var(--sun-teal);
+  --t: var(--sun-teal-t);
 }
 
-/* Small software windows. */
+/* Small software windows (kept for 404). */
 .win {
   background: var(--white);
   border: 1.5px solid var(--ink);
@@ -217,24 +241,28 @@ code {
   padding: 12px 14px 14px;
 }
 
-/* Buttons: hard-shadow bricks that seat when pressed. */
+/* Buttons: snappy hard-shadow bricks that seat when pressed. */
 .btn {
-  --c: var(--ku-green-400);
+  --c: var(--sun-blue);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 18px;
+  gap: 8px;
+  padding: 11px 16px;
   background: var(--c);
   color: var(--fg, #fff);
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
-  font: 600 15px/1 var(--f-sans);
+  font: 600 14.5px/1 var(--f-sans);
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   transition:
     transform 70ms ease-out,
     box-shadow 70ms ease-out;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 .btn:active {
   transform: translate(3px, 3px);
@@ -245,30 +273,27 @@ code {
   font-weight: 500;
 }
 .btn.y {
-  --c: var(--ku-teal-200);
+  --c: var(--sun-yellow);
   --fg: var(--ink);
 }
+.btn.r {
+  --c: var(--ku-red-300);
+  --fg: #fff;
+}
 .btn.lg {
-  padding: 16px 22px;
-  font-size: 17px;
+  padding: 14px 20px;
+  font-size: 16px;
 }
 
 /* Header and footer. */
-.top .btn {
-  --c: var(--ku-red);
-}
 .top {
+  position: relative;
+  z-index: 6;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding-block: 20px;
-}
-/* Header: the logo, four links and the UCPH button. Everything else lives in
-   the footer. */
-.top {
-  position: relative;
-  z-index: 6;
+  padding-block: 18px;
 }
 .mark {
   display: flex;
@@ -277,10 +302,12 @@ code {
   text-decoration: none;
   font-family: var(--f-display);
   font-weight: 600;
-  font-variation-settings: "SHRP" 100;
-  font-size: 22px;
+  font-variation-settings:
+    "SOFT" 45,
+    "WONK" 0;
+  font-size: 21px;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .mark img {
   display: block;
@@ -292,48 +319,125 @@ code {
 .top-right {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 .top nav {
   display: flex;
-  gap: 26px;
-  font-size: 16px;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 500;
 }
 .top nav a {
   text-decoration: none;
-  color: var(--ink-2);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 120ms ease;
 }
 .top nav a:hover {
-  color: var(--ink);
+  color: var(--ku-red-300);
 }
 .top nav a[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--ku-red-300);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
+}
+/* Official Negative White KU Mini-logo on KU Red brick button: balanced visual weight. */
+.ku-header-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px 9px 14px;
+  background: var(--ku-red);
+  color: var(--white);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out;
+}
+.ku-header-mark:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.ku-header-mark:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.ku-header-mark img {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+.ku-arr {
+  font: 500 14px/1 var(--f-mono);
+  color: currentColor;
+  opacity: 0.85;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
+}
+.ku-header-mark:hover .ku-arr {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+.ku-footer-mark .ku-arr {
+  color: var(--ink-2);
+}
+.ku-footer-mark:hover .ku-arr {
+  color: var(--ku-red);
+  opacity: 1;
+  transform: translate(1px, -1px);
 }
 .foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding-block: 16px 40px;
+  gap: 20px 32px;
+  padding-block: 32px 44px;
+}
+/* Official horizontal KU seal in footer: full clear space on warm ground. */
+.ku-footer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 120ms ease;
+}
+.ku-footer-mark:hover {
+  opacity: 0.88;
+}
+.ku-footer-mark img {
+  display: block;
+  height: 42px;
+  width: auto;
+}
+.foot-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 .foot nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
 }
-.top nav a {
-  white-space: nowrap;
+.foot-affil {
+  color: var(--ink-2);
 }
-/* Narrow screens: logo and button on the first row, the links below. */
 @media (max-width: 860px) {
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 14px;
+    row-gap: 12px;
   }
   .top-right {
     display: contents;
@@ -342,13 +446,19 @@ code {
     grid-column: 1 / -1;
     grid-row: 2;
   }
+  .ku-header-mark {
+    padding: 6px 9px 6px 10px;
+  }
+  .foot-right {
+    align-items: flex-start;
+  }
 }
 @media (max-width: 480px) {
   .top {
     column-gap: 12px;
   }
   .mark {
-    font-size: 19px;
+    font-size: 18px;
     gap: 8px;
   }
   .mark img {
@@ -358,31 +468,32 @@ code {
     gap: 14px;
     font-size: 14px;
   }
-  .top-right > .btn {
-    padding: 9px 10px;
-    font-size: 13px;
+  .ku-header-mark img {
+    height: 19px;
+  }
+  .ku-footer-mark img {
+    height: 34px;
   }
 }
 
-/* Cut edges: the hero's bottom and the closing sheet's top are cut with the
-   same uneven line, so the page opens and closes on matching paper. */
+/* Cut edges: June sky opens the page, sunlit Copenhagen yellow plaster closes it. */
 .cut-top {
   clip-path: polygon(
-    0 18px,
-    6% 6px,
-    12% 16px,
+    0 16px,
+    6% 5px,
+    12% 14px,
     19% 4px,
-    26% 14px,
+    26% 12px,
     33% 3px,
-    40% 15px,
-    47% 5px,
-    54% 17px,
+    40% 13px,
+    47% 4px,
+    54% 15px,
     61% 4px,
-    68% 14px,
-    75% 6px,
-    82% 18px,
+    68% 12px,
+    75% 5px,
+    82% 16px,
     89% 4px,
-    95% 13px,
+    95% 11px,
     100% 5px,
     100% 100%,
     0 100%
@@ -393,153 +504,192 @@ code {
     0 0,
     100% 0,
     100% calc(100% - 5px),
-    95% calc(100% - 13px),
+    95% calc(100% - 11px),
     89% calc(100% - 4px),
-    82% calc(100% - 18px),
-    75% calc(100% - 6px),
-    68% calc(100% - 14px),
+    82% calc(100% - 16px),
+    75% calc(100% - 5px),
+    68% calc(100% - 12px),
     61% calc(100% - 4px),
-    54% calc(100% - 17px),
-    47% calc(100% - 5px),
-    40% calc(100% - 15px),
+    54% calc(100% - 15px),
+    47% calc(100% - 4px),
+    40% calc(100% - 13px),
     33% calc(100% - 3px),
-    26% calc(100% - 14px),
+    26% calc(100% - 12px),
     19% calc(100% - 4px),
-    12% calc(100% - 16px),
-    6% calc(100% - 6px),
-    0 calc(100% - 18px)
+    12% calc(100% - 14px),
+    6% calc(100% - 5px),
+    0 calc(100% - 16px)
   );
 }
 
-/* Hero animation and introductory text. */
+/* Translucent tape strip for the sunlit post-it sticker. */
+.tape {
+  position: absolute;
+  width: 68px;
+  height: 20px;
+  background: rgb(255 255 255 / 0.65);
+  border: 1px solid rgb(29 29 29 / 0.08);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  pointer-events: none;
+}
+
+/* Hero: flat June-sky halftone paper with sunlit yellow 34% post-it. */
 .hero {
-  padding-block: 8px 0;
+  padding-block: 4px 0;
 }
 .sky {
-  padding: 16px 32px 72px;
+  padding: 28px 32px 54px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
-}
-.sim {
-  width: min(1020px, 100%);
+  gap: 20px;
 }
 .sky.dots {
-  background: linear-gradient(
-    120deg,
-    var(--ku-blue-200),
-    var(--ku-blue-100) 44%,
-    var(--ku-teal-100) 72%,
-    var(--ku-green-200)
-  );
+  background: var(--sun-blue-t);
 }
-/* In the hero the dots sit behind the animation and fade out toward the text. */
 .sky.dots::before {
-  opacity: 0.22;
+  opacity: 0.46;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgb(0 0 0 / 0.35) 40%,
-    transparent 70%
+    rgb(0 0 0 / 0.35) 48%,
+    transparent 82%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgb(0 0 0 / 0.35) 40%,
-    transparent 70%
+    rgb(0 0 0 / 0.35) 48%,
+    transparent 82%
   );
 }
+.sim {
+  position: relative;
+  width: min(560px, 100%);
+}
+.hero .sim .particle-hero {
+  width: 100%;
+}
+/* Sunlit Copenhagen yellow-plaster post-it with poppy-red 34% and blue Risograph shadow. */
+.sticker {
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  right: -136px;
+  width: 168px;
+  padding: 16px 14px 12px;
+  background: var(--sun-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font: 500 13px/1.32 var(--f-sans);
+  transform: rotate(5deg);
+  box-shadow: 4px 5px 0 rgb(37 112 172 / 0.28);
+}
+.sticker b {
+  display: block;
+  font: 600 44px/0.92 var(--f-display);
+  font-variation-settings:
+    "SOFT" 65,
+    "WONK" 0;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  padding-bottom: 5px;
+}
+.sticker .tape {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+}
 .sky h1 {
-  color: var(--ku-blue-400);
+  color: var(--ink);
   text-align: center;
-  max-width: 13ch;
+  max-width: 18ch;
 }
 .hero-lead {
-  max-width: 34rem;
+  max-width: 50ch;
   text-align: center;
   text-wrap: balance;
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  line-height: 1.48;
+  letter-spacing: -0.005em;
   color: var(--ink-2);
 }
 
 /* Section heads. */
 .head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px 48px;
-  align-items: end;
-  padding-bottom: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 36px;
+  padding-bottom: 34px;
 }
 .head p {
   color: var(--ink-2);
 }
 
-/* Mission. */
+/* Mission (on /about/). */
 .mission {
-  padding-block: 150px 140px;
+  padding-block: 64px 56px;
 }
 .mission .say {
-  font-size: clamp(1.8rem, 3.4vw, 3.15rem);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   font-weight: 500;
-  max-width: 22em;
+  max-width: 28em;
 }
 .mission .say span {
-  color: var(--blue);
+  color: var(--sun-blue);
 }
 .mission .cap {
-  padding-bottom: 28px;
+  padding-bottom: 18px;
 }
 
-/* Scales. */
-.scales {
-  padding-block: 120px 40px;
-}
+/* Compact amino-acid residue bricks (DRY motif with swapped R3.50C variant). */
 .seq {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   align-items: flex-end;
-  padding-bottom: 10px;
 }
 .res {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-family: var(--f-mono);
 }
 .res b {
-  width: 44px;
-  height: 48px;
+  width: 34px;
+  height: 36px;
   display: grid;
   place-items: center;
   border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--sun-blue);
   background: var(--white);
   font-weight: 500;
-  font-size: 20px;
+  font-size: 15px;
 }
 .res small {
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: var(--ink-2);
 }
 .res.swap b {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--ku-red-300);
+  border-color: var(--ink);
   color: #fff;
-  transform: translateY(-14px) rotate(7deg);
-  box-shadow: 0 10px 14px rgb(0 0 0 / 0.14);
+  transform: translateY(-9px) rotate(7deg);
+  box-shadow: 3px 5px 0 rgb(199 48 40 / 0.25);
 }
 .res.swap small {
-  color: var(--red);
+  color: var(--ku-red-300);
+  font-weight: 600;
 }
-/* Software: two compact cards, side by side. */
+
+/* Software: two compact side-by-side cards with Risograph offset shadows. */
 .software {
-  padding-block: 120px 40px;
+  padding-block: 76px 24px;
 }
 .tools {
   display: grid;
@@ -548,8 +698,8 @@ code {
 }
 .tool {
   display: grid;
-  grid-template-columns: 144px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
   padding-top: 22px;
   border-top: 2px solid var(--ink);
@@ -559,46 +709,55 @@ code {
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1.5px solid var(--ink);
+}
+.tool-icon.b {
+  background: var(--sun-blue-p);
+  box-shadow: 4px 4px 0 var(--sun-blue);
+}
+.tool-icon.y {
+  background: var(--sun-yellow);
+  box-shadow: 4px 4px 0 var(--sun-yellow-dot);
 }
 .tool-icon svg {
-  width: 90%;
+  width: 86%;
   height: auto;
   display: block;
 }
 .tool-text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
   min-width: 0;
 }
 .tool-text h3 {
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
 }
 .tool-text p {
   color: var(--ink-2);
-  font-size: 16px;
+  font-size: 15px;
 }
 .facts {
-  font: 500 12px/1 var(--f-mono);
+  font: 500 11.5px/1 var(--f-mono);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 .facts span {
-  border: 1.5px solid var(--ink);
-  padding: 6px 8px;
-  background: var(--white);
+  padding: 5px 8px;
+  background: var(--surface-alt);
+  color: var(--ink-2);
 }
 
 /* People. */
 .people {
-  padding-block: 140px;
+  padding-block: 80px 40px;
 }
 .crew {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px 20px;
+  gap: 26px 20px;
 }
 .person {
   display: flex;
@@ -606,50 +765,55 @@ code {
   gap: 10px;
   min-width: 0;
 }
-.face {
-  aspect-ratio: 1/1;
-  max-width: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 12px 14px;
-}
-.face b {
-  font: 500 clamp(2.2rem, 4vw, 3.4rem)/1 var(--f-sans);
-  letter-spacing: -0.05em;
-  color: var(--c);
-}
-.face.y b {
-  color: var(--yellow-text);
-}
 .person .name {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
-/* Big closing panel (join, 404). */
+/* Closing / 404 panel. */
 .panel {
-  padding: 72px 32px 32px;
+  padding: 48px 32px 32px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   gap: 32px;
   align-items: end;
-  min-height: 460px;
+  min-height: 300px;
 }
 .panel h2,
 .panel h1 {
-  font-size: clamp(3.2rem, 10vw, 10rem);
-  line-height: 0.85;
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
+  line-height: 0.92;
 }
 .lost {
   padding-block: 24px 0;
 }
 
+@media (max-width: 1040px) {
+  .sticker {
+    position: static;
+    width: auto;
+    max-width: 300px;
+    margin: 14px auto 0;
+    transform: rotate(-1.5deg);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .sticker b {
+    font-size: 32px;
+    padding-bottom: 0;
+  }
+  .sticker .tape {
+    display: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .sky {
-    padding: 12px 18px 64px;
+    padding: 20px 18px 48px;
   }
   .tools {
     grid-template-columns: minmax(0, 1fr);
@@ -657,40 +821,30 @@ code {
   .crew {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .head,
   .panel {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
-  .top .btn {
-    padding: 11px 13px;
-    font-size: 14px;
-  }
   .crew {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mission,
-  .scales,
   .people {
-    padding-block: 96px;
+    padding-block: 56px 24px;
   }
   .software {
-    padding-block: 96px 24px;
+    padding-block: 56px 16px;
   }
   .panel {
-    padding: 48px 18px 24px;
+    padding: 36px 18px 24px;
     min-height: 0;
   }
   .sky {
-    padding: 8px 0 56px;
-  }
-  .sky h1,
-  .hero-lead {
-    padding-inline: 14px;
+    padding: 12px 14px 44px;
   }
   .tool {
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     gap: 16px;
   }
 }
@@ -703,52 +857,52 @@ code {
   }
 }
 
-.category-content > .scales,
+/* Subpage styles. */
 .category-content > .software,
 .category-content > .mission {
-  padding-top: clamp(44px, 7vw, 95px);
+  padding-top: clamp(36px, 5vw, 72px);
 }
 .category-content .head h1,
 .about-title {
-  font-size: clamp(3rem, 6.3vw, 6rem);
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
 }
 .about-title {
-  margin-bottom: 38px;
+  margin-bottom: 24px;
 }
 .directory-page {
   min-height: 70vh;
-  padding-block: clamp(44px, 7vw, 95px) 90px;
+  padding-block: clamp(36px, 5vw, 72px) 72px;
 }
 .directory-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
-  gap: 32px;
-  margin-bottom: clamp(32px, 5vw, 64px);
+  gap: 20px;
+  margin-bottom: clamp(24px, 4vw, 48px);
 }
 .directory-heading h1 {
-  font-size: clamp(3rem, 7.5vw, 7.5rem);
+  font-size: clamp(2.4rem, 5.2vw, 4.8rem);
   overflow-wrap: break-word;
 }
 .directory-heading p {
   color: var(--ink-2);
-  max-width: 35ch;
+  max-width: 42ch;
 }
 .option-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 28px;
+  gap: 28px 24px;
 }
 .option {
-  padding: 24px 0 12px;
-  border-top: 5px solid var(--c);
+  padding: 20px 0 10px;
+  border-top: 4px solid var(--c);
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 18px;
+  gap: 14px;
 }
 .option h2 {
-  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
 }
 .option p,
 .option address {
@@ -758,16 +912,12 @@ code {
 .text-link {
   font-weight: 600;
   text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   overflow-wrap: anywhere;
 }
 .text-link:hover,
 .foot a:hover {
-  color: var(--blue);
-}
-.join-heading {
-  display: grid;
-  gap: 24px;
+  color: var(--ku-red-300);
 }
 .paper-list {
   border-top: 2px solid var(--ink);
@@ -782,26 +932,26 @@ code {
   grid-template-columns: minmax(50px, 11%) 1fr auto;
   gap: 16px;
   align-items: center;
-  padding: 20px 14px;
+  padding: 18px 12px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .paper-list a:hover,
 .paper-list a:focus-visible {
-  background: var(--t);
+  background: var(--sun-yellow-t);
 }
 .paper-list small,
 .paper-year {
   font: 500 12px/1.5 var(--f-mono);
 }
 .paper-list strong {
-  font-family: var(--f-display);
-  font-weight: 450;
-  font-variation-settings: "SHRP" 100;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
   display: block;
-  line-height: 1.18;
-  margin-top: 5px;
-  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  line-height: 1.24;
+  margin-top: 4px;
+  font-size: clamp(1.2rem, 1.85vw, 1.52rem);
 }
 @media (max-width: 700px) {
   .directory-heading,

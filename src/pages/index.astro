@@ -17,8 +17,15 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     <div class="sky dots b cut-bottom">
       <div class="sim">
         <ParticleReceptor />
+        <p class="sticker">
+          <i class="tape" aria-hidden="true"></i>
+          <b>34%</b>
+          of approved drugs act on a G protein-coupled receptor.
+        </p>
       </div>
-      <h1>What shapes a receptor’s response?</h1>
+      <h1>
+        What shapes a <em>receptor’s</em> response?
+      </h1>
       <p class="hero-lead">
         At the University of Copenhagen, we study G protein-coupled receptors.
         We map peptide–receptor pairs across species, measure the signals they
@@ -57,21 +64,24 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
 </Base>
 
 <style>
-  /* Closing sheet with a cut top edge, in the hero's halftone texture but
-     yellow. The dots are densest at the bottom, mirroring the hero. */
+  /* Closing sheet with a cut top edge, in soft sunlit Copenhagen ochre
+     with warm golden-ochre halftone studs, mirroring the June-sky blue hero above. */
   .join-sheet {
-    margin-top: 96px;
-    background: var(--t);
+    margin-top: 64px;
+    background: var(--sun-yellow-p);
     color: var(--ink);
   }
+  .join-sheet.dots::before {
+    opacity: 0.34;
+  }
   .join-inner {
-    padding-block: 112px 88px;
+    padding-block: 76px 68px;
     display: grid;
-    gap: 48px;
+    gap: 36px;
   }
   .join-sheet h2 {
-    font-size: clamp(3.2rem, 9vw, 8.6rem);
-    line-height: 0.85;
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+    line-height: 0.92;
   }
   .join-list {
     list-style: none;
@@ -79,21 +89,21 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
+    gap: 24px;
   }
   .join-list li {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 16px;
+    gap: 8px;
+    padding-top: 14px;
     border-top: 2px solid var(--ink);
   }
   .join-list h3 {
-    font-size: 1.35rem;
+    font-size: 1.22rem;
   }
   .join-list p {
-    font-size: 15px;
-    line-height: 1.45;
+    font-size: 14.5px;
+    line-height: 1.48;
   }
   .join-list .text-link {
     margin-top: auto;
@@ -110,7 +120,7 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
       grid-template-columns: minmax(0, 1fr);
     }
     .join-inner {
-      padding-block: 80px 64px;
+      padding-block: 64px 52px;
     }
   }
 </style>

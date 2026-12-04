@@ -1,8 +1,12 @@
 ---
 // Fonts are self-hosted from npm (Fontsource) so visitors make no requests to
-// Google. Geologica's shrp.css carries the weight and Sharpness axes.
-import "@fontsource-variable/geologica/shrp.css";
-import "@fontsource-variable/inter-tight";
+// Google: Fraunces (with SOFT/WONK axes) for playful display headings,
+// KU's EB Garamond for publications/Greek coverage, Inter for body, IBM Plex Mono for data.
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "@fontsource-variable/inter";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
@@ -111,9 +115,18 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             </a>
           ))}
         </nav>
-        <a class="btn" href={GROUP_PAGE}>
-          Group page at UCPH{" "}
-          <span class="arr" aria-hidden="true">
+        <a
+          class="ku-header-mark"
+          href={GROUP_PAGE}
+          title="Group page at the University of Copenhagen"
+        >
+          <img
+            src="/ku-minilogo-en-white.svg"
+            width="140"
+            height="26"
+            alt="University of Copenhagen"
+          />
+          <span class="ku-arr" aria-hidden="true">
             ↗
           </span>
         </a>
@@ -125,15 +138,33 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
 
     <footer class="wrap foot cap">
-      <nav aria-label="Additional categories">
-        {moreLinks.map(([label, href]) => (
-          <a href={href}>{label}</a>
-        ))}
-      </nav>
-      <span>Hauser Group · Pharmacoinformatics</span>
-      <span>
-        Department of Drug Design and Pharmacology, University of Copenhagen
-      </span>
+      <a
+        class="ku-footer-mark"
+        href={GROUP_PAGE}
+        title="Department of Drug Design and Pharmacology, University of Copenhagen"
+      >
+        <img
+          src="/ku-digi-logo-en.svg"
+          width="180"
+          height="42"
+          alt="University of Copenhagen"
+          loading="lazy"
+        />
+        <span class="ku-arr" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+      <div class="foot-right">
+        <nav aria-label="Additional categories">
+          {moreLinks.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </nav>
+        <span class="foot-affil">
+          Hauser Group · Pharmacoinformatics · Department of Drug Design and
+          Pharmacology
+        </span>
+      </div>
     </footer>
   </body>
 </html>

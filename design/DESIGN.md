@@ -32,119 +32,114 @@ Calm is the base, but a page with only straight, pale boxes feels like a
 template. A few hand-placed paper moments keep it playful. Use only these, and
 only where listed:
 
-- **Post-it** (`.sticker`): the yellow 34% note stuck on the corner of the
+- **Post-it** (`.sticker`): the soft Copenhagen butter/ochre (`#F3DE9B`) `34%`
+  note with crisp `#1D1D1D` Fraunces numerals taped to the corner of the
   receptor animation.
-- **The statement sheet**: a flat white sheet laid across the bottom of the hero.
-- **Tilted backing paper**: each portrait is pasted on a sheet of its person's
-  color, slightly askew; it straightens on hover.
-- **The lifted brick**: the swapped residue in the research section.
-- **Matching cut edges** (`.cut-bottom`, `.cut-top`): the blue hero's bottom
-  edge and the yellow "Work With Us" sheet's top edge are cut with the same
-  uneven line, so the page opens and closes on matching paper.
+- **The statement sheet**: a flat white sheet laid across the bottom of the hero
+  with the group leader's quote in italic EB Garamond.
+- **Tilted backing paper**: each portrait is pasted on a tilted outlined sheet
+  in an airy sunlit tint (`#AFCDE3`, `#EDCFD4`, `#F3DE9B`, `#B7D7DE`); it
+  straightens on hover.
+- **The lifted brick**: the swapped `R3.50C` residue brick tucked beside the
+  research heading.
+- **Matching cut edges** (`.cut-bottom`, `.cut-top`): the June-sky hero's
+  bottom edge and the warm ochre "Work With Us" sheet's top edge are cut with
+  the same uneven line, so the page opens cool and closes warm.
 
-Headings stay plain: no colored highlights behind words. A full-strength red
-block in the headline was too loud.
+Headings stay plain `#1D1D1D` ink: no colored highlights behind words, and no
+corporate navy (`#103F65`) or multi-color gradients.
 
-Tilts stay between 1° and 6°. Nothing animates except the receptor and the
-button press.
+Tilts stay between 1° and 7°. Nothing animates except the receptor (which stays
+calmly on its active scene until clicked) and the button press.
 
-**One material.** Everything is flat cut paper: solid color or white, square
-corners, a short hard shadow. No realistic textures, ruled lines, rubber
-stamps or curled corners, and no mixing in other materials. When adding
-something new, build it from the same parts rather than inventing a new look.
+**One material.** Everything is flat cut paper: solid sunlit color or white,
+square corners, short hard offset shadows (in ink or Risograph spot colors). No
+glossy effects or gradients.
 
 ## How the homepage tells the story
 
 - **Tell it on the page.** The homepage carries the whole story (what we study,
-  how, what we have published, what we build, who we are, how to join), so
-  readers don't need to click through. Avoid "see more" or "all …" links where
-  the homepage can show the thing itself; the header nav covers the subpages.
+  what we have published, what we build, who we are, how to join), so readers
+  don't need to click through. The header nav covers the subpages.
 - **Few captions.** Don't label things that explain themselves. No eyebrows over
-  headings, no "open source · Rust" lines over names, no notes under drawings.
-  A short tag (`.facts`) is fine when it carries information.
+  headings, no notes under drawings. A short neutral tag (`.facts`) is fine when
+  it carries information.
 - **Order**: hero → statement → research → latest papers → software → people →
   work with us.
-- **Short header.** The logo, four links (Research, Publications, People, Join
-  us) and the UCPH button. Every other page is linked from the footer.
+- **Short header & official KU marks.** Left: the 7-helix rosette + `Hauser
+Group`. Right: four links (`Research`, `Publications`, `People`, `Join us`)
+  and an official **KU Red (`#901A1E`)** brick button carrying KU's untouched
+  **Negative White Mini-logo** (`public/ku-minilogo-en-white.svg`) + `↗`. The
+  footer carries KU's untouched **official digital vector seal**
+  (`public/ku-digi-logo-en.svg`). Never recolor or tilt KU's official logos.
 
-## Color
+## Color — KU on a sunny day
 
-| Token      | Hex       | Scale     | Shape    | Use                                    |
-| ---------- | --------- | --------- | -------- | -------------------------------------- |
-| `--blue`   | `#1E4FC2` | in silico | square   | Default buttons, hero field, links     |
-| `--red`    | `#D92D1C` | in vitro  | circle   | The swapped residue, the 34% figure    |
-| `--yellow` | `#F6C51B` | in human  | triangle | Fills only, always with ink text       |
-| `--green`  | `#178553` | in field  | diamond  | Fills and shapes                       |
-| `--ink`    | `#17171A` | –         | –        | Text, outlines, window chrome, shadows |
-| `--ink-2`  | `#6A6A70` | –         | –        | Secondary text and captions            |
-| `--bg`     | `#FBFBF9` | –         | –        | Page background                        |
-| `--white`  | `#FFFFFF` | –         | –        | Window bodies and the research band    |
+Built from the
+[University of Copenhagen's Copenhagen-inspired hues](https://www.ku.dk/designguide/en/colours)
+(red brick, lakes & sky, weathered copper roofs, green parks) lifted from
+November overcast into crisp June daylight, plus Indre By's warm yellow plaster
+and sunlit cream paper — keeping official **KU Red (`#901A1E`)** untouched on
+the UCPH header button and footer seal:
 
-Each primary has a pale tint (`--blue-t`, `--red-t`, `--yellow-t`, `--green-t`)
-used as the ground of a halftone field. The classes `.b`, `.r`, `.y` and `.g`
-set both `--c` (the primary) and `--t` (its tint) on any element.
+| Role               | Token(s)                        | Hex                               | Use                                                                 |
+| ------------------ | ------------------------------- | --------------------------------- | ------------------------------------------------------------------- |
+| KU institutional   | `--ku-red`                      | `#901A1E`                         | Header UCPH button (with Negative White Mini-logo) and footer seal  |
+| Sunlit lake blue   | `--sun-blue` / `-p` / `-t`      | `#2570AC` / `#AFCDE3` / `#E4EFF8` | Hero halftone sky, CurveBook, default brick buttons                 |
+| Sunlit ochre       | `--sun-yellow` / `-p` / `-dot`  | `#F3DE9B` / `#F6E8BC` / `#B88B1E` | Taped `34%` post-it, _Work With Us_ sheet, scikit-opls, paper hover |
+| Danish brick/blush | `--ku-red-300` / `--ku-red-200` | `#C73028` / `#EDCFD4`             | Swapped `R3.50C` brick, molecular pharmacology card, ligand spark   |
+| Copper patina      | `--sun-teal` / `-p`             | `#1E8794` / `#B7D7DE`             | Peptide–receptor card, tilted portrait backing sheets               |
+| Botanical green    | `--sun-green`                   | `#2D8259`                         | G-protein particle cluster & receptor accents                       |
+| Ink / warm paper   | `--ink` / `--bg`                | `#1D1D1D` / `#FCF9F2`             | All headings, `1.5px` borders, sunlit page ground                   |
 
 Rules:
 
-- **One primary per view.** A section gets one colored field or sheet. The
-  receptor, the four scales and the people's backing sheets are the places
-  where all four appear together, because they show the whole system.
-- **Color is meaning, not status.** Never use red for errors or green for
-  success. Red is the in vitro scale and the variant; it is not a warning.
-- **Yellow is never text on white** (1.6:1 contrast). Use it as a fill with ink
-  text on top. Large initials on a yellow tint use the darker `--yellow-text`.
-- **Never encode with color alone.** Each scale also has a shape and a name.
-- White text works on blue, red and green (all above 4.5:1).
-- Light theme only, by choice. The paper metaphor depends on a light page.
+- **Skip `-400` corporate dark shades** (`#103F65`, `#244C3A`, `#0E5969`,
+  `#A5000C`) in UI chrome, and keep surfaces flat single-hue paper (no gradients).
+- **Keep `#1D1D1D` ink text on yellow** (never red text on yellow).
+- **Never alter KU logo colors** — use official untouched assets (`ku-minilogo-en-white.svg`
+  on `#901A1E`, `ku-digi-logo-en.svg` on light ground).
+- Light theme only, by choice. The paper metaphor depends on a light warm page.
 
 ## Type
 
-| Role         | Face          | Weight  | Notes                                            |
-| ------------ | ------------- | ------- | ------------------------------------------------ |
-| Headings     | Geologica     | 450     | Title Case, tracking −0.045em, line height ≈ 0.9 |
-| Wordmark     | Geologica     | 500–600 | Header logo text and the `34%` sticker           |
-| Body         | Inter Tight   | 400     | 17 px, line height 1.55                          |
-| Data, chrome | IBM Plex Mono | 400–600 | Windows, residue labels, facts, axis labels      |
+| Role               | Face          | Weight  | Notes                                                               |
+| ------------------ | ------------- | ------- | ------------------------------------------------------------------- |
+| Display headings   | Fraunces      | 450–500 | `"SOFT" 55, "WONK" 0`, lining numerals, italic accent (`"SOFT" 65`) |
+| Wordmark & `34%`   | Fraunces      | 600     | `"SOFT" 45–65, "WONK" 0`, lining numerals                           |
+| Paper titles/quote | EB Garamond   | 400–500 | Official KU web serif; native Greek coverage (`β`, `µ`, `κ`)        |
+| Body, nav, buttons | Inter         | 400–600 | Official KU web sans (`15.5 px`, line height `1.6`)                 |
+| Data, lab chrome   | IBM Plex Mono | 400–600 | Scene controls, residue coordinates, dates, software tags           |
 
-- Headings are big and medium weight, never bold. Size comes from `clamp()` so
-  they scale with the viewport.
-- Section headings use Title Case. Body text and captions use sentence case.
-- Captions are 13 px in `--ink-2`, and rare (see "Few captions").
-- Geologica runs at Sharpness 100, which turns curve joins into hard corners to
-  echo the cut paper. It also sets paper titles on `/publications/`. It covers
-  Greek, so titles with `β`, `µ` or `κ` stay in one face; check Greek coverage
-  before swapping in any other heading font.
-- All three faces are self-hosted from npm (Fontsource) and imported at the top
-  of `src/layouts/Base.astro`, so visitors make no requests to Google. The
-  variable faces are named `"Geologica Variable"` and `"Inter Tight Variable"`
-  in CSS.
+- All four faces are self-hosted from npm (Fontsource) and imported at the top
+  of `src/layouts/Base.astro`, so visitors make no requests to Google.
+- **Fraunces** runs with `"WONK" 0` (clean upright stems) and moderate `"SOFT"`
+  (`45–65`) so display headings feel warm and playful without turning quirky.
+- **EB Garamond** sets publication titles (on the homepage and `/publications/`)
+  and the group leader's quote sheet, honoring KU's web typography while keeping
+  Greek glyphs (`β-arrestin`, `µ`, `κ`) in a single native face.
 
 ## Components
 
-**Halftone field (`.dots`)**: a pale tint with a 10 px grid of dots in the
-primary, fading out toward the top. In the hero it fades downward instead, so
-the dots sit behind the animation and the text below stays clean. Used for the
-hero, software icons and closing panels.
+**Halftone field (`.dots`)**: a pale tint with a 10 px grid of dots fading
+upward (or downward in the hero so the text below stays clean). Used for the
+hero, research banners, software icons and closing sheet.
 
-**Hero**: the particle receptor sits directly on the halftone field, with no
-frame around it, inside a soft circular glow that fades out before the edge
-of its box. Nothing floats over it except the post-it.
+**Hero**: the particle receptor sits directly on the flat June-sky halftone
+field inside a soft circular white glow, with the taped ochre `34%` post-it on
+its corner. The animation stays calmly on the selected scene until a visitor
+clicks another view.
 
-**Statement** (`src/components/Statement.astro`): the group leader's words on a
-flat white sheet with the standard cut-paper shadow, tilted 1°, overlapping
-the bottom of the hero. The text lives in `statement` in `src/data/site.ts`
-and must be Alex's own words. While it is empty, a marked draft shows in
-`npm run dev` (or a build with `PUBLIC_SHOW_DRAFTS=1`) and nothing appears on
-the published site.
+**Statement** (`src/components/Statement.astro`): the group leader's words in
+italic EB Garamond on a flat white sheet tilted 1°, overlapping the bottom of
+the hero. Hidden in production while `statement.text` is empty (shown in dev or
+with `PUBLIC_SHOW_DRAFTS=1`).
 
-**From One Residue To One Patient** (`src/components/Scales.astro`): the
-research section, on the homepage (`/#research`) and on /about. The residue
-bricks show a
-variant; below them, the four scales in four columns under a 2 px ink rule.
-Each column is the scale's shape in full color, its name, what we do at that
-scale, and one concrete example in grey. The examples carry what used to be
-the separate "lines of work" (peptide–receptor pairs, assays, biobanks and
-registries, the variant platform). The text lives in `scales` in
+**Three Lines Of Work** (`src/components/ResearchLines.astro`): the research
+section (`/#research` and `/about/`), pairing the heading with the compact
+inline `DRY` / `R3.50C` residue bricks and three compact cut-paper banners (sky
+blue, copper patina, blush pink) casting colored Risograph offset shadows, each
+linking to a representative paper. The copy lives in `researchLines` in
 `src/data/site.ts`.
 
 **Software** (`.tool`): two compact entries side by side under a 2 px ink

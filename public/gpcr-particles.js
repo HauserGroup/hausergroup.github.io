@@ -611,12 +611,12 @@ export function initParticleHero(hero) {
   function readColors() {
     const style = getComputedStyle(hero);
     const tones = [
-      ["--ku-blue-400", "#103f65"],
-      ["--ku-red", "#901a1e"],
-      ["--ku-green-300", "#446c5a"],
-      ["--ku-teal-300", "#2a7481"],
-      ["--ink-2", "#666666"],
-      ["--ku-green-200", "#b0cabe"],
+      ["--sun-blue", "#2570ac"],
+      ["--ku-red-300", "#c73028"],
+      ["--sun-green", "#2d8259"],
+      ["--sun-teal", "#1e8794"],
+      ["--ink-2", "#5d5b56"],
+      ["--sun-blue-p", "#afcde3"],
     ];
     tones.forEach(function ([token, fallback], tone) {
       const rgb = hex(style.getPropertyValue(token) || fallback);
@@ -932,12 +932,11 @@ export function initParticleHero(hero) {
     if (previousTime === null) previousTime = now - 1000 / 60;
     const delta = now - previousTime;
     // Keep the original 60 Hz spring dynamics on high-refresh screens without skipping 60 Hz frames.
+    // Stay calmly on the selected scene until the visitor switches views.
     if (delta >= 14.5) {
       clock += Math.min(delta, 50) / 1000;
       previousTime = now;
       draw(true, false);
-      if (!manuallySelected && clock - autoStart >= 9)
-        go((cur + 1) % shapeBuilders.length);
     }
     schedule();
   }

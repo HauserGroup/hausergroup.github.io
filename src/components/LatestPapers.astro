@@ -9,9 +9,12 @@ const dateLabel = (value: string) =>
   });
 ---
 
-<section class="wrap latest-papers g" aria-labelledby="latest-papers-title">
-  <div class="latest-heading">
+<section class="wrap latest-papers b" aria-labelledby="latest-papers-title">
+  <div class="head latest-heading">
     <h2 id="latest-papers-title">Latest Papers</h2>
+    <a class="text-link" href="/publications/">
+      All publications <span aria-hidden="true">→</span>
+    </a>
   </div>
   <ol class="latest-list">
     {latestPapers.map((paper) => (
@@ -40,10 +43,10 @@ const dateLabel = (value: string) =>
 
 <style>
   .latest-papers {
-    padding-block: 120px 40px;
+    padding-block: 76px 24px;
   }
   .latest-heading {
-    margin-bottom: 48px;
+    padding-bottom: 28px;
   }
   .latest-list {
     list-style: none;
@@ -53,21 +56,22 @@ const dateLabel = (value: string) =>
   }
   .latest-paper {
     display: grid;
-    grid-template-columns: minmax(135px, 21%) 1fr 24px;
-    gap: 24px;
-    padding: 22px 12px;
+    grid-template-columns: minmax(140px, 21%) 1fr 24px;
+    gap: 20px;
+    padding: 18px 12px;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
     color: var(--ink);
+    transition: background-color 120ms ease;
   }
   .latest-paper:hover,
   .latest-paper:focus-visible {
-    background: var(--t);
+    background: var(--sun-yellow-t);
   }
   .latest-meta {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     font: 500 11px/1.5 var(--f-mono);
   }
   .latest-meta time {
@@ -75,41 +79,41 @@ const dateLabel = (value: string) =>
     font-weight: 400;
   }
   h3 {
-    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-family: var(--f-serif);
+    font-variation-settings: normal;
+    font-size: clamp(1.18rem, 1.55vw, 1.4rem);
     font-weight: 500;
-    line-height: 1.3;
-    margin: 0 0 8px;
+    line-height: 1.26;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
   }
   .latest-authors {
     display: block;
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-  .latest-authors {
+    font-size: 0.82rem;
+    line-height: 1.48;
     color: var(--ink-2);
   }
   .latest-arrow {
-    font: 24px/1.2 var(--f-mono);
+    font: 20px/1.2 var(--f-mono);
+    color: var(--ink-2);
+  }
+  .latest-paper:hover .latest-arrow {
+    color: var(--ku-red-300);
   }
   @media (max-width: 700px) {
     .latest-papers {
-      padding-block: 88px 24px;
-    }
-    .latest-heading {
-      align-items: start;
-      flex-direction: column;
-      gap: 16px;
+      padding-block: 56px 16px;
     }
     .latest-paper {
       grid-template-columns: 1fr 22px;
-      gap: 10px 12px;
-      padding: 19px 0;
+      gap: 8px 12px;
+      padding: 16px 0;
     }
     .latest-meta {
       grid-column: 1;
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 5px 12px;
+      gap: 4px 12px;
     }
     .latest-detail {
       grid-column: 1;
