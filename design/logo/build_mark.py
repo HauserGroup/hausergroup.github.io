@@ -1,8 +1,9 @@
 """Hauser Group "hg" mark: four TM helices spelling h and g, the g's tail a flat
 helix (H8). Geometry on a proportional grid (module m; y down, baseline at 0).
 
-Run `python3 design/logo/build_mark.py` to rebuild hg-mark.svg/.png (black),
-hg-mark-colour.svg/.png (teal and coral) and hg-mark-construction.svg with VectorCraft (~/.local/bin/vectorcraft-cli).
+Run `python3 design/logo/build_mark.py` to rebuild hg-mark.svg/.png (the canonical
+mark: colour, ink outline and shadow), hg-mark-flat.svg/.png (colour only),
+hg-mark-black.svg/.png (one colour) and hg-mark-construction.svg with VectorCraft (~/.local/bin/vectorcraft-cli).
 
 Guidelines applied:
   1. One module: every dimension is a simple multiple of m.
@@ -88,6 +89,13 @@ def fillet_d(pts, rs, s, ox, oy):
 # opposite (176 deg apart) and the lighter colour sits on the heavier g.
 TEAL, CORAL = "#0E5969", "#CF7855"
 
+# Canonical style ("F", the site's cut-paper look): colour fill, an ink outline
+# drawn inside each shape's edge (so the silhouette and gaps are unchanged), and a
+# hard ink shadow: a copy of each shape offset right and down, behind everything.
+INK = "#1D1D1D"
+OUTLINE = 0.3   # u, inside the edge
+SHADOW = 0.6    # u, offset right and down
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = P["X"] + P["A"] + P["RISE"]/2          # mark top above the baseline
 W, H = 3*(P["S"]+P["GAP"]) + P["S"], TOP + P["D"]
@@ -96,15 +104,18 @@ def doc(width, height, name="Hauser Group hg mark"):
     return [{"command": "file.new", "params": {"name": name, "width": width, "height": height, "units": "Points",
              "colorMode": "rgb", "backgroundContents": "transparent"}}]
 
-def add(steps, d, fill="#000000", stroke=None, weight=0.75):
+def add(steps, d, fill="#000000", stroke=None, weight=0.75, align="center"):
     steps.append({"command": "path.create", "params": {"d": d}}); ref = f"${len(steps)-1}.id"
     steps.append({"command": "paint.setFill", "params": {"ids": [ref], **({"color": fill} if fill else {"none": True})}})
     steps.append({"command": "paint.setStroke", "params": {"ids": [ref], **({"color": stroke} if stroke else {"none": True})}})
-    if stroke: steps.append({"command": "stroke.set", "params": {"ids": [ref], "weight": weight}})
+    if stroke: steps.append({"command": "stroke.set", "params": {"ids": [ref], "weight": weight, "align": align, "join": "round"}})
 
-def mark(steps, s, ox, oy, h="#000000", g="#000000"):
+def mark(steps, s, ox, oy, h="#000000", g="#000000", outline=None, shadow=0):
     shp, _ = shapes(**P)
-    for p, rs, c in zip(shp, radii(P["S"]), [h, h, g, g]): add(steps, fillet_d(p, rs, s, ox, oy), fill=c)
+    if shadow:
+        for p, rs in zip(shp, radii(P["S"])): add(steps, fillet_d(p, rs, s, ox + shadow*s, oy + shadow*s), fill=outline)
+    for p, rs, c in zip(shp, radii(P["S"]), [h, h, g, g]):
+        add(steps, fillet_d(p, rs, s, ox, oy), fill=c, stroke=outline, weight=OUTLINE*s, align="inside")
 
 def run(steps, *outs):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
@@ -118,12 +129,15 @@ if __name__ == "__main__":
     print(json.dumps({k: round(v, 3) for k, v in metrics(shapes(**P)[0]).items()}))
     # the mark alone, one module of margin all round
     s, m = 8.0, 1.0
-    steps = doc((W + 2*m)*s, (H + 2*m)*s)
-    mark(steps, s, m*s, (m + TOP)*s)
+    steps = doc((W + SHADOW + 2*m)*s, (H + SHADOW + 2*m)*s)
+    mark(steps, s, m*s, (m + TOP)*s, TEAL, CORAL, INK, SHADOW)
     run(steps, "hg-mark.svg", "hg-mark.png")
-    steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, colour")
+    steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, flat")
     mark(steps, s, m*s, (m + TOP)*s, TEAL, CORAL)
-    run(steps, "hg-mark-colour.svg", "hg-mark-colour.png")
+    run(steps, "hg-mark-flat.svg", "hg-mark-flat.png")
+    steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, black")
+    mark(steps, s, m*s, (m + TOP)*s)
+    run(steps, "hg-mark-black.svg", "hg-mark-black.png")
     # construction: metric lines and the stem/gap module
     s, ml, mr, mt = 16.0, 20, 110, 24
     steps = doc(W*s + ml + mr, H*s + 2*mt + 30, "Hauser Group hg mark, construction")

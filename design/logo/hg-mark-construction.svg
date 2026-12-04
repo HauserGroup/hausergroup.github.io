@@ -2,17 +2,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="370" height="268.4" viewBox="0 0 370 268.4">
   <title>Hauser Group hg mark, construction</title>
   <g id="Layer_1" data-name="Layer 1">
-    <line x1="8" y1="28.8" x2="272" y2="28.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
+    <line x1="8" y1="28.8" x2="272" y2="28.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
     <text transform="matrix(1 0 0 1 278 31.8)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="9" fill="#555555"><tspan x="0" y="0">ascender</tspan></text>
-    <line x1="8" y1="84.8" x2="272" y2="84.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
+    <line x1="8" y1="84.8" x2="272" y2="84.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
     <text transform="matrix(1 0 0 1 278 87.8)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="9" fill="#555555"><tspan x="0" y="0">x-height</tspan></text>
-    <line x1="8" y1="164.8" x2="272" y2="164.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
+    <line x1="8" y1="164.8" x2="272" y2="164.8" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
     <text transform="matrix(1 0 0 1 278 167.8)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="9" fill="#555555"><tspan x="0" y="0">baseline</tspan></text>
-    <line x1="8" y1="214.4" x2="272" y2="214.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
+    <line x1="8" y1="214.4" x2="272" y2="214.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
     <text transform="matrix(1 0 0 1 278 217.4)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="9" fill="#555555"><tspan x="0" y="0">descender</tspan></text>
-    <line x1="20" y1="222.4" x2="20" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
-    <line x1="68" y1="222.4" x2="68" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
-    <line x1="84" y1="222.4" x2="84" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-miterlimit="10"/>
+    <line x1="20" y1="222.4" x2="20" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
+    <line x1="68" y1="222.4" x2="68" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
+    <line x1="84" y1="222.4" x2="84" y2="230.4" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-linejoin="round"/>
     <text transform="matrix(1 0 0 1 20 243.2)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="9" fill="#555555"><tspan x="0" y="0">stem 3 : gap 1</tspan></text>
     <path d="M27.72 32.06 L62.26 25.15 C65.23 24.55 68 26.83 68 29.86 L68 155.2 C68 160.5 63.7 164.8 58.4 164.8 L29.6 164.8 C24.3 164.8 20 160.5 20 155.2 L20 41.47 C20 36.89 23.23 32.95 27.72 32.06 Z" fill="#000000"/>
     <path d="M89.74 81.15 L124.28 88.06 C128.77 88.95 132 92.89 132 97.47 L132 155.2 C132 160.5 127.7 164.8 122.4 164.8 L93.6 164.8 C88.3 164.8 84 160.5 84 155.2 L84 85.86 C84 82.83 86.77 80.55 89.74 81.15 Z" fill="#000000"/>

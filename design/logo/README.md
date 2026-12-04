@@ -7,14 +7,20 @@ favicon still use `public/favicon.svg`.
 The full specification (grid, shapes, corner radii, colours, clear space,
 minimum size and usage) is in [SPEC.md](SPEC.md).
 
-- `hg-mark-colour.svg`, `hg-mark-colour.png`: the mark in colour on transparent.
-  The h is KU Teal 400 `#0E5969`; the g is coral `#CF7855`.
-- `hg-mark.svg`, `hg-mark.png`: the mark in black, for single-colour use.
+- `hg-mark.svg`, `hg-mark.png`: the canonical mark on transparent: the h in KU
+  Teal 400 `#0E5969`, the g in coral `#CF7855`, with an ink outline and a hard
+  ink shadow, like the site's cut-paper style.
+- `hg-mark-flat.svg`, `hg-mark-flat.png`: the same colours without outline or
+  shadow, for small sizes.
+- `hg-mark-black.svg`, `hg-mark-black.png`: the mark in black, for single-colour
+  use.
 - `hg-mark-construction.svg`: the mark on its guide lines (ascender, x-height,
   baseline, descender) with the stem-to-gap module.
 - `build_mark.py`: the geometry, the design rules it follows, the corner radii
   and the colours. Run `python3 design/logo/build_mark.py` to rebuild the files
   (needs `~/.local/bin/vectorcraft-cli`). It also prints balance measurements.
+- `explorations/`: studies kept for reference. `outline-options.png` shows the
+  six outline styles; the canonical style is F.
 
 ## Colour
 
@@ -25,5 +31,5 @@ nearly opposite, so they clash a little, but the coral is gentle enough that
 they don't fight. The lighter colour goes on the g because the g carries more
 ink than the h.
 
-Status: the silhouette and colours are settled. A wordmark lockup and the
-favicon are still open.
+Status: the silhouette, colours and style are settled. A wordmark lockup and
+the favicon are still open.
