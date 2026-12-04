@@ -210,7 +210,13 @@ export function initParticleHero(hero) {
           0.95,
         );
       }
-      b.labels.push(["TM" + (i + 1), h.tx * 1.3, top + oy - 0.07, h.tz * 1.3]);
+      b.labels.push([
+        "TM" + (i + 1),
+        h.tx * 1.3,
+        top + oy - 0.07,
+        h.tz * 1.3,
+        1,
+      ]);
     }
     per = n(0.09 / 6);
     for (i = 0; i < 6; i++) {
@@ -361,7 +367,7 @@ export function initParticleHero(hero) {
       );
     }
     b.labels.push(
-      ["G protein", 0.36, 0.78 + oy, 0],
+      ["G protein", 0.48, 0.8 + oy, 0],
       ["lipid bilayer", 0.92, -0.43 + oy, 0],
     );
     return fin(b);
@@ -520,8 +526,17 @@ export function initParticleHero(hero) {
     return fin(b);
   }
 
-  var shapes = [dna(), receptor(), molecule(), people()];
+  const shapeBuilders = [dna, receptor, molecule, people];
+  const shapes = new Array(shapeBuilders.length);
+  function getShape(index) {
+    if (!shapes[index]) {
+      R = rng(7411 + index * 1009);
+      shapes[index] = shapeBuilders[index]();
+    }
+    return shapes[index];
+  }
   /* ---------- particle state ---------- */
+  R = rng(7411);
   var P = new Float32Array(N * 3),
     V = new Float32Array(N * 3),
     K = new Float32Array(N),
@@ -545,6 +560,8 @@ export function initParticleHero(hero) {
     PERIOD = 5.4;
   var W = 0,
     H = 0,
+    cssW = 1,
+    cssH = 1,
     DPR = 1,
     cx = 0,
     cy = 0,
@@ -554,10 +571,24 @@ export function initParticleHero(hero) {
     rotY = 0.3,
     rotX = 0.12;
 
-  var LV = 8,
-    col = [],
+  var TONES = 6,
+    LV = 8,
+    NUM_BUCKETS = TONES * LV,
+    SPRITE_SIZE = 32,
+    SPRITE_R = 14,
+    SPRITE_SCALE = SPRITE_SIZE / (2 * SPRITE_R),
+    solidCol = new Array(TONES),
+    sprites = new Array(TONES),
+    bucketHead = new Int32Array(NUM_BUCKETS),
+    nextIdx = new Int32Array(N),
+    projX = new Float32Array(N),
+    projY = new Float32Array(N),
+    projR = new Float32Array(N),
     labelCol = "#1d1d1d",
-    labelFont = '"IBM Plex Mono",ui-monospace,monospace';
+    labelHaloCol = "#f5f5f3",
+    labelFont = '"IBM Plex Mono",ui-monospace,monospace',
+    labelFontSpec = "",
+    labelWidthCache = new WeakMap();
   var solid = true;
   function hex(value) {
     value = value.trim().replace("#", "");
@@ -565,6 +596,17 @@ export function initParticleHero(hero) {
       value = value[0] + value[0] + value[1] + value[1] + value[2] + value[2];
     var parsed = parseInt(value, 16);
     return [(parsed >> 16) & 255, (parsed >> 8) & 255, parsed & 255];
+  }
+  function makeSprite(rgb) {
+    const c = document.createElement("canvas");
+    c.width = SPRITE_SIZE;
+    c.height = SPRITE_SIZE;
+    const sctx = c.getContext("2d");
+    sctx.fillStyle = "rgb(" + rgb.join(",") + ")";
+    sctx.beginPath();
+    sctx.arc(SPRITE_SIZE / 2, SPRITE_SIZE / 2, SPRITE_R, 0, TAU);
+    sctx.fill();
+    return c;
   }
   function readColors() {
     const style = getComputedStyle(hero);
@@ -578,18 +620,20 @@ export function initParticleHero(hero) {
     ];
     tones.forEach(function ([token, fallback], tone) {
       const rgb = hex(style.getPropertyValue(token) || fallback);
-      col[tone] = Array.from(
-        { length: LV },
-        (_, level) =>
-          "rgba(" + rgb.join(",") + "," + (level / (LV - 1)).toFixed(3) + ")",
-      );
+      solidCol[tone] = "rgb(" + rgb.join(",") + ")";
+      sprites[tone] = makeSprite(rgb);
     });
     labelCol = style.getPropertyValue("--ink").trim() || "#1d1d1d";
+    labelHaloCol = style.getPropertyValue("--bg").trim() || "#f5f5f3";
     labelFont = style.getPropertyValue("--f-mono").trim() || labelFont;
+    labelFontSpec = 10.5 * DPR + "px " + labelFont;
+    labelWidthCache = new WeakMap();
   }
   function resize() {
     const bounds = cv.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
+    cssW = bounds.width;
+    cssH = bounds.height;
     DPR = Math.min(2, window.devicePixelRatio || 1);
     W = cv.width = Math.round(bounds.width * DPR);
     H = cv.height = Math.round(bounds.height * DPR);
@@ -620,8 +664,8 @@ export function initParticleHero(hero) {
     }
     var t = clock,
       el = reduce || snap ? 99 : t - switchT,
-      S = shapes[cur],
-      S0 = shapes[prev];
+      S = getShape(cur),
+      S0 = getShape(prev);
     var fade = solid ? 1 : clamp(0.28 + 0.72 * clamp((el - 1.2) / 0.8));
     solid = false;
     ctx.globalAlpha = 1;
@@ -660,7 +704,11 @@ export function initParticleHero(hero) {
     var sw = reduce ? 0 : Math.max(0, 1 - el / 1.1) * 0.012,
       ss = Math.max(0.8, Math.min(1.4, U / DPR / 300)) * DPR;
     var T = S.T,
-      last = null;
+      halfW = W * 0.5,
+      halfH = H * 0.5,
+      invHalfW = 1 / halfW,
+      invHalfH = 1 / halfH;
+    bucketHead.fill(-1);
 
     for (var i = 0; i < N; i++) {
       var a = i * 3,
@@ -699,6 +747,12 @@ export function initParticleHero(hero) {
         z2 = y * sxr + z1 * cxr;
       var f = 3.4 / (3.4 + z2);
       if (f <= 0) continue;
+      var sx = cx + x1 * U * f,
+        sy = cy + y2 * U * f;
+      var ex = (sx - halfW) * invHalfW,
+        ey = (sy - halfH) * invHalfH,
+        ed2 = ex * ex + ey * ey;
+      if (ed2 >= 1) continue;
       var sh = el > DL[i] ? S : S0,
         bst = 0;
       if (active) {
@@ -706,31 +760,57 @@ export function initParticleHero(hero) {
         bst = Math.exp(-dd * dd);
       }
       var al = sh.al[i] * (0.35 + 0.65 * clamp(0.5 - z2 * 0.45)) + bst * 0.6;
+      if (ed2 > 0.72) al *= (1 - ed2) / 0.28;
       var lv = (Math.min(1, al) * (LV - 1) + 0.5) | 0;
       if (!lv) continue;
-      var c = col[cur === 1 && sh.role[i] ? 1 : sh.tone[i]][lv];
-      if (c !== last) {
-        ctx.fillStyle = c;
-        last = c;
-      }
-      var rr = sh.size[i] * f * ss * (1 + bst * 1.5),
-        sx = cx + x1 * U * f,
-        sy = cy + y2 * U * f;
-      if (rr < 1.1 * DPR) ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
-      else {
-        ctx.beginPath();
-        ctx.arc(sx, sy, rr, 0, TAU);
-        ctx.fill();
+      var tone = cur === 1 && sh.role[i] ? 1 : sh.tone[i];
+      var bucket = tone * LV + lv;
+      projX[i] = sx;
+      projY[i] = sy;
+      projR[i] = sh.size[i] * f * ss * (1 + bst * 1.5);
+      nextIdx[i] = bucketHead[bucket];
+      bucketHead[bucket] = i;
+    }
+
+    var rectCutoff = 1.1 * DPR;
+    for (var tone = 0; tone < TONES; tone++) {
+      var sprite = sprites[tone];
+      ctx.fillStyle = solidCol[tone];
+      for (var level = 1; level < LV; level++) {
+        var idx = bucketHead[tone * LV + level];
+        if (idx === -1) continue;
+        ctx.globalAlpha = level / (LV - 1);
+        while (idx !== -1) {
+          var sx = projX[idx],
+            sy = projY[idx],
+            rr = projR[idx];
+          if (rr < rectCutoff) {
+            ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
+          } else {
+            var rPad = rr * SPRITE_SCALE;
+            ctx.drawImage(sprite, sx - rPad, sy - rPad, rPad * 2, rPad * 2);
+          }
+          idx = nextIdx[idx];
+        }
       }
     }
+    ctx.globalAlpha = 1;
 
     var la = clamp((el - 2) / 0.6);
     if (la > 0) {
       ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = la * 0.85;
       ctx.fillStyle = labelCol;
-      ctx.font = 10.5 * DPR + "px " + labelFont;
+      ctx.strokeStyle = labelHaloCol;
+      ctx.lineWidth = 3.5 * DPR;
+      ctx.lineJoin = "round";
+      ctx.font = labelFontSpec;
       ctx.textAlign = "center";
+      var widths = labelWidthCache.get(S);
+      if (!widths) {
+        widths = S.labels.map((L) => ctx.measureText(L[0]).width / 2 + 8 * DPR);
+        labelWidthCache.set(S, widths);
+      }
+      var projectedLabels = [];
       for (i = 0; i < S.labels.length; i++) {
         var L = S.labels[i];
         x1 = L[1] * cyr + L[3] * syr;
@@ -738,16 +818,42 @@ export function initParticleHero(hero) {
         y2 = L[2] * cxr - z1 * sxr;
         z2 = L[2] * sxr + z1 * cxr;
         f = 3.4 / (3.4 + z2);
-        const labelInset = ctx.measureText(L[0]).width / 2 + 8 * DPR;
-        const labelX = Math.max(
-          labelInset,
-          Math.min(W - labelInset, cx + x1 * U * f),
-        );
-        const labelY = Math.max(
-          15 * DPR,
-          Math.min(H - 10 * DPR, cy + y2 * U * f),
-        );
-        ctx.fillText(L[0], labelX, labelY);
+        var depthAlpha = L[4] ? clamp((0.12 - z2) / 0.28) : 1;
+        if (depthAlpha < 0.08) continue;
+        const labelInset = widths[i];
+        projectedLabels.push({
+          text: L[0],
+          x: Math.max(labelInset, Math.min(W - labelInset, cx + x1 * U * f)),
+          y: Math.max(15 * DPR, Math.min(H - 10 * DPR, cy + y2 * U * f)),
+          halfW: labelInset,
+          z: z2,
+          alpha: la * 0.9 * depthAlpha,
+          depthFade: Boolean(L[4]),
+        });
+      }
+      projectedLabels.sort((a, b) => a.z - b.z);
+      var placed = [];
+      var minYGap = 12 * DPR;
+      for (i = 0; i < projectedLabels.length; i++) {
+        var lbl = projectedLabels[i];
+        if (lbl.depthFade) {
+          var collides = false;
+          for (var pIdx = 0; pIdx < placed.length; pIdx++) {
+            var other = placed[pIdx];
+            if (
+              Math.abs(lbl.x - other.x) < lbl.halfW + other.halfW - 10 * DPR &&
+              Math.abs(lbl.y - other.y) < minYGap
+            ) {
+              collides = true;
+              break;
+            }
+          }
+          if (collides) continue;
+        }
+        placed.push(lbl);
+        ctx.globalAlpha = lbl.alpha;
+        ctx.strokeText(lbl.text, lbl.x, lbl.y);
+        ctx.fillText(lbl.text, lbl.x, lbl.y);
       }
       ctx.globalAlpha = 1;
     }
@@ -781,7 +887,8 @@ export function initParticleHero(hero) {
     }
   }
   function go(next, manual = false) {
-    if (!Number.isInteger(next) || !shapes[next]) return;
+    if (!Number.isInteger(next) || next < 0 || next >= shapeBuilders.length)
+      return;
     manuallySelected = manuallySelected || manual;
     if (next !== cur) {
       prev = cur;
@@ -824,13 +931,13 @@ export function initParticleHero(hero) {
     }
     if (previousTime === null) previousTime = now - 1000 / 60;
     const delta = now - previousTime;
-    // Keep the original 60 Hz spring dynamics on high-refresh screens.
-    if (delta >= 1000 / 60 - 0.25) {
+    // Keep the original 60 Hz spring dynamics on high-refresh screens without skipping 60 Hz frames.
+    if (delta >= 14.5) {
       clock += Math.min(delta, 50) / 1000;
       previousTime = now;
       draw(true, false);
       if (!manuallySelected && clock - autoStart >= 9)
-        go((cur + 1) % shapes.length);
+        go((cur + 1) % shapeBuilders.length);
     }
     schedule();
   }
@@ -848,9 +955,8 @@ export function initParticleHero(hero) {
   });
   cv.addEventListener("pointermove", function (event) {
     if (paused) return;
-    const bounds = cv.getBoundingClientRect();
-    mx = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    my = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+    mx = (event.offsetX / cssW - 0.5) * 2;
+    my = (event.offsetY / cssH - 0.5) * 2;
   });
   cv.addEventListener("pointerleave", function () {
     mx = 0;
