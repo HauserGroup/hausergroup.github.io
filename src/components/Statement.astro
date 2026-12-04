@@ -8,7 +8,9 @@ import { statement } from "../data/site";
 const draft = !statement.text.trim();
 const show =
   !draft || import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
-const text = draft ? "Marin promised to fix this" : statement.text;
+const text = draft
+  ? "Alex's statement goes here: two or three sentences, in his own words, on why the group does this work and what drives it."
+  : statement.text;
 ---
 
 {show && (
