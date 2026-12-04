@@ -1,8 +1,8 @@
 """Hauser Group "hg" mark: four TM helices spelling h and g, the g's tail a flat
 helix (H8). Geometry on a proportional grid (module m; y down, baseline at 0).
 
-Run `python3 design/logo/build_mark.py` to rebuild hg-mark.svg/.png and
-hg-mark-construction.svg with VectorCraft (~/.local/bin/vectorcraft-cli).
+Run `python3 design/logo/build_mark.py` to rebuild hg-mark.svg/.png (black),
+hg-mark-colour.svg/.png (teal and coral) and hg-mark-construction.svg with VectorCraft (~/.local/bin/vectorcraft-cli).
 
 Guidelines applied:
   1. One module: every dimension is a simple multiple of m.
@@ -83,6 +83,11 @@ def fillet_d(pts, rs, s, ox, oy):
         d += " L" + T(*p1) + " C" + T(*c1) + " " + T(*c2) + " " + T(*p2)
     return d + " Z"
 
+# Colour version: h in KU Teal 400; g in a coral of our own, a lighter, more orange,
+# softer relative of KU red (OKLCH L 0.66, C 0.12, H 42). The two hues are nearly
+# opposite (176 deg apart) and the lighter colour sits on the heavier g.
+TEAL, CORAL = "#0E5969", "#CF7855"
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = P["X"] + P["A"] + P["RISE"]/2          # mark top above the baseline
 W, H = 3*(P["S"]+P["GAP"]) + P["S"], TOP + P["D"]
@@ -97,9 +102,9 @@ def add(steps, d, fill="#000000", stroke=None, weight=0.75):
     steps.append({"command": "paint.setStroke", "params": {"ids": [ref], **({"color": stroke} if stroke else {"none": True})}})
     if stroke: steps.append({"command": "stroke.set", "params": {"ids": [ref], "weight": weight}})
 
-def mark(steps, s, ox, oy):
+def mark(steps, s, ox, oy, h="#000000", g="#000000"):
     shp, _ = shapes(**P)
-    for p, rs in zip(shp, radii(P["S"])): add(steps, fillet_d(p, rs, s, ox, oy))
+    for p, rs, c in zip(shp, radii(P["S"]), [h, h, g, g]): add(steps, fillet_d(p, rs, s, ox, oy), fill=c)
 
 def run(steps, *outs):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
@@ -116,6 +121,9 @@ if __name__ == "__main__":
     steps = doc((W + 2*m)*s, (H + 2*m)*s)
     mark(steps, s, m*s, (m + TOP)*s)
     run(steps, "hg-mark.svg", "hg-mark.png")
+    steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, colour")
+    mark(steps, s, m*s, (m + TOP)*s, TEAL, CORAL)
+    run(steps, "hg-mark-colour.svg", "hg-mark-colour.png")
     # construction: metric lines and the stem/gap module
     s, ml, mr, mt = 16.0, 20, 110, 24
     steps = doc(W*s + ml + mr, H*s + 2*mt + 30, "Hauser Group hg mark, construction")
