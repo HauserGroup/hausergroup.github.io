@@ -29,12 +29,13 @@ fails on unformatted files or failed SEO checks, so run both before you push.
 - `src/data/site.ts` — research scales, statement and ways to join.
 - `src/data/profiles.ts` — people, roles, portraits and external profile links.
 - `src/data/publications.ts` — curated publications with DOIs.
+- `src/data/news.ts` — group news, talks, poster prizes, grants and highlights (shown in the homepage carousel and `/news/`).
 - `src/data/structuredData.ts` — Schema.org JSON-LD builders.
 - `src/layouts/Base.astro` — page head, metadata, header and footer.
 - `src/styles/site.css` — colors, type and components.
 - `src/components/` — the logo, particle receptor and page sections.
 - `public/` — files served as-is (`CNAME`, `favicon.svg`, `og-image.png`,
-  portraits).
+  portraits, and optional news photos in `public/news/`).
 - `scripts/check-seo.mjs` — automated build-output SEO verification run in CI.
 - `astro.config.mjs` — site configuration.
 - `design/DESIGN.md` — the design choices behind the site. Read it before

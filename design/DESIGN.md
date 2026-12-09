@@ -64,15 +64,15 @@ effects or gradients.
 - **Few captions.** Don't label things that explain themselves. No eyebrows over
   headings, no notes under drawings. A short neutral tag (`.facts`) is fine when
   it carries information.
-- **Order**: hero → statement → research → latest papers → software → people →
-  work with us.
+- **Order**: hero → statement → research → latest papers → news → software →
+  people → work with us.
 - **Short header & official KU marks.** Left: the four-helix `hg` mark
-  (`public/hg-mark.svg`) + `Hauser Group`. Right: four links (`Research`,
-  `Publications`, `People`, `Join us`) and an official **KU Red (`#901A1E`)**
-  brick button carrying KU's untouched **Negative White Mini-logo**
-  (`public/ku-minilogo-en-white.svg`) + `↗`. The footer carries KU's untouched
-  **official digital vector seal** (`public/ku-digi-logo-en.svg`). Never
-  recolor or tilt KU's official logos.
+  (`public/hg-mark.svg`) + `Hauser Group`. Right: five links (`Research`,
+  `Publications`, `News`, `People`, `Join us`) and an official **KU Red
+  (`#901A1E`)** brick button carrying KU's untouched **Negative White
+  Mini-logo** (`public/ku-minilogo-en-white.svg`) + `↗`. The footer carries KU's
+  untouched **official digital vector seal** (`public/ku-digi-logo-en.svg`).
+  Never recolor or tilt KU's official logos.
 
 ## Color — LEGO primaries
 
