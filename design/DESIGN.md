@@ -38,7 +38,7 @@ only where listed:
 - **The statement sheet**: a flat white sheet laid across the bottom of the hero
   with the group leader's quote in italic EB Garamond.
 - **Tilted backing paper**: each portrait is pasted on a tilted outlined sheet
-  in a solid primary color (`#1E4FC2`, `#D92D1C`, `#F6C51B`, `#178553`); it
+  in a solid primary color (`#1E4FC2`, `#D92D1C`, `#F6C51B`, `#147A4B`); it
   straightens on hover.
 - **The lifted brick**: the swapped `R3.50C` residue brick tucked beside the
   research heading.
@@ -86,7 +86,7 @@ header button and footer seal:
 | Blue             | `--blue` / `--blue-p` / `-t`     | `#1E4FC2` / `#C2D3F7` / `#E5ECFB` | Hero halftone sky, CurveBook shadow, default brick buttons          |
 | Red              | `--red` / `--red-p` / `-t`       | `#D92D1C` / `#F6C9C2` / `#FBE7E3` | Swapped `R3.50C` brick, molecular pharmacology card, ligand spark   |
 | Yellow           | `--yellow` / `--yellow-p` / `-t` | `#F6C51B` / `#FAE490` / `#FDF4D2` | Taped `34%` post-it, _Work With Us_ sheet, scikit-opls, paper hover |
-| Green            | `--green` / `--green-p` / `-t`   | `#178553` / `#BAE3CF` / `#E1F1E8` | Peptide–receptor card, G-protein particles, portrait backing sheets |
+| Green            | `--green` / `--green-p` / `-t`   | `#147A4B` / `#BAE3CF` / `#E1F1E8` | Peptide–receptor card, G-protein particles, portrait backing sheets |
 | KU institutional | `--ku-red`                       | `#901A1E`                         | Header UCPH button (with Negative White Mini-logo) and footer seal  |
 | Ink / warm paper | `--ink` / `--bg`                 | `#17171A` / `#FBFBF9`             | All headings, `1.5px` borders, page ground                          |
 

@@ -613,8 +613,8 @@ export function initParticleHero(hero) {
     const tones = [
       ["--blue", "#1e4fc2"],
       ["--red", "#d92d1c"],
-      ["--green", "#178553"],
-      ["--yellow", "#f6c51b"],
+      ["--green", "#147a4b"],
+      ["--yellow-text", "#8a6900"],
       ["--ink-2", "#6a6a70"],
       ["--blue-p", "#c2d3f7"],
     ];
