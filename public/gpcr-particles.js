@@ -584,8 +584,8 @@ export function initParticleHero(hero) {
     projX = new Float32Array(N),
     projY = new Float32Array(N),
     projR = new Float32Array(N),
-    labelCol = "#1d1d1d",
-    labelHaloCol = "#f5f5f3",
+    labelCol = "#17171a",
+    labelHaloCol = "#fbfbf9",
     labelFont = '"IBM Plex Mono",ui-monospace,monospace',
     labelFontSpec = "",
     labelWidthCache = new WeakMap();
@@ -611,20 +611,20 @@ export function initParticleHero(hero) {
   function readColors() {
     const style = getComputedStyle(hero);
     const tones = [
-      ["--sun-blue", "#2570ac"],
-      ["--ku-red-300", "#c73028"],
-      ["--sun-green", "#2d8259"],
-      ["--sun-teal", "#1e8794"],
-      ["--ink-2", "#5d5b56"],
-      ["--sun-blue-p", "#afcde3"],
+      ["--blue", "#1e4fc2"],
+      ["--red", "#d92d1c"],
+      ["--green", "#147a4b"],
+      ["--yellow-text", "#8a6900"],
+      ["--ink-2", "#6a6a70"],
+      ["--blue-p", "#c2d3f7"],
     ];
     tones.forEach(function ([token, fallback], tone) {
       const rgb = hex(style.getPropertyValue(token) || fallback);
       solidCol[tone] = "rgb(" + rgb.join(",") + ")";
       sprites[tone] = makeSprite(rgb);
     });
-    labelCol = style.getPropertyValue("--ink").trim() || "#1d1d1d";
-    labelHaloCol = style.getPropertyValue("--bg").trim() || "#f5f5f3";
+    labelCol = style.getPropertyValue("--ink").trim() || "#17171a";
+    labelHaloCol = style.getPropertyValue("--bg").trim() || "#fbfbf9";
     labelFont = style.getPropertyValue("--f-mono").trim() || labelFont;
     labelFontSpec = 10.5 * DPR + "px " + labelFont;
     labelWidthCache = new WeakMap();

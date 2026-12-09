@@ -54,6 +54,22 @@ const dateLabel = (value: string) =>
     margin: 0;
     border-top: 2px solid var(--ink);
   }
+  .latest-list li:nth-child(4n + 1) {
+    --row-bg: var(--blue-t);
+    --row-c: var(--blue);
+  }
+  .latest-list li:nth-child(4n + 2) {
+    --row-bg: var(--red-t);
+    --row-c: var(--red);
+  }
+  .latest-list li:nth-child(4n + 3) {
+    --row-bg: var(--green-t);
+    --row-c: var(--green);
+  }
+  .latest-list li:nth-child(4n + 4) {
+    --row-bg: var(--yellow-t);
+    --row-c: var(--yellow-text);
+  }
   .latest-paper {
     display: grid;
     grid-template-columns: minmax(140px, 21%) 1fr 24px;
@@ -66,7 +82,7 @@ const dateLabel = (value: string) =>
   }
   .latest-paper:hover,
   .latest-paper:focus-visible {
-    background: var(--sun-yellow-t);
+    background: var(--row-bg);
   }
   .latest-meta {
     display: flex;
@@ -96,9 +112,11 @@ const dateLabel = (value: string) =>
   .latest-arrow {
     font: 20px/1.2 var(--f-mono);
     color: var(--ink-2);
+    transition: color 120ms ease;
   }
-  .latest-paper:hover .latest-arrow {
-    color: var(--ku-red-300);
+  .latest-paper:hover .latest-arrow,
+  .latest-paper:focus-visible .latest-arrow {
+    color: var(--row-c);
   }
   @media (max-width: 700px) {
     .latest-papers {

@@ -53,7 +53,7 @@ colour, outlined in ink, and casts a hard ink shadow.
 
 | Part    | Value                                                                    |
 | ------- | ------------------------------------------------------------------------ |
-| Fill    | Teal on the h, coral on the g (see Colour)                               |
+| Fill    | Four LEGO-inspired primaries, one per helix (see Colour)                 |
 | Outline | 0.3 u of ink, drawn inside each shape's edge                             |
 | Shadow  | An ink copy of each shape, 0.6 u right and 0.6 u down, behind all shapes |
 
@@ -79,22 +79,22 @@ above the tail stays crisp.
 
 ## Colour
 
-| Part  | Colour      | Hex       | RGB        | OKLCH            | CMYK (approx.) |
-| ----- | ----------- | --------- | ---------- | ---------------- | -------------- |
-| h     | KU Teal 400 | `#0E5969` | 14 89 105  | 0.429 0.072 217° | 94 56 46 16    |
-| g     | Coral       | `#CF7855` | 207 120 85 | 0.661 0.120 42°  | 19 62 73 0     |
-| Ink   | KU black    | `#1D1D1D` | 29 29 29   | 0.231 0 –        | 0 0 0 90       |
-| Black | Black       | `#000000` | 0 0 0      |                  | 0 0 0 100      |
+| Part      | Colour | Hex       | RGB        | OKLCH            |
+| --------- | ------ | --------- | ---------- | ---------------- |
+| h stem    | Blue   | `#1E4FC2` | 30 79 194  | 0.453 0.193 263° |
+| h shldr   | Red    | `#D92D1C` | 217 45 28  | 0.565 0.214 31°  |
+| g bowl    | Green  | `#178553` | 23 133 83  | 0.545 0.123 157° |
+| g stem/H8 | Yellow | `#F6C51B` | 246 197 27 | 0.834 0.168 89°  |
+| Ink       | Ink    | `#17171A` | 23 23 26   | 0.205 0.005 285° |
+| Black     | Black  | `#000000` | 0 0 0      | –                |
 
-- The teal is KU Teal 400 from KU's web palette. The coral is not a KU colour:
-  it is a lighter, more orange, softer relative of KU red.
-- The ink (outline and shadow) is KU black, the same ink as the site's borders
-  and shadows. Its CMYK value is KU's own.
-- The lighter colour always goes on the g, because the g carries about 17% more
-  ink than the h. Never swap the two.
-- The CMYK values were converted with a generic SWOP-like profile and are only a
-  starting point. For print, give the printer the hex values, ask them to
-  convert with their own profile, and check a proof.
+- The four helix fills match the site's four LEGO-inspired primary colours.
+- The ink (outline and shadow) is `--ink` (`#17171A`), the same ink as the
+  site's borders and shadows.
+- The lightest primary (yellow) goes on the g's stem and tail, because that
+  shape carries the most ink.
+- For print, give the printer the hex values, ask them to convert with their
+  own profile, and check a proof.
 - No Pantone colours are defined yet. If you need them, pick them by eye
   against a printed swatch book.
 
@@ -107,8 +107,8 @@ above the tail stays crisp.
 | Black     | Single-colour print and documents                                          | `hg-mark-black.svg/png` |
 | White     | Dark, coloured or photographic backgrounds. Fill every shape white         | not exported yet        |
 
-The teal and the ink are too dark to show on dark backgrounds, so use the white
-version there.
+The blue, green and ink are too dark to show on dark backgrounds, so use the
+white version there.
 
 ## Clear space and size
 
@@ -129,7 +129,7 @@ version there.
 
 - Stretch, slant, rotate or flip it.
 - Change the gaps, the angles or the radii.
-- Recolour it or swap the two colours.
+- Recolour it or swap the helix colours.
 - Change the outline's width or the shadow's offset or direction.
 - Draw it as outlines only, or add glows, gradients or textures.
 - Put the colour version on a dark or busy background. Use the white version.

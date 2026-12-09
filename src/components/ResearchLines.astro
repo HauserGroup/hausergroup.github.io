@@ -77,21 +77,21 @@ const sequence = [
     box-shadow: 4px 4px 0 var(--c);
   }
   .b {
-    --shade: var(--sun-blue-p);
-    --c: var(--sun-blue);
+    --shade: var(--blue-p);
+    --c: var(--blue);
   }
   .y {
-    --shade: var(--sun-teal-p);
-    --c: var(--sun-teal);
+    --shade: var(--green-p);
+    --c: var(--green);
   }
   .r {
-    --shade: var(--ku-red-200);
-    --c: var(--ku-red-300);
+    --shade: var(--red-p);
+    --c: var(--red);
   }
   .illustration :global(.research-icon) {
     height: 118px;
     width: auto;
-    filter: drop-shadow(3px 4px 0 rgb(29 29 29 / 0.14));
+    filter: drop-shadow(3px 4px 0 rgb(23 23 26 / 0.14));
   }
   h3 {
     max-width: 24ch;
@@ -105,6 +105,12 @@ const sequence = [
     margin-top: auto;
     padding-top: 6px;
     font-size: 14.5px;
+    transition: color 120ms ease;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--c);
+    text-decoration-color: var(--c);
   }
   @media (max-width: 820px) {
     .line-list {

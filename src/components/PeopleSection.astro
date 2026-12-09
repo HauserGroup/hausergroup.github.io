@@ -49,16 +49,24 @@ const Heading = standalone ? "h1" : "h2";
     text-decoration: none;
   }
   .person.b {
-    --sheet: var(--sun-blue-p);
+    --sheet: var(--blue);
+    --hover-c: var(--blue);
+    --arrow-fg: var(--white);
   }
   .person.r {
-    --sheet: var(--ku-red-200);
+    --sheet: var(--red);
+    --hover-c: var(--red);
+    --arrow-fg: var(--white);
   }
   .person.y {
-    --sheet: var(--sun-yellow);
+    --sheet: var(--yellow);
+    --hover-c: var(--yellow-text);
+    --arrow-fg: var(--ink);
   }
   .person.g {
-    --sheet: var(--sun-teal-p);
+    --sheet: var(--green);
+    --hover-c: var(--green);
+    --arrow-fg: var(--white);
   }
   .person:nth-child(4n + 2) {
     --tilt: 1.8deg;
@@ -69,7 +77,7 @@ const Heading = standalone ? "h1" : "h2";
   .person:nth-child(4n) {
     --tilt: 2.3deg;
   }
-  /* Each portrait sits on a slightly tilted cut-paper sheet in an airy KU -200 tint. */
+  /* Each portrait sits on a slightly tilted cut-paper sheet in a solid primary color. */
   .frame {
     position: relative;
     margin: 0 8px 8px 0;
@@ -114,14 +122,16 @@ const Heading = standalone ? "h1" : "h2";
   }
   .person:hover .name,
   .person:focus-visible .name {
-    color: var(--ku-red-300);
+    color: var(--hover-c);
     text-decoration: underline;
+    text-decoration-color: var(--sheet);
+    text-decoration-thickness: 2.5px;
     text-underline-offset: 3px;
   }
   .person:hover .open-profile,
   .person:focus-visible .open-profile {
     opacity: 1;
-    background: var(--ink);
-    color: var(--white);
+    background: var(--sheet);
+    color: var(--arrow-fg);
   }
 </style>

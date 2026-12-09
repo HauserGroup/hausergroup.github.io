@@ -119,6 +119,12 @@ const breadcrumbs = breadcrumbJsonLd(
   }
   .back {
     text-underline-offset: 4px;
+    transition: color 120ms ease;
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--c);
   }
   .profile-grid {
     display: grid;
@@ -153,10 +159,15 @@ const breadcrumbs = breadcrumbJsonLd(
     padding: 12px 4px;
     font-weight: 500;
     text-decoration: none;
+    transition: background-color 120ms ease;
   }
   li a:hover,
   li a:focus-visible {
     background: var(--t);
+  }
+  li a:hover > :last-child,
+  li a:focus-visible > :last-child {
+    color: var(--accent);
   }
   @media (max-width: 680px) {
     .profile-grid {

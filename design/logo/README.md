@@ -1,15 +1,16 @@
-# hg mark (proposed)
+# hg mark
 
 A logo mark that spells "hg" with four transmembrane helices. The g's tail is a
-flat helix, like helix 8 of a GPCR. The site does not use it yet: the header and
-favicon still use `public/favicon.svg`.
+flat helix, like helix 8 of a GPCR. The site header uses the canonical non-flat
+mark (`public/hg-mark.svg`) and the favicon uses `public/favicon.svg`.
 
 The full specification (grid, shapes, corner radii, colours, clear space,
 minimum size and usage) is in [SPEC.md](SPEC.md).
 
-- `hg-mark.svg`, `hg-mark.png`: the canonical mark on transparent: the h in KU
-  Teal 400 `#0E5969`, the g in coral `#CF7855`, with an ink outline and a hard
-  ink shadow, like the site's cut-paper style.
+- `hg-mark.svg`, `hg-mark.png`: the canonical mark on transparent: the four
+  helices in the site's four LEGO-inspired primaries (`#1E4FC2`, `#D92D1C`,
+  `#178553`, `#F6C51B`), with an ink outline (`#17171A`) and a hard ink shadow,
+  like the site's cut-paper style.
 - `hg-mark-flat.svg`, `hg-mark-flat.png`: the same colours without outline or
   shadow, for small sizes.
 - `hg-mark-black.svg`, `hg-mark-black.png`: the mark in black, for single-colour
@@ -29,12 +30,10 @@ minimum size and usage) is in [SPEC.md](SPEC.md).
 
 ## Colour
 
-The h is KU Teal 400 and the g is a coral of our own. The coral is not in the
-KU palette: it is a lighter, more orange, softer relative of KU red (OKLCH
-L 0.66, C 0.12, H 42, against Rød 300's 0.55, 0.19, 28). The two hues are
-nearly opposite, so they clash a little, but the coral is gentle enough that
-they don't fight. The lighter colour goes on the g because the g carries more
-ink than the h.
+Each of the four helices takes one of the website's four LEGO-inspired primary
+colours: blue `#1E4FC2` (TM1), red `#D92D1C` (TM2), green `#178553` (TM3), and
+yellow `#F6C51B` (TM4 + H8). The lightest primary sits on the g's stem and tail
+because that shape carries the most ink.
 
-Status: the silhouette, colours and style are settled. A wordmark lockup and
-the favicon are still open.
+Status: the silhouette, colours and style are settled. A simplified small-size
+favicon is still open.
