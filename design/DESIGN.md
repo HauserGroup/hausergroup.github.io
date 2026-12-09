@@ -32,29 +32,29 @@ Calm is the base, but a page with only straight, pale boxes feels like a
 template. A few hand-placed paper moments keep it playful. Use only these, and
 only where listed:
 
-- **Post-it** (`.sticker`): the soft Copenhagen butter/ochre (`#F3DE9B`) `34%`
-  note with crisp `#1D1D1D` Fraunces numerals taped to the corner of the
-  receptor animation.
+- **Post-it** (`.sticker`): the LEGO yellow (`#F6C51B`) `34%` note with
+  crisp `#17171A` Fraunces numerals taped to the corner of the receptor
+  animation.
 - **The statement sheet**: a flat white sheet laid across the bottom of the hero
   with the group leader's quote in italic EB Garamond.
 - **Tilted backing paper**: each portrait is pasted on a tilted outlined sheet
-  in an airy sunlit tint (`#AFCDE3`, `#EDCFD4`, `#F3DE9B`, `#B7D7DE`); it
+  in a solid primary color (`#1E4FC2`, `#D92D1C`, `#F6C51B`, `#178553`); it
   straightens on hover.
 - **The lifted brick**: the swapped `R3.50C` residue brick tucked beside the
   research heading.
-- **Matching cut edges** (`.cut-bottom`, `.cut-top`): the June-sky hero's
-  bottom edge and the warm ochre "Work With Us" sheet's top edge are cut with
+- **Matching cut edges** (`.cut-bottom`, `.cut-top`): the pale blue hero's
+  bottom edge and the pale yellow "Work With Us" sheet's top edge are cut with
   the same uneven line, so the page opens cool and closes warm.
 
-Headings stay plain `#1D1D1D` ink: no colored highlights behind words, and no
-corporate navy (`#103F65`) or multi-color gradients.
+Headings stay plain `#17171A` ink: no colored highlights behind words, and no
+multi-color gradients.
 
 Tilts stay between 1° and 7°. Nothing animates except the receptor (which stays
 calmly on its active scene until clicked) and the button press.
 
-**One material.** Everything is flat cut paper: solid sunlit color or white,
-square corners, short hard offset shadows (in ink or Risograph spot colors). No
-glossy effects or gradients.
+**One material.** Everything is flat cut paper: solid color or white, square
+corners, short hard offset shadows (in ink or primary spot colors). No glossy
+effects or gradients.
 
 ## How the homepage tells the story
 
@@ -66,37 +66,34 @@ glossy effects or gradients.
   it carries information.
 - **Order**: hero → statement → research → latest papers → software → people →
   work with us.
-- **Short header & official KU marks.** Left: the 7-helix rosette + `Hauser
-Group`. Right: four links (`Research`, `Publications`, `People`, `Join us`)
-  and an official **KU Red (`#901A1E`)** brick button carrying KU's untouched
-  **Negative White Mini-logo** (`public/ku-minilogo-en-white.svg`) + `↗`. The
-  footer carries KU's untouched **official digital vector seal**
-  (`public/ku-digi-logo-en.svg`). Never recolor or tilt KU's official logos.
+- **Short header & official KU marks.** Left: the four-helix `hg` mark
+  (`public/hg-mark.svg`) + `Hauser Group`. Right: four links (`Research`,
+  `Publications`, `People`, `Join us`) and an official **KU Red (`#901A1E`)**
+  brick button carrying KU's untouched **Negative White Mini-logo**
+  (`public/ku-minilogo-en-white.svg`) + `↗`. The footer carries KU's untouched
+  **official digital vector seal** (`public/ku-digi-logo-en.svg`). Never
+  recolor or tilt KU's official logos.
 
-## Color — KU on a sunny day
+## Color — LEGO primaries
 
-Built from the
-[University of Copenhagen's Copenhagen-inspired hues](https://www.ku.dk/designguide/en/colours)
-(red brick, lakes & sky, weathered copper roofs, green parks) lifted from
-November overcast into crisp June daylight, plus Indre By's warm yellow plaster
-and sunlit cream paper — keeping official **KU Red (`#901A1E`)** untouched on
-the UCPH header button and footer seal:
+Built on the four primary building-brick colors from the original site design,
+paired with pale `-p` tints for cut-paper backing sheets and `-t` tints for
+halftone fields — keeping official **KU Red (`#901A1E`)** untouched on the UCPH
+header button and footer seal:
 
-| Role               | Token(s)                        | Hex                               | Use                                                                 |
-| ------------------ | ------------------------------- | --------------------------------- | ------------------------------------------------------------------- |
-| KU institutional   | `--ku-red`                      | `#901A1E`                         | Header UCPH button (with Negative White Mini-logo) and footer seal  |
-| Sunlit lake blue   | `--sun-blue` / `-p` / `-t`      | `#2570AC` / `#AFCDE3` / `#E4EFF8` | Hero halftone sky, CurveBook, default brick buttons                 |
-| Sunlit ochre       | `--sun-yellow` / `-p` / `-dot`  | `#F3DE9B` / `#F6E8BC` / `#B88B1E` | Taped `34%` post-it, _Work With Us_ sheet, scikit-opls, paper hover |
-| Danish brick/blush | `--ku-red-300` / `--ku-red-200` | `#C73028` / `#EDCFD4`             | Swapped `R3.50C` brick, molecular pharmacology card, ligand spark   |
-| Copper patina      | `--sun-teal` / `-p`             | `#1E8794` / `#B7D7DE`             | Peptide–receptor card, tilted portrait backing sheets               |
-| Botanical green    | `--sun-green`                   | `#2D8259`                         | G-protein particle cluster & receptor accents                       |
-| Ink / warm paper   | `--ink` / `--bg`                | `#1D1D1D` / `#FCF9F2`             | All headings, `1.5px` borders, sunlit page ground                   |
+| Role             | Token(s)                         | Hex                               | Use                                                                 |
+| ---------------- | -------------------------------- | --------------------------------- | ------------------------------------------------------------------- |
+| Blue             | `--blue` / `--blue-p` / `-t`     | `#1E4FC2` / `#C2D3F7` / `#E5ECFB` | Hero halftone sky, CurveBook shadow, default brick buttons          |
+| Red              | `--red` / `--red-p` / `-t`       | `#D92D1C` / `#F6C9C2` / `#FBE7E3` | Swapped `R3.50C` brick, molecular pharmacology card, ligand spark   |
+| Yellow           | `--yellow` / `--yellow-p` / `-t` | `#F6C51B` / `#FAE490` / `#FDF4D2` | Taped `34%` post-it, _Work With Us_ sheet, scikit-opls, paper hover |
+| Green            | `--green` / `--green-p` / `-t`   | `#178553` / `#BAE3CF` / `#E1F1E8` | Peptide–receptor card, G-protein particles, portrait backing sheets |
+| KU institutional | `--ku-red`                       | `#901A1E`                         | Header UCPH button (with Negative White Mini-logo) and footer seal  |
+| Ink / warm paper | `--ink` / `--bg`                 | `#17171A` / `#FBFBF9`             | All headings, `1.5px` borders, page ground                          |
 
 Rules:
 
-- **Skip `-400` corporate dark shades** (`#103F65`, `#244C3A`, `#0E5969`,
-  `#A5000C`) in UI chrome, and keep surfaces flat single-hue paper (no gradients).
-- **Keep `#1D1D1D` ink text on yellow** (never red text on yellow).
+- Keep surfaces flat single-hue paper (no gradients).
+- **Keep `#17171A` ink text on yellow** (never red or white text on yellow).
 - **Never alter KU logo colors** — use official untouched assets (`ku-minilogo-en-white.svg`
   on `#901A1E`, `ku-digi-logo-en.svg` on light ground).
 - Light theme only, by choice. The paper metaphor depends on a light warm page.
@@ -123,10 +120,10 @@ Rules:
 
 **Halftone field (`.dots`)**: a pale tint with a 10 px grid of dots fading
 upward (or downward in the hero so the text below stays clean). Used for the
-hero, research banners, software icons and closing sheet.
+hero, research banners and closing sheet.
 
-**Hero**: the particle receptor sits directly on the flat June-sky halftone
-field inside a soft circular white glow, with the taped ochre `34%` post-it on
+**Hero**: the particle receptor sits directly on the flat pale-blue halftone
+field inside a soft circular white glow, with the taped yellow `34%` post-it on
 its corner. The animation stays calmly on the selected scene until a visitor
 clicks another view.
 
@@ -137,14 +134,14 @@ with `PUBLIC_SHOW_DRAFTS=1`).
 
 **Three Lines Of Work** (`src/components/ResearchLines.astro`): the research
 section (`/#research` and `/about/`), pairing the heading with the compact
-inline `DRY` / `R3.50C` residue bricks and three compact cut-paper banners (sky
-blue, copper patina, blush pink) casting colored Risograph offset shadows, each
-linking to a representative paper. The copy lives in `researchLines` in
-`src/data/site.ts`.
+inline `DRY` / `R3.50C` residue bricks and three compact cut-paper banners (blue,
+green, red) casting colored offset shadows, each linking to a representative
+paper. The copy lives in `researchLines` in `src/data/site.ts`.
 
 **Software** (`.tool`): two compact entries side by side under a 2 px ink
-rule, like the scales and the join list. Each is a small halftone icon, the
-name, one sentence, a couple of tags and a button. No boxes.
+rule, like the scales and the join list. Each has its official logo on a crisp
+white tile with a colored offset shadow, the name, one sentence, a couple of
+tags and a button. No boxes.
 
 **Button (`.btn`)**: a brick. Solid primary fill, 1.5 px ink border, 3 px hard
 ink shadow. On press it moves 3 px down and right and the shadow disappears, so

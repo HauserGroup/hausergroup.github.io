@@ -119,6 +119,12 @@ const breadcrumbs = breadcrumbJsonLd(
   }
   .back {
     text-underline-offset: 4px;
+    transition: color 120ms ease;
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--c);
   }
   .profile-grid {
     display: grid;
@@ -146,6 +152,22 @@ const breadcrumbs = breadcrumbJsonLd(
   li {
     border-bottom: 1px solid var(--line);
   }
+  li:nth-child(4n + 1) {
+    --row-bg: var(--blue-t);
+    --row-c: var(--blue);
+  }
+  li:nth-child(4n + 2) {
+    --row-bg: var(--red-t);
+    --row-c: var(--red);
+  }
+  li:nth-child(4n + 3) {
+    --row-bg: var(--green-t);
+    --row-c: var(--green);
+  }
+  li:nth-child(4n + 4) {
+    --row-bg: var(--yellow-t);
+    --row-c: var(--yellow-text);
+  }
   li a {
     display: flex;
     justify-content: space-between;
@@ -153,10 +175,15 @@ const breadcrumbs = breadcrumbJsonLd(
     padding: 12px 4px;
     font-weight: 500;
     text-decoration: none;
+    transition: background-color 120ms ease;
   }
   li a:hover,
   li a:focus-visible {
-    background: var(--t);
+    background: var(--row-bg);
+  }
+  li a:hover > :last-child,
+  li a:focus-visible > :last-child {
+    color: var(--row-c);
   }
   @media (max-width: 680px) {
     .profile-grid {

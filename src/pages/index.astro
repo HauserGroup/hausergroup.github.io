@@ -44,8 +44,8 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     <div class="wrap join-inner">
       <h2>Work With Us</h2>
       <ul class="join-list">
-        {joinOptions.map(({ title, short, label, href }) => (
-          <li>
+        {joinOptions.map(({ title, short, label, href, color }) => (
+          <li class={color}>
             <h3>{title}</h3>
             <p>{short}</p>
             <a class="text-link" href={href}>
@@ -59,15 +59,15 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
 </Base>
 
 <style>
-  /* Closing sheet with a cut top edge, in soft sunlit Copenhagen ochre
-     with warm golden-ochre halftone studs, mirroring the June-sky blue hero above. */
+  /* Closing sheet with a cut top edge, in pale LEGO yellow
+     with halftone studs, mirroring the blue hero above. */
   .join-sheet {
     margin-top: 64px;
-    background: var(--sun-yellow-p);
+    background: var(--yellow-t);
     color: var(--ink);
   }
   .join-sheet.dots::before {
-    opacity: 0.34;
+    opacity: 0.55;
   }
   .join-inner {
     padding-block: 76px 68px;
@@ -92,6 +92,11 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     gap: 8px;
     padding-top: 14px;
     border-top: 2px solid var(--ink);
+    transition: border-top-color 120ms ease;
+  }
+  .join-list li:has(a:hover),
+  .join-list li:has(a:focus-visible) {
+    border-top-color: var(--c);
   }
   .join-list h3 {
     font-size: 1.22rem;
@@ -104,6 +109,11 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
     margin-top: auto;
     color: var(--ink);
     font-weight: 600;
+  }
+  .join-list li .text-link:hover,
+  .join-list li .text-link:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--c);
   }
   @media (max-width: 1000px) {
     .join-list {

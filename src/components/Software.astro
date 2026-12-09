@@ -6,32 +6,16 @@ const { standalone = false } = Astro.props;
   <div class="head">{standalone ? <h1>Software</h1> : <h2>Software</h2>}</div>
   <div class="tools">
     <article class="tool">
-      <div class="tool-icon dots b">
-        <svg
-          viewBox="0 0 320 240"
-          role="img"
-          aria-label="Dose–response curve fitted through data points"
-        >
-          <path
-            d="M30 20 V210 H305"
-            fill="none"
-            stroke="var(--ink)"
-            stroke-width="3"
-          ></path>
-          <path
-            d="M30 196 C100 196 140 180 165 120 S230 44 300 44"
-            fill="none"
-            stroke="var(--ink)"
-            stroke-width="6"
-          ></path>
-          <g fill="var(--sun-blue)" stroke="var(--ink)" stroke-width="3">
-            <circle cx="60" cy="191" r="13"></circle>
-            <circle cx="120" cy="180" r="13"></circle>
-            <circle cx="165" cy="118" r="13"></circle>
-            <circle cx="210" cy="66" r="13"></circle>
-            <circle cx="270" cy="46" r="13"></circle>
-          </g>
-        </svg>
+      <div class="tool-icon b">
+        <img
+          class="tool-logo-wide"
+          src="/software/curvebook.svg"
+          width="512"
+          height="512"
+          alt="CurveBook logo"
+          loading={standalone ? "eager" : "lazy"}
+          decoding="async"
+        />
       </div>
       <div class="tool-text">
         <h3>CurveBook</h3>
@@ -54,30 +38,15 @@ const { standalone = false } = Astro.props;
     </article>
 
     <article class="tool">
-      <div class="tool-icon dots y">
-        <svg
-          viewBox="0 0 320 240"
-          role="img"
-          aria-label="Score plot with two groups separated along the predictive component"
-        >
-          <path
-            d="M160 20 V220 M20 120 H300"
-            fill="none"
-            stroke="var(--ink)"
-            stroke-width="3"
-            stroke-dasharray="8 9"
-          ></path>
-          <g fill="#fff" stroke="var(--ink)" stroke-width="3.5">
-            <circle cx="78" cy="88" r="15"></circle>
-            <circle cx="106" cy="140" r="15"></circle>
-            <circle cx="66" cy="150" r="15"></circle>
-          </g>
-          <g fill="var(--sun-yellow)" stroke="var(--ink)" stroke-width="3.5">
-            <rect x="200" y="70" width="28" height="28"></rect>
-            <rect x="236" y="120" width="28" height="28"></rect>
-            <rect x="196" y="140" width="28" height="28"></rect>
-          </g>
-        </svg>
+      <div class="tool-icon y">
+        <img
+          src="/software/scikit-opls.svg"
+          width="512"
+          height="512"
+          alt="scikit-opls logo"
+          loading={standalone ? "eager" : "lazy"}
+          decoding="async"
+        />
       </div>
       <div class="tool-text">
         <h3>scikit-opls</h3>

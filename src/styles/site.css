@@ -1,55 +1,37 @@
 /*
-  Hauser Group site styles — "KU on a sunny day".
-  Built on the University of Copenhagen's Copenhagen-inspired hues (red brick,
-  lakes & sky, weathered copper roofs, green parks) lifted from November
-  overcast into crisp June daylight, plus Indre By's warm yellow plaster and
-  sunlit cream paper — keeping official KU Red (#901a1e) on the UCPH anchor.
+  Hauser Group site styles. See design/DESIGN.md for the reasoning.
+  Built on the four LEGO-inspired primary colors (blue, red, yellow, green)
+  and crisp cut-paper surfaces — keeping official KU Red (#901a1e) on the UCPH anchor.
 */
 :root {
-  /* Official KU anchor + sunlit Copenhagen hue family. */
+  /* Official KU anchor. */
   --ku-red: #901a1e;
-  --ku-red-100: #f4e9ea;
-  --ku-red-200: #edcfd4;
-  --ku-red-300: #c73028;
 
-  --sun-blue: #2570ac;
-  --sun-blue-p: #afcde3;
-  --sun-blue-t: #e4eff8;
+  /* Four LEGO-inspired primary colors, pale p-tints for paper sheets, and t-tints for halftone fields. */
+  --blue: #1e4fc2;
+  --blue-p: #c2d3f7;
+  --blue-t: #e5ecfb;
 
-  --sun-teal: #1e8794;
-  --sun-teal-p: #b7d7de;
-  --sun-teal-t: #e2f1f3;
+  --red: #d92d1c;
+  --red-p: #f6c9c2;
+  --red-t: #fbe7e3;
 
-  --sun-green: #2d8259;
-  --sun-green-p: #b0cabe;
-  --sun-green-t: #e6f2ec;
+  --yellow: #f6c51b;
+  --yellow-p: #fae490;
+  --yellow-t: #fdf4d2;
+  --yellow-text: #b58a00;
 
-  --sun-yellow: #f3de9b;
-  --sun-yellow-p: #f6e8bc;
-  --sun-yellow-t: #fbf3d9;
-  --sun-yellow-dot: #b88b1e;
-  --sun-yellow-ink: #8f6b12;
+  --green: #178553;
+  --green-p: #bae3cf;
+  --green-t: #e1f1e8;
 
-  /* Sunlit cream paper ground + crisp ink. */
+  /* Warm white paper ground + crisp ink. */
   --white: #ffffff;
-  --bg: #fcf9f2;
-  --surface-alt: #f2ece0;
-  --ink: #1d1d1d;
-  --ink-2: #5d5b56;
-  --line: #e2dccf;
-
-  /* Semantic aliases. */
-  --blue: var(--sun-blue);
-  --red: var(--ku-red-300);
-  --yellow: var(--sun-yellow);
-  --green: var(--sun-green);
-  --teal: var(--sun-teal);
-
-  --blue-t: var(--sun-blue-t);
-  --red-t: var(--ku-red-100);
-  --yellow-t: var(--sun-yellow-t);
-  --green-t: var(--sun-green-t);
-  --yellow-text: var(--sun-yellow-ink);
+  --bg: #fbfbf9;
+  --surface-alt: #f0efe9;
+  --ink: #17171a;
+  --ink-2: #6a6a70;
+  --line: #e3e2de;
 
   --f-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-display: "Fraunces Variable", "EB Garamond Variable", Georgia, serif;
@@ -145,10 +127,10 @@ code {
   color: var(--ink-2);
 }
 .cap.accent {
-  color: var(--ku-red-300);
+  color: var(--red);
 }
 
-/* Halftone field: sunlit Risograph stud grid fading upward. */
+/* Halftone field: LEGO stud grid fading upward. */
 .dots {
   position: relative;
   background: var(--t);
@@ -176,28 +158,32 @@ code {
     rgb(0 0 0 / 0.35) 48%,
     transparent 84%
   );
-  opacity: 0.44;
+  opacity: 0.48;
 }
 .dots > * {
   position: relative;
 }
 
-/* Four sunlit Copenhagen classes: lake blue, brick red, yellow plaster, copper patina. */
+/* Four LEGO-inspired primary classes. */
 .b {
-  --c: var(--sun-blue);
-  --t: var(--sun-blue-t);
+  --c: var(--blue);
+  --t: var(--blue-t);
+  --accent: var(--blue);
 }
 .r {
-  --c: var(--ku-red-300);
-  --t: var(--ku-red-100);
+  --c: var(--red);
+  --t: var(--red-t);
+  --accent: var(--red);
 }
 .y {
-  --c: var(--sun-yellow-dot);
-  --t: var(--sun-yellow-t);
+  --c: var(--yellow);
+  --t: var(--yellow-t);
+  --accent: var(--yellow-text);
 }
 .g {
-  --c: var(--sun-teal);
-  --t: var(--sun-teal-t);
+  --c: var(--green);
+  --t: var(--green-t);
+  --accent: var(--green);
 }
 
 /* Small software windows (kept for 404). */
@@ -243,7 +229,7 @@ code {
 
 /* Buttons: snappy hard-shadow bricks that seat when pressed. */
 .btn {
-  --c: var(--sun-blue);
+  --c: var(--blue);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -262,7 +248,7 @@ code {
 }
 .btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
 }
 .btn:active {
   transform: translate(3px, 3px);
@@ -273,12 +259,18 @@ code {
   font-weight: 500;
 }
 .btn.y {
-  --c: var(--sun-yellow);
+  --c: var(--yellow);
   --fg: var(--ink);
 }
+.btn.y:hover {
+  box-shadow: 4px 4px 0 var(--red);
+}
 .btn.r {
-  --c: var(--ku-red-300);
+  --c: var(--red);
   --fg: #fff;
+}
+.btn.r:hover {
+  box-shadow: 4px 4px 0 var(--blue);
 }
 .btn.lg {
   padding: 14px 20px;
@@ -333,14 +325,35 @@ code {
   white-space: nowrap;
   transition: color 120ms ease;
 }
-.top nav a:hover {
-  color: var(--ku-red-300);
+.top nav a:nth-child(4n + 1) {
+  --nav-c: var(--blue);
+  --nav-ink: var(--blue);
+}
+.top nav a:nth-child(4n + 2) {
+  --nav-c: var(--red);
+  --nav-ink: var(--red);
+}
+.top nav a:nth-child(4n + 3) {
+  --nav-c: var(--green);
+  --nav-ink: var(--green);
+}
+.top nav a:nth-child(4n + 4) {
+  --nav-c: var(--yellow);
+  --nav-ink: var(--yellow-text);
+}
+.top nav a:hover,
+.top nav a:focus-visible {
+  color: var(--nav-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--nav-c);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 6px;
 }
 .top nav a[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--ku-red-300);
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--nav-c);
+  text-decoration-thickness: 2.5px;
   text-underline-offset: 6px;
 }
 /* Official Negative White KU Mini-logo on KU Red brick button: balanced visual weight. */
@@ -533,7 +546,7 @@ code {
   pointer-events: none;
 }
 
-/* Hero: flat June-sky halftone paper with sunlit yellow 34% post-it. */
+/* Hero: flat LEGO-blue halftone paper with yellow 34% post-it. */
 .hero {
   padding-block: 4px 0;
 }
@@ -545,7 +558,7 @@ code {
   gap: 20px;
 }
 .sky.dots {
-  background: var(--sun-blue-t);
+  background: var(--blue-t);
 }
 .sky.dots::before {
   opacity: 0.46;
@@ -569,7 +582,7 @@ code {
 .hero .sim .particle-hero {
   width: 100%;
 }
-/* Sunlit Copenhagen yellow-plaster post-it with poppy-red 34% and blue Risograph shadow. */
+/* LEGO-yellow post-it with 34% and blue shadow. */
 .sticker {
   position: absolute;
   z-index: 2;
@@ -577,12 +590,12 @@ code {
   right: -136px;
   width: 168px;
   padding: 16px 14px 12px;
-  background: var(--sun-yellow);
+  background: var(--yellow);
   color: var(--ink);
   border: 1.5px solid var(--ink);
   font: 500 13px/1.32 var(--f-sans);
   transform: rotate(5deg);
-  box-shadow: 4px 5px 0 rgb(37 112 172 / 0.28);
+  box-shadow: 4px 5px 0 rgb(30 79 194 / 0.28);
 }
 .sticker b {
   display: block;
@@ -640,7 +653,7 @@ code {
   max-width: 28em;
 }
 .mission .say span {
-  color: var(--sun-blue);
+  color: var(--blue);
 }
 .mission .cap {
   padding-bottom: 18px;
@@ -666,7 +679,7 @@ code {
   display: grid;
   place-items: center;
   border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--sun-blue);
+  box-shadow: 2px 2px 0 var(--blue);
   background: var(--white);
   font-weight: 500;
   font-size: 15px;
@@ -676,18 +689,18 @@ code {
   color: var(--ink-2);
 }
 .res.swap b {
-  background: var(--ku-red-300);
+  background: var(--red);
   border-color: var(--ink);
   color: #fff;
   transform: translateY(-9px) rotate(7deg);
-  box-shadow: 3px 5px 0 rgb(199 48 40 / 0.25);
+  box-shadow: 3px 5px 0 rgb(217 45 28 / 0.25);
 }
 .res.swap small {
-  color: var(--ku-red-300);
+  color: var(--red);
   font-weight: 600;
 }
 
-/* Software: two compact side-by-side cards with Risograph offset shadows. */
+/* Software: two compact side-by-side cards with colored offset shadows. */
 .software {
   padding-block: 76px 24px;
 }
@@ -709,20 +722,24 @@ code {
   display: grid;
   place-items: center;
   overflow: hidden;
+  background: var(--white);
   border: 1.5px solid var(--ink);
 }
 .tool-icon.b {
-  background: var(--sun-blue-p);
-  box-shadow: 4px 4px 0 var(--sun-blue);
+  box-shadow: 4px 4px 0 var(--blue);
 }
 .tool-icon.y {
-  background: var(--sun-yellow);
-  box-shadow: 4px 4px 0 var(--sun-yellow-dot);
+  box-shadow: 4px 4px 0 var(--yellow);
 }
-.tool-icon svg {
-  width: 86%;
-  height: auto;
+.tool-icon img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
   display: block;
+}
+.tool-icon img.tool-logo-wide {
+  width: 96%;
+  height: 96%;
 }
 .tool-text {
   display: flex;
@@ -914,10 +931,37 @@ code {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
   overflow-wrap: anywhere;
+  transition: color 120ms ease;
 }
 .text-link:hover,
-.foot a:hover {
-  color: var(--ku-red-300);
+.text-link:focus-visible,
+.option a:hover,
+.option a:focus-visible {
+  color: var(--accent, var(--blue));
+  text-decoration-color: var(--c, var(--blue));
+}
+.foot nav a {
+  transition: color 120ms ease;
+}
+.foot nav a:nth-child(4n + 1):hover,
+.foot nav a:nth-child(4n + 1):focus-visible {
+  color: var(--blue);
+  text-decoration-color: var(--blue);
+}
+.foot nav a:nth-child(4n + 2):hover,
+.foot nav a:nth-child(4n + 2):focus-visible {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+.foot nav a:nth-child(4n + 3):hover,
+.foot nav a:nth-child(4n + 3):focus-visible {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+.foot nav a:nth-child(4n + 4):hover,
+.foot nav a:nth-child(4n + 4):focus-visible {
+  color: var(--yellow-text);
+  text-decoration-color: var(--yellow);
 }
 .paper-list {
   border-top: 2px solid var(--ink);
@@ -927,6 +971,22 @@ code {
 .paper-list li {
   list-style: none;
 }
+.paper-list li:nth-child(4n + 1) {
+  --row-bg: var(--blue-t);
+  --row-c: var(--blue);
+}
+.paper-list li:nth-child(4n + 2) {
+  --row-bg: var(--red-t);
+  --row-c: var(--red);
+}
+.paper-list li:nth-child(4n + 3) {
+  --row-bg: var(--green-t);
+  --row-c: var(--green);
+}
+.paper-list li:nth-child(4n + 4) {
+  --row-bg: var(--yellow-t);
+  --row-c: var(--yellow-text);
+}
 .paper-list a {
   display: grid;
   grid-template-columns: minmax(50px, 11%) 1fr auto;
@@ -935,10 +995,15 @@ code {
   padding: 18px 12px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
+  transition: background-color 120ms ease;
 }
 .paper-list a:hover,
 .paper-list a:focus-visible {
-  background: var(--sun-yellow-t);
+  background: var(--row-bg);
+}
+.paper-list a:hover > :last-child,
+.paper-list a:focus-visible > :last-child {
+  color: var(--row-c);
 }
 .paper-list small,
 .paper-year {

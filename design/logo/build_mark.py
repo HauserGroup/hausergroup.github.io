@@ -22,7 +22,7 @@ Guidelines applied:
      about the same ink. (A lowercase pair always has its ink below the middle,
      so centre the mark a little high in any circle or square it sits in.)
 """
-import json, math, os, subprocess, sys, tempfile
+import json, math, os, shutil, subprocess, sys, tempfile
 
 # Chosen: S:GAP = 3:1, X = 5m, ascender 3.5m; foot 0.7 of a stem, its end aligned with
 # the bowl's left edge; descender = one gap + the foot, so the gap under the bowl matches.
@@ -84,15 +84,14 @@ def fillet_d(pts, rs, s, ox, oy):
         d += " L" + T(*p1) + " C" + T(*c1) + " " + T(*c2) + " " + T(*p2)
     return d + " Z"
 
-# Colour version: h in KU Teal 400; g in a coral of our own, a lighter, more orange,
-# softer relative of KU red (OKLCH L 0.66, C 0.12, H 42). The two hues are nearly
-# opposite (176 deg apart) and the lighter colour sits on the heavier g.
-TEAL, CORAL = "#0E5969", "#CF7855"
+# Colour version: four LEGO-inspired primary colours, one per helix, with the
+# lightest primary (yellow) on the heaviest shape (the g stem + foot).
+HELIX_COLORS = ("#1E4FC2", "#D92D1C", "#178553", "#F6C51B")
 
 # Canonical style ("F", the site's cut-paper look): colour fill, an ink outline
 # drawn inside each shape's edge (so the silhouette and gaps are unchanged), and a
 # hard ink shadow: a copy of each shape offset right and down, behind everything.
-INK = "#1D1D1D"
+INK = "#17171A"
 OUTLINE = 0.3   # u, inside the edge
 SHADOW = 0.6    # u, offset right and down
 
@@ -110,17 +109,29 @@ def add(steps, d, fill="#000000", stroke=None, weight=0.75, align="center"):
     steps.append({"command": "paint.setStroke", "params": {"ids": [ref], **({"color": stroke} if stroke else {"none": True})}})
     if stroke: steps.append({"command": "stroke.set", "params": {"ids": [ref], "weight": weight, "align": align, "join": "round"}})
 
-def mark(steps, s, ox, oy, h="#000000", g="#000000", outline=None, shadow=0):
+def mark(steps, s, ox, oy, colors=("#000000",)*4, outline=None, shadow=0):
     shp, _ = shapes(**P)
     if shadow:
         for p, rs in zip(shp, radii(P["S"])): add(steps, fillet_d(p, rs, s, ox + shadow*s, oy + shadow*s), fill=outline)
-    for p, rs, c in zip(shp, radii(P["S"]), [h, h, g, g]):
+    for p, rs, c in zip(shp, radii(P["S"]), colors):
         add(steps, fillet_d(p, rs, s, ox, oy), fill=c, stroke=outline, weight=OUTLINE*s, align="inside")
+
+def find_cli():
+    """Return the first available vectorcraft-cli executable path."""
+    candidates = [
+        shutil.which("vectorcraft-cli"),
+        os.path.expanduser("~/.local/bin/vectorcraft-cli"),
+        "/Applications/VectorCraft.app/Contents/MacOS/vectorcraft-cli",
+    ]
+    for path in candidates:
+        if path and os.path.isfile(path) and os.access(path, os.X_OK):
+            return path
+    raise FileNotFoundError("vectorcraft-cli not found in PATH, ~/.local/bin, or /Applications/VectorCraft.app")
 
 def run(steps, *outs):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(steps, f)
-    cmd = [os.path.expanduser("~/.local/bin/vectorcraft-cli"), "run", "--commands", f.name]
+    cmd = [find_cli(), "run", "--commands", f.name]
     for o in outs: cmd += ["--export", os.path.join(HERE, o)]
     subprocess.run(cmd + ["--scale", "4"], check=True, stdout=subprocess.DEVNULL)
     os.unlink(f.name)
@@ -130,10 +141,10 @@ if __name__ == "__main__":
     # the mark alone, one module of margin all round
     s, m = 8.0, 1.0
     steps = doc((W + SHADOW + 2*m)*s, (H + SHADOW + 2*m)*s)
-    mark(steps, s, m*s, (m + TOP)*s, TEAL, CORAL, INK, SHADOW)
+    mark(steps, s, m*s, (m + TOP)*s, HELIX_COLORS, INK, SHADOW)
     run(steps, "hg-mark.svg", "hg-mark.png")
     steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, flat")
-    mark(steps, s, m*s, (m + TOP)*s, TEAL, CORAL)
+    mark(steps, s, m*s, (m + TOP)*s, HELIX_COLORS)
     run(steps, "hg-mark-flat.svg", "hg-mark-flat.png")
     steps = doc((W + 2*m)*s, (H + 2*m)*s, "Hauser Group hg mark, black")
     mark(steps, s, m*s, (m + TOP)*s)
