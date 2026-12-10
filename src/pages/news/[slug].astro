@@ -1,0 +1,220 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getNewsEntries, newsDescription } from "../../data/news";
+import { breadcrumbJsonLd, newsArticleJsonLd } from "../../data/structuredData";
+
+export async function getStaticPaths() {
+  const entries = await getNewsEntries();
+  return entries.map(({ entry, color }) => ({
+    params: { slug: entry.id },
+    props: { entry, color },
+  }));
+}
+
+const { entry, color } = Astro.props;
+const { Content } = await render(entry);
+const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
+const description = newsDescription(entry);
+const breadcrumbs = breadcrumbJsonLd(
+  [
+    { name: "News", path: "/news/" },
+    { name: entry.data.title, path: `/news/${entry.id}/` },
+  ],
+  siteOrigin,
+);
+const articleJsonLd = newsArticleJsonLd(
+  {
+    slug: entry.id,
+    title: entry.data.title,
+    date: entry.data.date,
+    description,
+    image: entry.data.image,
+    externalUrl: entry.data.externalUrl,
+  },
+  siteOrigin,
+);
+const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
+---
+
+<Base
+  title={`${entry.data.title} · News · Hauser Group`}
+  description={description}
+  ogType="article"
+  ogImage={entry.data.image}
+  ogImageAlt={
+    entry.data.image ? (entry.data.imageAlt ?? entry.data.title) : undefined
+  }
+  jsonLd={[breadcrumbs, articleJsonLd]}
+>
+  <article class:list={["wrap", "news-article", color]}>
+    <a class="back" href="/news/">
+      ← All news
+    </a>
+    <header class="article-head">
+      <div class="article-meta">
+        <span class="news-tag">{entry.data.category}</span>
+        <time datetime={entry.data.date}>{entry.data.displayDate}</time>
+        {entry.data.source && (
+          <span class="article-source">· {entry.data.source}</span>
+        )}
+      </div>
+      <h1>{entry.data.title}</h1>
+    </header>
+
+    {entry.data.image && (
+      <figure class="article-figure">
+        <img
+          src={entry.data.image}
+          alt={entry.data.imageAlt ?? entry.data.title}
+          loading="eager"
+          decoding="async"
+        />
+        {entry.data.imageAlt && <figcaption>{entry.data.imageAlt}</figcaption>}
+      </figure>
+    )}
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    {entry.data.externalUrl && (
+      <div class="article-actions">
+        <a class:list={["btn", btnTone]} href={entry.data.externalUrl}>
+          {entry.data.externalLabel ??
+            (entry.data.source
+              ? `Read at ${entry.data.source}`
+              : "Read original article")}{" "}
+          <span class="arr" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </div>
+    )}
+  </article>
+</Base>
+
+<style>
+  .news-article {
+    padding-block: clamp(36px, 6vw, 88px) clamp(72px, 11vw, 140px);
+  }
+  .back {
+    display: inline-block;
+    font: 500 0.85rem/1.5 var(--f-mono);
+    text-underline-offset: 4px;
+    transition: color 120ms ease;
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--c);
+  }
+  .article-head {
+    margin-top: 32px;
+    max-width: 78ch;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font: 500 12px/1.4 var(--f-mono);
+    color: var(--ink-2);
+    margin-bottom: 18px;
+  }
+  .news-tag {
+    padding: 4px 8px;
+    background: var(--t);
+    color: var(--accent);
+    border: 1px solid var(--c);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.4vw, 3.8rem);
+    line-height: 1.06;
+  }
+  .article-figure {
+    margin: 32px 0 0;
+    max-width: 72ch;
+  }
+  .article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--c);
+  }
+  .article-figure figcaption {
+    margin-top: 10px;
+    font: 400 13px/1.4 var(--f-sans);
+    color: var(--ink-2);
+  }
+  .article-body {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 2px solid var(--ink);
+    max-width: 65ch;
+    font-size: 16.5px;
+    line-height: 1.68;
+  }
+  .article-body :global(p + p),
+  .article-body :global(p + ul),
+  .article-body :global(p + ol),
+  .article-body :global(ul + p),
+  .article-body :global(ol + p),
+  .article-body :global(blockquote + p) {
+    margin-top: 16px;
+  }
+  .article-body :global(h2),
+  .article-body :global(h3) {
+    margin: 28px 0 12px;
+  }
+  .article-body :global(h2) {
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  }
+  .article-body :global(h3) {
+    font-size: clamp(1.18rem, 1.7vw, 1.4rem);
+  }
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    padding-left: 22px;
+    margin: 12px 0;
+  }
+  .article-body :global(li + li) {
+    margin-top: 6px;
+  }
+  .article-body :global(a) {
+    font-weight: 600;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition: color 120ms ease;
+  }
+  .article-body :global(a:hover),
+  .article-body :global(a:focus-visible) {
+    color: var(--accent);
+    text-decoration-color: var(--c);
+  }
+  .article-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 22px 0;
+    border: 1.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--c);
+  }
+  .article-body :global(blockquote) {
+    margin: 20px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--c);
+    color: var(--ink-2);
+    font-family: var(--f-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+  .article-actions {
+    margin-top: 32px;
+  }
+</style>

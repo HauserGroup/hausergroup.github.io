@@ -61,6 +61,8 @@ export const joinOptions = [
 export const GROUP_PAGE =
   "https://drug.ku.dk/research-sections/pharmaceutical-informatics/pharmacoinformatics/";
 
+export const CPDSE_PAGE = "https://cpdse.dk/";
+
 export const researchLines = [
   {
     title: "Pharmacogenomics and personalised medicine",

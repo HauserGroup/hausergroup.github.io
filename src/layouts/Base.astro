@@ -12,7 +12,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "../styles/site.css";
 import Logo from "../components/Logo.astro";
-import { GROUP_PAGE } from "../data/site";
+import { CPDSE_PAGE, GROUP_PAGE } from "../data/site";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
@@ -25,7 +25,7 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  ogType?: "website" | "profile";
+  ogType?: "website" | "profile" | "article";
   ogImage?: string;
   ogImageAlt?: string;
   jsonLd?: JsonLd | JsonLd[];
@@ -33,6 +33,7 @@ interface Props {
 
 // Keep the header short: the homepage tells the story, the rest is in the footer.
 const mainLinks = [
+  ["About", "/about/"],
   ["Research", "/#research"],
   ["Publications", "/publications/"],
   ["News", "/news/"],
@@ -103,34 +104,53 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <body>
     <div class="grain" aria-hidden="true"></div>
 
-    <header class="wrap top">
-      <a class="mark" href="/">
-        <Logo height={36} />
-        Hauser Group
-      </a>
-      <div class="top-right">
-        <nav aria-label="Main">
-          {mainLinks.map(([label, href]) => (
-            <a href={href} aria-current={active(href)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a
-          class="ku-header-mark"
-          href={GROUP_PAGE}
-          title="Group page at the University of Copenhagen"
-        >
-          <img
-            src="/ku-minilogo-en-white.svg"
-            width="140"
-            height="26"
-            alt="University of Copenhagen"
-          />
-          <span class="ku-arr" aria-hidden="true">
-            ↗
-          </span>
+    <header class="site-header">
+      <div class="wrap top">
+        <a class="mark" href="/">
+          <Logo height={36} />
+          Hauser Group
         </a>
+        <div class="top-right">
+          <nav aria-label="Main">
+            {mainLinks.map(([label, href]) => (
+              <a href={href} aria-current={active(href)}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div class="header-marks">
+            <a
+              class="cpdse-header-mark"
+              href={CPDSE_PAGE}
+              title="Center for Pharmaceutical Data Science Education"
+            >
+              <img
+                src="/cpdse-logo-wide-white.svg"
+                width="132"
+                height="24"
+                alt="Center for Pharmaceutical Data Science Education"
+              />
+              <span class="ku-arr" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a
+              class="ku-header-mark"
+              href={GROUP_PAGE}
+              title="Group page at the University of Copenhagen"
+            >
+              <img
+                src="/ku-minilogo-en-white.svg"
+                width="140"
+                height="26"
+                alt="University of Copenhagen"
+              />
+              <span class="ku-arr" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -139,22 +159,40 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
 
     <footer class="wrap foot cap">
-      <a
-        class="ku-footer-mark"
-        href={GROUP_PAGE}
-        title="Department of Drug Design and Pharmacology, University of Copenhagen"
-      >
-        <img
-          src="/ku-digi-logo-en.svg"
-          width="180"
-          height="42"
-          alt="University of Copenhagen"
-          loading="lazy"
-        />
-        <span class="ku-arr" aria-hidden="true">
-          ↗
-        </span>
-      </a>
+      <div class="footer-marks">
+        <a
+          class="ku-footer-mark"
+          href={GROUP_PAGE}
+          title="Department of Drug Design and Pharmacology, University of Copenhagen"
+        >
+          <img
+            src="/ku-digi-logo-en.svg"
+            width="180"
+            height="42"
+            alt="University of Copenhagen"
+            loading="lazy"
+          />
+          <span class="ku-arr" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <a
+          class="cpdse-footer-mark"
+          href={CPDSE_PAGE}
+          title="Center for Pharmaceutical Data Science Education"
+        >
+          <img
+            src="/cpdse-logo-wide-black.svg"
+            width="176"
+            height="32"
+            alt="Center for Pharmaceutical Data Science Education"
+            loading="lazy"
+          />
+          <span class="ku-arr" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </div>
       <div class="foot-right">
         <nav aria-label="Additional categories">
           {moreLinks.map(([label, href]) => (

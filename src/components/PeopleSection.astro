@@ -7,11 +7,65 @@ interface Props {
 }
 const { standalone = false, alumni = false } = Astro.props;
 const Heading = standalone ? "h1" : "h2";
+
+const roleFilters = [
+  { id: "all", label: "All", tone: "k" },
+  { id: "group-leader", label: "Group leader", tone: "g" },
+  { id: "postdoc", label: "Postdoc", tone: "b" },
+  { id: "phd-fellow", label: "PhD fellow", tone: "r" },
+  { id: "research-assistant", label: "Research assistant", tone: "g" },
+  { id: "masters-student", label: "Master’s student", tone: "y" },
+] as const;
+
+function rolesForTitle(title: string): string[] {
+  const lower = title.toLowerCase();
+  const roles: string[] = [];
+  if (lower.includes("group leader")) roles.push("group-leader");
+  if (lower.includes("postdoc")) roles.push("postdoc");
+  if (lower.includes("phd fellow")) roles.push("phd-fellow");
+  if (lower.includes("research assistant")) roles.push("research-assistant");
+  if (lower.includes("master")) roles.push("masters-student");
+  return roles;
+}
 ---
 
-<section class="wrap people" id={alumni ? "alumni" : "people"}>
+<section
+  class="wrap people"
+  id={alumni ? "alumni" : "people"}
+  data-people-section
+>
   <div class="head">
-    <Heading>{alumni ? "Alumni" : "People"}</Heading>
+    <Heading>
+      {standalone ? (
+        alumni ? (
+          "Alumni"
+        ) : (
+          "People"
+        )
+      ) : (
+        <a class="section-title-link" href={alumni ? "/alumni/" : "/people/"}>
+          {alumni ? "Alumni" : "People"}
+        </a>
+      )}
+    </Heading>
+    {!alumni && (
+      <div
+        class="people-filters"
+        role="group"
+        aria-label="Filter people by position"
+      >
+        {roleFilters.map((f) => (
+          <button
+            type="button"
+            class:list={["filter-btn", f.tone]}
+            data-role-filter={f.id}
+            aria-pressed={f.id === "all"}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+    )}
   </div>
   <div class="crew">
     {profiles
@@ -20,6 +74,7 @@ const Heading = standalone ? "h1" : "h2";
         <a
           class:list={["person", person.color]}
           href={`/people/${person.slug}/`}
+          data-person-roles={rolesForTitle(person.title).join(" ")}
         >
           <div class="frame">
             <i class="paper" aria-hidden="true"></i>
@@ -43,10 +98,122 @@ const Heading = standalone ? "h1" : "h2";
   </div>
 </section>
 
+{!alumni && <script is:inline>
+  (() => {
+    document.querySelectorAll("[data-people-section]").forEach((section) => {
+      if (section.dataset.filterReady === "true") return;
+      const buttons = [...section.querySelectorAll("[data-role-filter]")];
+      const cards = [...section.querySelectorAll(".person")];
+      const crew = section.querySelector(".crew");
+      if (!buttons.length || !cards.length) return;
+      section.dataset.filterReady = "true";
+
+      let activeRole = "all";
+
+      function applyFilter(nextRole) {
+        activeRole =
+          nextRole === activeRole && nextRole !== "all" ? "all" : nextRole;
+        buttons.forEach((btn) => {
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.dataset.roleFilter === activeRole),
+          );
+        });
+        cards.forEach((card) => {
+          const roles = (card.dataset.personRoles || "").split(/\s+/);
+          const matches = activeRole === "all" || roles.includes(activeRole);
+          if (matches) {
+            delete card.dataset.filtered;
+            card.removeAttribute("aria-disabled");
+            card.removeAttribute("tabindex");
+          } else {
+            card.dataset.filtered = "true";
+            card.setAttribute("aria-disabled", "true");
+            card.setAttribute("tabindex", "-1");
+          }
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyFilter(btn.dataset.roleFilter || "all");
+        });
+      });
+
+      crew?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest(".person");
+        if (card && card.dataset.filtered === "true") {
+          event.preventDefault();
+        }
+      });
+    });
+  })();
+</script>}
+
 <style>
+  .people-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .filter-btn {
+    padding: 7px 11px;
+    background: var(--white);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font: 500 12px/1.15 var(--f-mono);
+    cursor: pointer;
+    transition:
+      transform 70ms ease-out,
+      box-shadow 70ms ease-out,
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .filter-btn:hover:not([aria-pressed="true"]) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+    background: var(--surface-alt);
+  }
+  .filter-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .filter-btn.k[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .filter-btn.b[aria-pressed="true"] {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .filter-btn.r[aria-pressed="true"] {
+    background: var(--red);
+    color: var(--white);
+  }
+  .filter-btn.g[aria-pressed="true"] {
+    background: var(--green);
+    color: var(--white);
+  }
+  .filter-btn.y[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 600;
+  }
   .person {
     --tilt: -2.2deg;
     text-decoration: none;
+    transition:
+      filter 180ms ease,
+      opacity 180ms ease;
+  }
+  .person[data-filtered="true"] {
+    filter: grayscale(1);
+    opacity: 0.42;
+    pointer-events: none;
+    cursor: default;
   }
   .person.b {
     --sheet: var(--blue);
@@ -133,5 +300,13 @@ const Heading = standalone ? "h1" : "h2";
     opacity: 1;
     background: var(--sheet);
     color: var(--arrow-fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-btn,
+    .person,
+    .paper,
+    .open-profile {
+      transition: none;
+    }
   }
 </style>

@@ -11,10 +11,11 @@ const dateLabel = (value: string) =>
 
 <section class="wrap latest-papers b" aria-labelledby="latest-papers-title">
   <div class="head latest-heading">
-    <h2 id="latest-papers-title">Latest Papers</h2>
-    <a class="text-link" href="/publications/">
-      All publications <span aria-hidden="true">→</span>
-    </a>
+    <h2 id="latest-papers-title">
+      <a class="section-title-link" href="/publications/">
+        Latest papers
+      </a>
+    </h2>
   </div>
   <ol class="latest-list">
     {latestPapers.map((paper) => (
