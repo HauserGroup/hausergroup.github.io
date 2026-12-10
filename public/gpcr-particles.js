@@ -13,8 +13,102 @@ export function initParticleHero(hero) {
   let previousTime = null;
   let clock = 0;
   let autoStart = 0;
+  const SCENE_DURATION = 8.5;
+  let hoveringCanvas = false;
+  let hoveredLabel = null;
+  let pinnedLabel = null;
+  let pinnedPos = null;
+  let pointerCssX = 0;
+  let pointerCssY = 0;
+  let activeLabels = [];
   const modeButtons = [...hero.querySelectorAll("[data-particle-mode]")];
   const pauseButton = hero.querySelector("[data-particle-pause]");
+  const infoBox = hero.querySelector("[data-particle-info]");
+  const infoTitle = hero.querySelector("[data-info-title]");
+  const infoBody = hero.querySelector("[data-info-body]");
+  const infoClose = hero.querySelector("[data-info-close]");
+  const FEATURE_INFO = {
+    "missense variant": {
+      tone: "r",
+      title: "Missense variant",
+      body: "A single-nucleotide change that swaps an amino acid in the receptor and can alter drug potency or efficacy.",
+    },
+    TM1: {
+      tone: "b",
+      title: "Transmembrane helix 1 (TM1)",
+      body: "First of seven membrane-spanning \u03b1-helices forming the GPCR core bundle.",
+    },
+    TM2: {
+      tone: "y",
+      title: "Transmembrane helix 2 (TM2)",
+      body: "Helps shape the sodium-binding allosteric pocket and stabilise the receptor fold.",
+    },
+    TM3: {
+      tone: "b",
+      title: "Transmembrane helix 3 (TM3)",
+      body: "Central structural hub carrying the conserved DRY activation motif at its intracellular end.",
+    },
+    TM4: {
+      tone: "y",
+      title: "Transmembrane helix 4 (TM4)",
+      body: "Frames the transmembrane bundle and interfaces with membrane lipids and partner receptors.",
+    },
+    TM5: {
+      tone: "b",
+      title: "Transmembrane helix 5 (TM5)",
+      body: "Contacts agonists in the orthosteric binding pocket and shifts during activation.",
+    },
+    TM6: {
+      tone: "y",
+      title: "Transmembrane helix 6 (TM6)",
+      body: "Swings outward on activation to open the intracellular cavity for G protein coupling.",
+    },
+    TM7: {
+      tone: "b",
+      title: "Transmembrane helix 7 (TM7)",
+      body: "Carries the conserved NPxxY motif relaying ligand binding to the intracellular side.",
+    },
+    ligand: {
+      tone: "r",
+      title: "Orthosteric ligand",
+      body: "Endogenous hormone, peptide or drug binding the extracellular pocket to shift receptor activity.",
+    },
+    "G protein": {
+      tone: "g",
+      title: "Heterotrimeric G protein",
+      body: "Intracellular \u03b1\u03b2\u03b3 transducer that couples to the active receptor and triggers downstream signalling.",
+    },
+    "lipid bilayer": {
+      tone: "b",
+      title: "Plasma membrane",
+      body: "Phospholipid bilayer that embeds the seven-helix bundle and modulates receptor conformation.",
+    },
+    epinephrine: {
+      tone: "r",
+      title: "Epinephrine",
+      body: "Endogenous catecholamine agonist that activates adrenergic GPCRs.",
+    },
+    "EC\u2085\u2080": {
+      tone: "r",
+      title: "EC\u2085\u2080 (potency)",
+      body: "Agonist concentration giving 50% of the maximal response; shifts when receptor variants alter signalling.",
+    },
+    "log [agonist]": {
+      tone: "b",
+      title: "Concentration\u2013response curve",
+      body: "Plots cellular signalling across agonist concentrations to measure potency and efficacy.",
+    },
+    "variant carriers": {
+      tone: "g",
+      title: "Variant carriers",
+      body: "People carrying coding GPCR variants that can change how they respond to prescribed drugs.",
+    },
+    "Linked prescriptions & outcomes": {
+      tone: "g",
+      title: "Real-world pharmacogenomics",
+      body: "Linking genomic cohorts with prescription and clinical outcome records to connect variants with drug response.",
+    },
+  };
   var TAU = Math.PI * 2,
     sin = Math.sin,
     cos = Math.cos;
@@ -367,6 +461,7 @@ export function initParticleHero(hero) {
       );
     }
     b.labels.push(
+      ["ligand", 0.34, -0.24 + oy, 0.08],
       ["G protein", 0.48, 0.8 + oy, 0],
       ["lipid bilayer", 0.92, -0.43 + oy, 0],
     );
@@ -586,6 +681,12 @@ export function initParticleHero(hero) {
     projR = new Float32Array(N),
     labelCol = "#17171a",
     labelHaloCol = "#fbfbf9",
+    accentColors = {
+      b: "#1e4fc2",
+      r: "#d92d1c",
+      g: "#147a4b",
+      y: "#f6c51b",
+    },
     labelFont = '"IBM Plex Mono",ui-monospace,monospace',
     labelFontSpec = "",
     labelWidthCache = new WeakMap();
@@ -625,6 +726,12 @@ export function initParticleHero(hero) {
     });
     labelCol = style.getPropertyValue("--ink").trim() || "#17171a";
     labelHaloCol = style.getPropertyValue("--bg").trim() || "#fbfbf9";
+    accentColors = {
+      b: style.getPropertyValue("--blue").trim() || "#1e4fc2",
+      r: style.getPropertyValue("--red").trim() || "#d92d1c",
+      g: style.getPropertyValue("--green").trim() || "#147a4b",
+      y: style.getPropertyValue("--yellow").trim() || "#f6c51b",
+    };
     labelFont = style.getPropertyValue("--f-mono").trim() || labelFont;
     labelFontSpec = 10.5 * DPR + "px " + labelFont;
     labelWidthCache = new WeakMap();
@@ -796,12 +903,10 @@ export function initParticleHero(hero) {
     }
     ctx.globalAlpha = 1;
 
+    activeLabels = [];
     var la = clamp((el - 2) / 0.6);
     if (la > 0) {
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = labelCol;
-      ctx.strokeStyle = labelHaloCol;
-      ctx.lineWidth = 3.5 * DPR;
       ctx.lineJoin = "round";
       ctx.font = labelFontSpec;
       ctx.textAlign = "center";
@@ -851,14 +956,115 @@ export function initParticleHero(hero) {
           if (collides) continue;
         }
         placed.push(lbl);
-        ctx.globalAlpha = lbl.alpha;
-        ctx.strokeText(lbl.text, lbl.x, lbl.y);
-        ctx.fillText(lbl.text, lbl.x, lbl.y);
+        activeLabels.push({
+          text: lbl.text,
+          x: lbl.x / DPR,
+          y: lbl.y / DPR,
+          halfW: lbl.halfW / DPR,
+        });
+      }
+      var activeText = pinnedLabel || hoveredLabel;
+      for (i = 0; i < placed.length; i++) {
+        var pl = placed[i];
+        if (pl.text === activeText) continue;
+        ctx.globalAlpha = pl.alpha;
+        ctx.fillStyle = labelCol;
+        ctx.strokeStyle = labelHaloCol;
+        ctx.lineWidth = 3.5 * DPR;
+        ctx.strokeText(pl.text, pl.x, pl.y);
+        ctx.fillText(pl.text, pl.x, pl.y);
+      }
+      if (activeText) {
+        var activeLbl = placed.find(function (pl) {
+          return pl.text === activeText;
+        });
+        if (activeLbl) {
+          var meta = FEATURE_INFO[activeLbl.text];
+          var padX = 6 * DPR;
+          var padTop = 12 * DPR;
+          var padBot = 5 * DPR;
+          var tw = activeLbl.halfW * 2 - 16 * DPR;
+          var boxX = activeLbl.x - tw / 2 - padX;
+          var boxY = activeLbl.y - padTop;
+          var boxW = tw + padX * 2;
+          var boxH = padTop + padBot;
+          var shadowOff = 2 * DPR;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = accentColors[(meta && meta.tone) || "b"];
+          ctx.fillRect(boxX + shadowOff, boxY + shadowOff, boxW, boxH);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(boxX, boxY, boxW, boxH);
+          ctx.strokeStyle = labelCol;
+          ctx.lineWidth = 1.5 * DPR;
+          ctx.strokeRect(boxX, boxY, boxW, boxH);
+          ctx.fillStyle = labelCol;
+          ctx.fillText(activeLbl.text, activeLbl.x, activeLbl.y);
+        }
       }
       ctx.globalAlpha = 1;
     }
   }
 
+  function positionTooltip(x, y) {
+    if (!infoBox) return;
+    const tipW = infoBox.offsetWidth;
+    const tipH = infoBox.offsetHeight;
+    let left = x + 14;
+    let top = y - tipH - 12;
+    if (left + tipW > cssW - 8) left = x - tipW - 14;
+    if (top < 8) top = y + 18;
+    left = Math.max(8, Math.min(left, Math.max(8, cssW - tipW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, cssH - tipH - 8)));
+    infoBox.style.left = Math.round(left) + "px";
+    infoBox.style.top = Math.round(top) + "px";
+  }
+  function renderInfo(anchorX, anchorY) {
+    if (!infoBox || !infoTitle || !infoBody) return;
+    const key = pinnedLabel || hoveredLabel;
+    const info = key ? FEATURE_INFO[key] : null;
+    if (!info) {
+      infoBox.hidden = true;
+      delete infoBox.dataset.pinned;
+      return;
+    }
+    infoBox.dataset.tone = info.tone;
+    if (pinnedLabel) infoBox.dataset.pinned = "true";
+    else delete infoBox.dataset.pinned;
+    infoTitle.textContent = info.title;
+    infoBody.textContent = info.body;
+    if (infoClose) infoClose.hidden = !pinnedLabel;
+    infoBox.hidden = false;
+    const x =
+      typeof anchorX === "number"
+        ? anchorX
+        : pinnedPos
+          ? pinnedPos.x
+          : pointerCssX;
+    const y =
+      typeof anchorY === "number"
+        ? anchorY
+        : pinnedPos
+          ? pinnedPos.y
+          : pointerCssY;
+    positionTooltip(x, y);
+  }
+  function hitTestLabel(cssX, cssY) {
+    let best = null;
+    let bestDist = Infinity;
+    for (let i = 0; i < activeLabels.length; i++) {
+      const lbl = activeLabels[i];
+      const dx = Math.abs(cssX - lbl.x);
+      const dy = Math.abs(cssY - (lbl.y - 4));
+      if (dx <= lbl.halfW + 12 && dy <= 16) {
+        const dist = dx + dy * 1.5;
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = lbl;
+        }
+      }
+    }
+    return best;
+  }
   function updateControls() {
     modeButtons.forEach(function (button) {
       button.setAttribute(
@@ -885,17 +1091,21 @@ export function initParticleHero(hero) {
       );
       pauseButton.title = paused ? "Play animation" : "Pause animation";
     }
+    renderInfo();
   }
   function go(next, manual = false) {
     if (!Number.isInteger(next) || next < 0 || next >= shapeBuilders.length)
       return;
     manuallySelected = manuallySelected || manual;
+    autoStart = clock;
     if (next !== cur) {
       prev = cur;
       cur = next;
       switchT = clock;
       cycleT = clock + 0.9;
-      autoStart = clock;
+      hoveredLabel = null;
+      pinnedLabel = null;
+      pinnedPos = null;
       if (paused) {
         V.fill(0);
         switchT = clock - 3;
@@ -932,36 +1142,111 @@ export function initParticleHero(hero) {
     if (previousTime === null) previousTime = now - 1000 / 60;
     const delta = now - previousTime;
     // Keep the original 60 Hz spring dynamics on high-refresh screens without skipping 60 Hz frames.
-    // Stay calmly on the selected scene until the visitor switches views.
     if (delta >= 14.5) {
-      clock += Math.min(delta, 50) / 1000;
+      const dt = Math.min(delta, 50) / 1000;
+      clock += dt;
       previousTime = now;
       draw(true, false);
+      if (hoveringCanvas || pinnedLabel) {
+        autoStart += dt;
+      } else if (!manuallySelected && clock - autoStart >= SCENE_DURATION) {
+        go((cur + 1) % shapeBuilders.length, false);
+      }
     }
     schedule();
   }
   modeButtons.forEach(function (button) {
     button.addEventListener("click", () =>
-      go(Number(button.dataset.particleMode), true),
+      go(Number(button.dataset.particleMode), false),
     );
   });
   pauseButton?.addEventListener("click", function () {
     paused = !paused;
-    if (!paused) reduce = false;
+    if (!paused) {
+      reduce = false;
+      autoStart = clock;
+    }
     stop();
     updateControls();
     schedule();
   });
+  infoClose?.addEventListener("click", function () {
+    pinnedLabel = null;
+    pinnedPos = null;
+    renderInfo();
+    if (paused) {
+      solid = true;
+      draw(false, false);
+    }
+  });
+  cv.addEventListener("pointerenter", function () {
+    hoveringCanvas = true;
+  });
   cv.addEventListener("pointermove", function (event) {
-    if (paused) return;
-    mx = (event.offsetX / cssW - 0.5) * 2;
-    my = (event.offsetY / cssH - 0.5) * 2;
+    hoveringCanvas = true;
+    pointerCssX = event.offsetX;
+    pointerCssY = event.offsetY;
+    if (!paused) {
+      mx = (pointerCssX / cssW - 0.5) * 2;
+      my = (pointerCssY / cssH - 0.5) * 2;
+    }
+    const hit = hitTestLabel(pointerCssX, pointerCssY);
+    const nextHover = hit ? hit.text : null;
+    cv.style.cursor = hit ? "pointer" : "crosshair";
+    const changed = nextHover !== hoveredLabel;
+    hoveredLabel = nextHover;
+    if (!pinnedLabel) {
+      if (hoveredLabel) renderInfo(pointerCssX, pointerCssY);
+      else if (changed) renderInfo();
+    }
+    if (changed && paused) {
+      solid = true;
+      draw(false, false);
+    }
   });
   cv.addEventListener("pointerleave", function () {
+    hoveringCanvas = false;
     mx = 0;
     my = 0;
+    cv.style.cursor = "crosshair";
+    if (hoveredLabel !== null) {
+      hoveredLabel = null;
+      if (!pinnedLabel) renderInfo();
+      if (paused) {
+        solid = true;
+        draw(false, false);
+      }
+    }
   });
-  cv.addEventListener("click", function () {
+  cv.addEventListener("click", function (event) {
+    pointerCssX = event.offsetX;
+    pointerCssY = event.offsetY;
+    const hit = hitTestLabel(pointerCssX, pointerCssY);
+    if (hit) {
+      if (pinnedLabel === hit.text) {
+        pinnedLabel = null;
+        pinnedPos = null;
+        renderInfo();
+      } else {
+        pinnedLabel = hit.text;
+        pinnedPos = { x: pointerCssX, y: pointerCssY };
+        renderInfo(pinnedPos.x, pinnedPos.y);
+      }
+      if (paused) {
+        solid = true;
+        draw(false, false);
+      }
+      return;
+    }
+    if (pinnedLabel !== null) {
+      pinnedLabel = null;
+      pinnedPos = null;
+      renderInfo();
+      if (paused) {
+        solid = true;
+        draw(false, false);
+      }
+    }
     if (!paused) cycleT = clock - 1.1;
   });
   document.addEventListener("visibilitychange", function () {

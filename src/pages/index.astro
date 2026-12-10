@@ -19,12 +19,10 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
       <div class="sim">
         <ParticleReceptor />
       </div>
-      <h1>
-        What shapes a <em>receptor’s</em> response?
-      </h1>
+      <h1>What shapes a receptor’s response?</h1>
       <p class="hero-lead">
-        At the University of Copenhagen, we study G protein-coupled receptors.
-        We map peptide–receptor pairs across species, measure the signals they
+        At the Hauser group, we study G protein-coupled receptors (GPCRs). We
+        map peptide–receptor pairs across species, measure the signals they
         trigger in cells, and investigate how genetic differences affect drug
         response.
       </p>
@@ -45,7 +43,11 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
 
   <section class="join-sheet dots y cut-top" id="join">
     <div class="wrap join-inner">
-      <h2>Work With Us</h2>
+      <h2>
+        <a class="section-title-link" href="/opportunities/">
+          Work with us
+        </a>
+      </h2>
       <ul class="join-list">
         {joinOptions.map(({ title, short, label, href, color }) => (
           <li class={color}>

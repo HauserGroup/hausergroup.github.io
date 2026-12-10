@@ -4,8 +4,9 @@
   and crisp cut-paper surfaces — keeping official KU Red (#901a1e) on the UCPH anchor.
 */
 :root {
-  /* Official KU anchor. */
+  /* Official institutional anchors. */
   --ku-red: #901a1e;
+  --cpdse-green: #3c5e3e;
 
   /* Four LEGO-inspired primary colors, pale p-tints for paper sheets, and t-tints for halftone fields. */
   --blue: #1e4fc2;
@@ -89,13 +90,6 @@ h3 {
 h1 {
   font-size: clamp(2.45rem, 4.7vw, 4.15rem);
   line-height: 1.02;
-}
-h1 em {
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings:
-    "SOFT" 65,
-    "WONK" 0;
 }
 h2 {
   font-size: clamp(1.95rem, 3.3vw, 2.95rem);
@@ -277,29 +271,39 @@ code {
   font-size: 16px;
 }
 
+section[id],
+.head[id] {
+  scroll-margin-top: 88px;
+}
+
 /* Header and footer. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
 .top {
   position: relative;
-  z-index: 6;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  padding-block: 18px;
+  gap: 20px;
+  padding-block: 12px;
 }
 .mark {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-family: var(--f-display);
-  font-weight: 600;
-  font-variation-settings:
-    "SOFT" 45,
-    "WONK" 0;
-  font-size: 21px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 .mark img {
   display: block;
@@ -311,11 +315,11 @@ code {
 .top-right {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 .top nav {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   font-size: 15px;
   font-weight: 500;
 }
@@ -356,13 +360,18 @@ code {
   text-decoration-thickness: 2.5px;
   text-underline-offset: 6px;
 }
-/* Official Negative White KU Mini-logo on KU Red brick button: balanced visual weight. */
+.header-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+/* Official Negative White KU Mini-logo on KU Red brick button & CPDSE logo on #3C5E3E brick button. */
+.cpdse-header-mark,
 .ku-header-mark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 13px 9px 14px;
-  background: var(--ku-red);
   color: var(--white);
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
@@ -372,13 +381,28 @@ code {
     transform 70ms ease-out,
     box-shadow 70ms ease-out;
 }
+.cpdse-header-mark {
+  padding: 9px 12px 9px 13px;
+  background: var(--cpdse-green);
+}
+.ku-header-mark {
+  padding: 9px 13px 9px 14px;
+  background: var(--ku-red);
+}
+.cpdse-header-mark:hover,
 .ku-header-mark:hover {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
+.cpdse-header-mark:active,
 .ku-header-mark:active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--ink);
+}
+.cpdse-header-mark img {
+  display: block;
+  height: 24px;
+  width: auto;
 }
 .ku-header-mark img {
   display: block;
@@ -394,15 +418,28 @@ code {
     color 120ms ease,
     transform 120ms ease;
 }
+.cpdse-header-mark:hover .ku-arr,
 .ku-header-mark:hover .ku-arr {
   opacity: 1;
   transform: translate(1px, -1px);
 }
-.ku-footer-mark .ku-arr {
+.footer-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.ku-footer-mark .ku-arr,
+.cpdse-footer-mark .ku-arr {
   color: var(--ink-2);
 }
 .ku-footer-mark:hover .ku-arr {
   color: var(--ku-red);
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+.cpdse-footer-mark:hover .ku-arr {
+  color: var(--cpdse-green);
   opacity: 1;
   transform: translate(1px, -1px);
 }
@@ -414,8 +451,9 @@ code {
   gap: 20px 32px;
   padding-block: 32px 44px;
 }
-/* Official horizontal KU seal in footer: full clear space on warm ground. */
-.ku-footer-mark {
+/* Official horizontal KU seal & CPDSE lockup in footer: full clear space on warm ground. */
+.ku-footer-mark,
+.cpdse-footer-mark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -424,12 +462,18 @@ code {
   flex-shrink: 0;
   transition: opacity 120ms ease;
 }
-.ku-footer-mark:hover {
+.ku-footer-mark:hover,
+.cpdse-footer-mark:hover {
   opacity: 0.88;
 }
 .ku-footer-mark img {
   display: block;
   height: 42px;
+  width: auto;
+}
+.cpdse-footer-mark img {
+  display: block;
+  height: 30px;
   width: auto;
 }
 .foot-right {
@@ -446,11 +490,11 @@ code {
 .foot-affil {
   color: var(--ink-2);
 }
-@media (max-width: 920px) {
+@media (max-width: 1140px) {
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 12px;
+    row-gap: 10px;
   }
   .top-right {
     display: contents;
@@ -461,6 +505,7 @@ code {
     flex-wrap: wrap;
     row-gap: 8px;
   }
+  .cpdse-header-mark,
   .ku-header-mark {
     padding: 6px 9px 6px 10px;
   }
@@ -468,12 +513,12 @@ code {
     align-items: flex-start;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .top {
-    column-gap: 12px;
+    column-gap: 10px;
   }
   .mark {
-    font-size: 18px;
+    font-size: 17px;
     gap: 8px;
   }
   .mark img {
@@ -483,11 +528,25 @@ code {
     gap: 8px 14px;
     font-size: 14px;
   }
+  .header-marks {
+    gap: 6px;
+  }
+  .cpdse-header-mark,
+  .ku-header-mark {
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  .cpdse-header-mark img {
+    height: 17px;
+  }
   .ku-header-mark img {
-    height: 19px;
+    height: 18px;
   }
   .ku-footer-mark img {
     height: 34px;
+  }
+  .cpdse-footer-mark img {
+    height: 24px;
   }
 }
 
@@ -673,7 +732,12 @@ code {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   font-family: var(--f-mono);
+  cursor: pointer;
 }
 .res b {
   width: 34px;
@@ -685,10 +749,39 @@ code {
   background: var(--white);
   font-weight: 500;
   font-size: 15px;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    background-color 120ms ease;
 }
 .res small {
   font-size: 9.5px;
   color: var(--ink-2);
+  transition: color 120ms ease;
+}
+.res:hover b,
+.res:focus-visible b {
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 3px 6px 0 var(--blue);
+  background: var(--blue-t);
+}
+.res:nth-child(even):hover b,
+.res:nth-child(even):focus-visible b {
+  transform: translateY(-7px) rotate(2deg);
+}
+.res:hover small,
+.res:focus-visible small {
+  color: var(--blue);
+  font-weight: 600;
+}
+.res:active b {
+  transform: translateY(-2px);
+  box-shadow: 1px 2px 0 var(--blue);
+}
+.res:hover + .res:not(.swap) b,
+.res:has(+ .res:hover):not(.swap) b {
+  transform: translateY(-3px);
+  box-shadow: 2px 4px 0 var(--blue);
 }
 .res.swap b {
   background: var(--red);
@@ -701,8 +794,22 @@ code {
   color: var(--red);
   font-weight: 600;
 }
+.res.swap:hover b,
+.res.swap:focus-visible b {
+  background: var(--red);
+  transform: translateY(-14px) rotate(9deg);
+  box-shadow: 4px 8px 0 rgb(217 45 28 / 0.32);
+}
+.res.swap:hover small,
+.res.swap:focus-visible small {
+  color: var(--red);
+}
+.res.swap:active b {
+  transform: translateY(-6px) rotate(5deg);
+  box-shadow: 2px 3px 0 rgb(217 45 28 / 0.32);
+}
 
-/* Software: two compact side-by-side cards with colored offset shadows. */
+/* Software: two compact side-by-side clickable cards with colored offset shadows. */
 .software {
   padding-block: 76px 24px;
 }
@@ -718,6 +825,14 @@ code {
   align-items: start;
   padding-top: 22px;
   border-top: 2px solid var(--ink);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-top-color 120ms ease;
+}
+.tool:hover,
+.tool:focus-visible {
+  border-top-color: var(--c);
 }
 .tool-icon {
   aspect-ratio: 1;
@@ -726,12 +841,27 @@ code {
   overflow: hidden;
   background: var(--white);
   border: 1.5px solid var(--ink);
+  transition:
+    transform 130ms ease-out,
+    box-shadow 130ms ease-out;
 }
 .tool-icon.b {
   box-shadow: 4px 4px 0 var(--blue);
 }
 .tool-icon.y {
   box-shadow: 4px 4px 0 var(--yellow);
+}
+.tool:hover .tool-icon,
+.tool:focus-visible .tool-icon {
+  transform: translate(-2px, -2px);
+}
+.tool:hover .tool-icon.b,
+.tool:focus-visible .tool-icon.b {
+  box-shadow: 6px 6px 0 var(--blue);
+}
+.tool:hover .tool-icon.y,
+.tool:focus-visible .tool-icon.y {
+  box-shadow: 6px 6px 0 var(--yellow);
 }
 .tool-icon img {
   width: 78%;
@@ -752,6 +882,28 @@ code {
 }
 .tool-text h3 {
   font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  transition: color 120ms ease;
+}
+.tool:hover .tool-text h3,
+.tool:focus-visible .tool-text h3 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+}
+.tool:hover .btn,
+.tool:focus-visible .btn {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+.tool:hover .btn.y,
+.tool:focus-visible .btn.y {
+  box-shadow: 4px 4px 0 var(--red);
+}
+.tool:active .btn {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
 }
 .tool-text p {
   color: var(--ink-2);
@@ -871,8 +1023,26 @@ code {
   html {
     scroll-behavior: auto;
   }
-  .btn {
+  .btn,
+  .res b,
+  .res small,
+  .tool,
+  .tool-icon,
+  .tool-text h3,
+  .section-title-link {
     transition: none;
+  }
+  .res:hover b,
+  .res:focus-visible b,
+  .res:hover + .res:not(.swap) b,
+  .res:has(+ .res:hover):not(.swap) b,
+  .tool:hover .tool-icon,
+  .tool:focus-visible .tool-icon {
+    transform: none;
+  }
+  .res.swap:hover b,
+  .res.swap:focus-visible b {
+    transform: translateY(-9px) rotate(7deg);
   }
 }
 
@@ -927,6 +1097,19 @@ code {
 .option address {
   max-width: 49ch;
   font-style: normal;
+}
+.section-title-link {
+  text-decoration: none;
+  color: inherit;
+  transition: color 120ms ease;
+}
+.section-title-link:hover,
+.section-title-link:focus-visible {
+  color: var(--accent, var(--blue));
+  text-decoration: underline;
+  text-decoration-color: var(--c, var(--blue));
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 .text-link {
   font-weight: 600;

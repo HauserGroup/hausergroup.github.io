@@ -1,0 +1,73 @@
+---
+import CategoryPage from "../../components/CategoryPage.astro";
+import { getNewsEntries } from "../../data/news";
+
+const items = await getNewsEntries();
+---
+
+<CategoryPage
+  title="News"
+  description="News, talks, poster prizes, grants, fellowships and highlights from the Hauser Group at the University of Copenhagen."
+  tone="y"
+>
+  <ul class="paper-list" role="list">
+    {items.map(({ entry }) => (
+      <li>
+        <a href={`/news/${entry.id}/`}>
+          <time class="paper-year" datetime={entry.data.date}>
+            {entry.data.displayDate}
+          </time>
+          <span>
+            <small>
+              {entry.data.category}
+              {entry.data.source ? ` · ${entry.data.source}` : ""}
+            </small>
+            <strong>{entry.data.title}</strong>
+            {entry.data.summary && (
+              <span class="news-summary">{entry.data.summary}</span>
+            )}
+            {entry.data.image && (
+              <img
+                class="news-thumb"
+                src={entry.data.image}
+                alt={entry.data.imageAlt ?? ""}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</CategoryPage>
+
+<style>
+  .paper-list a {
+    grid-template-columns: clamp(6ch, 11vw, 12ch) 1fr auto;
+  }
+  .news-summary {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .news-thumb {
+    display: block;
+    margin-top: 12px;
+    max-width: 340px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1.5px solid var(--ink);
+  }
+  @media (max-width: 700px) {
+    .paper-list a {
+      padding-inline: 0;
+      gap: 8px;
+      grid-template-columns: 40px 1fr auto;
+    }
+  }
+</style>

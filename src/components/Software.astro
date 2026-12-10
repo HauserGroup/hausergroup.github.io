@@ -3,9 +3,19 @@ const { standalone = false } = Astro.props;
 ---
 
 <section class="wrap software" id="software">
-  <div class="head">{standalone ? <h1>Software</h1> : <h2>Software</h2>}</div>
+  <div class="head">
+    {standalone ? (
+      <h1>Software</h1>
+    ) : (
+      <h2>
+        <a class="section-title-link" href="/software/">
+          Software
+        </a>
+      </h2>
+    )}
+  </div>
   <div class="tools">
-    <article class="tool">
+    <a class="tool b" href="https://hausergroup.org/curvebook/">
       <div class="tool-icon b">
         <img
           class="tool-logo-wide"
@@ -28,16 +38,16 @@ const { standalone = false } = Astro.props;
           <span>Rust</span>
           <span>alpha</span>
         </div>
-        <a class="btn" href="https://hausergroup.org/curvebook/">
+        <span class="btn">
           CurveBook{" "}
           <span class="arr" aria-hidden="true">
             ↗
           </span>
-        </a>
+        </span>
       </div>
-    </article>
+    </a>
 
-    <article class="tool">
+    <a class="tool y" href="https://hausergroup.org/scikit-opls/">
       <div class="tool-icon y">
         <img
           src="/software/scikit-opls.svg"
@@ -58,13 +68,13 @@ const { standalone = false } = Astro.props;
           <span>Python</span>
           <span>v0.2.0</span>
         </div>
-        <a class="btn y" href="https://hausergroup.org/scikit-opls/">
+        <span class="btn y">
           scikit-opls{" "}
           <span class="arr" aria-hidden="true">
             ↗
           </span>
-        </a>
+        </span>
       </div>
-    </article>
+    </a>
   </div>
 </section>
