@@ -362,11 +362,12 @@ section[id],
 }
 .header-marks {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   gap: 10px;
   flex-shrink: 0;
 }
-/* Official Negative White KU Mini-logo on KU Red brick button & CPDSE logo on #3C5E3E brick button. */
+/* GitHub badge, official Negative White KU Mini-logo on KU Red & CPDSE logo on #3C5E3E. */
+.github-header-mark,
 .cpdse-header-mark,
 .ku-header-mark {
   display: inline-flex;
@@ -381,6 +382,11 @@ section[id],
     transform 70ms ease-out,
     box-shadow 70ms ease-out;
 }
+.github-header-mark {
+  justify-content: center;
+  padding: 9px 11px;
+  background: var(--ink);
+}
 .cpdse-header-mark {
   padding: 9px 12px 9px 13px;
   background: var(--cpdse-green);
@@ -389,15 +395,23 @@ section[id],
   padding: 9px 13px 9px 14px;
   background: var(--ku-red);
 }
+.github-header-mark:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--blue);
+}
 .cpdse-header-mark:hover,
 .ku-header-mark:hover {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
+.github-header-mark:active,
 .cpdse-header-mark:active,
 .ku-header-mark:active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--ink);
+}
+.github-header-mark svg {
+  display: block;
 }
 .cpdse-header-mark img {
   display: block;
@@ -490,7 +504,7 @@ section[id],
 .foot-affil {
   color: var(--ink-2);
 }
-@media (max-width: 1140px) {
+@media (max-width: 1180px) {
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -505,6 +519,7 @@ section[id],
     flex-wrap: wrap;
     row-gap: 8px;
   }
+  .github-header-mark,
   .cpdse-header-mark,
   .ku-header-mark {
     padding: 6px 9px 6px 10px;
@@ -531,10 +546,15 @@ section[id],
   .header-marks {
     gap: 6px;
   }
+  .github-header-mark,
   .cpdse-header-mark,
   .ku-header-mark {
     padding: 5px 7px;
     gap: 6px;
+  }
+  .github-header-mark svg {
+    width: 17px;
+    height: 17px;
   }
   .cpdse-header-mark img {
     height: 17px;

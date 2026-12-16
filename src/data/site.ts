@@ -63,6 +63,8 @@ export const GROUP_PAGE =
 
 export const CPDSE_PAGE = "https://cpdse.dk/";
 
+export const GITHUB_ORG = "https://github.com/HauserGroup";
+
 export const researchLines = [
   {
     slug: "pharmacogenomics",
