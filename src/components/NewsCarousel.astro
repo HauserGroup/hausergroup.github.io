@@ -205,10 +205,10 @@ const items = await getNewsEntries();
 
 <style>
   .news-section {
-    padding-block: 76px 24px;
+    padding-block: 72px 24px;
   }
   .news-heading {
-    padding-bottom: 28px;
+    padding-bottom: 24px;
   }
   .carousel-controls {
     display: inline-flex;
@@ -221,29 +221,24 @@ const items = await getNewsEntries();
     place-items: center;
     padding: 0;
     background: var(--white);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    font: 600 13px/1 var(--f-mono);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    font: 500 13px/1 var(--f-mono);
     cursor: pointer;
     transition:
-      transform 70ms ease-out,
-      box-shadow 70ms ease-out,
+      border-color 120ms ease,
+      color 120ms ease,
       background-color 120ms ease;
   }
   .ctrl-btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--blue);
-    background: var(--blue-t);
-  }
-  .ctrl-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--ink);
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--surface-alt);
   }
   .news-track {
     list-style: none;
     margin: 0;
-    padding: 2px 6px 10px 2px;
+    padding: 2px 2px 6px;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - 48px) / 3);
@@ -265,20 +260,18 @@ const items = await getNewsEntries();
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1.5px solid var(--ink);
-    border-top: 5px solid var(--c);
-    box-shadow: 4px 4px 0 var(--c);
+    border: 1px solid var(--line);
     text-decoration: none;
     color: var(--ink);
     overflow: hidden;
     transition:
-      transform 90ms ease-out,
-      box-shadow 90ms ease-out;
+      border-color 120ms ease,
+      background-color 140ms ease;
   }
   .news-card:hover,
   .news-card:focus-visible {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--c);
+    border-color: rgb(20 20 22 / 0.16);
+    background: var(--t);
   }
   .news-card:hover h3,
   .news-card:focus-visible h3,
@@ -291,7 +284,7 @@ const items = await getNewsEntries();
     aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
-    border-bottom: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
   .news-body {
     display: flex;
@@ -310,30 +303,27 @@ const items = await getNewsEntries();
     color: var(--ink-2);
   }
   .news-tag {
-    padding: 4px 7px;
+    padding: 3px 7px;
     background: var(--t);
     color: var(--accent);
-    border: 1px solid var(--c);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font: 500 11px/1.25 var(--f-sans);
   }
   .news-body h3 {
-    font-family: var(--f-serif);
-    font-variation-settings: normal;
-    font-size: clamp(1.12rem, 1.45vw, 1.3rem);
-    font-weight: 500;
-    line-height: 1.26;
-    letter-spacing: -0.01em;
+    font-family: var(--f-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.015em;
     transition: color 120ms ease;
   }
   .news-summary {
     font-size: 14px;
-    line-height: 1.48;
+    line-height: 1.5;
     color: var(--ink-2);
   }
   .news-foot {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
     display: flex;
     align-items: baseline;
@@ -343,9 +333,15 @@ const items = await getNewsEntries();
     color: var(--ink-2);
   }
   .news-arrow {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1;
-    transition: color 120ms ease;
+    transition:
+      color 120ms ease,
+      transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .news-card:hover .news-arrow,
+  .news-card:focus-visible .news-arrow {
+    transform: translateX(3px);
   }
   @media (max-width: 980px) {
     .news-track {
@@ -354,7 +350,7 @@ const items = await getNewsEntries();
   }
   @media (max-width: 620px) {
     .news-section {
-      padding-block: 56px 16px;
+      padding-block: 52px 16px;
     }
     .news-track {
       grid-auto-columns: 86%;
@@ -366,8 +362,14 @@ const items = await getNewsEntries();
       scroll-behavior: auto;
     }
     .news-card,
-    .ctrl-btn {
+    .ctrl-btn,
+    .news-body h3,
+    .news-arrow {
       transition: none;
+    }
+    .news-card:hover .news-arrow,
+    .news-card:focus-visible .news-arrow {
+      transform: none;
     }
   }
 </style>

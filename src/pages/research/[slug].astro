@@ -41,7 +41,7 @@ const toneClass = line.color === "y" ? "g" : line.color;
     </a>
 
     <header class="research-hero">
-      <div class="illustration dots">
+      <div class="illustration">
         <ResearchIcon kind={line.icon} />
       </div>
       <div class="research-intro">
@@ -111,29 +111,31 @@ const toneClass = line.color === "y" ? "g" : line.color;
     padding-block: clamp(32px, 5vw, 68px) clamp(64px, 9vw, 112px);
   }
   .b {
-    --shade: var(--blue-p);
     --c: var(--blue);
+    --tint: var(--blue-t);
     --accent: var(--blue);
   }
   .g {
-    --shade: var(--green-p);
     --c: var(--green);
+    --tint: var(--green-t);
     --accent: var(--green);
   }
   .r {
-    --shade: var(--red-p);
     --c: var(--red);
+    --tint: var(--red-t);
     --accent: var(--red);
   }
   .back {
     font: 500 0.85rem/1.5 var(--f-mono);
-    text-underline-offset: 4px;
+    color: var(--ink-2);
+    text-decoration: none;
     transition: color 120ms ease;
   }
   .back:hover,
   .back:focus-visible {
     color: var(--accent);
-    text-decoration-color: var(--c);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .research-hero {
     display: grid;
@@ -142,31 +144,47 @@ const toneClass = line.color === "y" ? "g" : line.color;
     align-items: center;
     margin-top: 28px;
     padding-bottom: 36px;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
   .illustration {
     display: grid;
     place-items: center;
     width: 100%;
-    height: 200px;
+    height: 196px;
     overflow: hidden;
-    background: var(--shade);
-    border: 1.5px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--c);
+    background: var(--tint);
+    border: 1px solid rgb(20 20 22 / 0.08);
+  }
+  .illustration:hover :global(.icon-helix-tilt) {
+    transform: rotate(5deg);
+  }
+  .illustration:hover :global(.icon-variant-dot) {
+    transform: scale(1.28);
+  }
+  .illustration:hover :global(.icon-peptide) {
+    transform: translateY(15px);
+  }
+  .illustration:hover :global(.icon-peptide-key) {
+    transform: scale(1.18);
+  }
+  .illustration:hover :global(.icon-curve-a) {
+    transform: translateX(-7px);
+  }
+  .illustration:hover :global(.icon-curve-b) {
+    transform: translateX(6px);
   }
   .illustration :global(.research-icon) {
-    height: 144px;
+    height: 140px;
     width: auto;
-    filter: drop-shadow(3px 4px 0 rgb(23 23 26 / 0.14));
   }
   h1 {
-    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
-    line-height: 1.04;
+    font-size: clamp(2rem, 3.8vw, 3.15rem);
+    line-height: 1.08;
   }
   .lead {
     margin-top: 14px;
-    font-size: clamp(1.04rem, 1.4vw, 1.22rem);
-    line-height: 1.52;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.56;
     color: var(--ink-2);
     max-width: 56ch;
   }
@@ -181,17 +199,15 @@ const toneClass = line.color === "y" ? "g" : line.color;
     display: grid;
     gap: 16px;
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.68;
   }
   .focus-card {
     padding: 20px 22px;
-    background: var(--white);
-    border: 1.5px solid var(--ink);
-    border-top: 5px solid var(--c);
-    box-shadow: 4px 4px 0 var(--c);
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
   }
   .focus-card h2 {
-    font-size: 1.28rem;
+    font-size: 1.18rem;
     margin-bottom: 12px;
   }
   .focus-card ul {
@@ -201,10 +217,10 @@ const toneClass = line.color === "y" ? "g" : line.color;
     gap: 10px;
     color: var(--ink-2);
     font-size: 14.5px;
-    line-height: 1.52;
+    line-height: 1.55;
   }
   .research-papers h2 {
-    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
     margin-bottom: 16px;
   }
   .paper-year {
@@ -214,7 +230,7 @@ const toneClass = line.color === "y" ? "g" : line.color;
   .paper-authors {
     display: block;
     margin-top: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.48;
     color: var(--ink-2);
   }
@@ -223,7 +239,7 @@ const toneClass = line.color === "y" ? "g" : line.color;
     flex-wrap: wrap;
     gap: 14px 28px;
     padding-top: 24px;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--line);
   }
   @media (max-width: 860px) {
     .research-hero,

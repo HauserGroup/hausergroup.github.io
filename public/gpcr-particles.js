@@ -679,8 +679,8 @@ export function initParticleHero(hero) {
     projX = new Float32Array(N),
     projY = new Float32Array(N),
     projR = new Float32Array(N),
-    labelCol = "#17171a",
-    labelHaloCol = "#fbfbf9",
+    labelCol = "#141416",
+    labelHaloCol = "#ffffff",
     accentColors = {
       b: "#1e4fc2",
       r: "#d92d1c",
@@ -724,8 +724,8 @@ export function initParticleHero(hero) {
       solidCol[tone] = "rgb(" + rgb.join(",") + ")";
       sprites[tone] = makeSprite(rgb);
     });
-    labelCol = style.getPropertyValue("--ink").trim() || "#17171a";
-    labelHaloCol = style.getPropertyValue("--bg").trim() || "#fbfbf9";
+    labelCol = style.getPropertyValue("--ink").trim() || "#141416";
+    labelHaloCol = style.getPropertyValue("--bg").trim() || "#ffffff";
     accentColors = {
       b: style.getPropertyValue("--blue").trim() || "#1e4fc2",
       r: style.getPropertyValue("--red").trim() || "#d92d1c",
@@ -979,8 +979,7 @@ export function initParticleHero(hero) {
           return pl.text === activeText;
         });
         if (activeLbl) {
-          var meta = FEATURE_INFO[activeLbl.text];
-          var padX = 6 * DPR;
+          var padX = 7 * DPR;
           var padTop = 12 * DPR;
           var padBot = 5 * DPR;
           var tw = activeLbl.halfW * 2 - 16 * DPR;
@@ -988,14 +987,11 @@ export function initParticleHero(hero) {
           var boxY = activeLbl.y - padTop;
           var boxW = tw + padX * 2;
           var boxH = padTop + padBot;
-          var shadowOff = 2 * DPR;
           ctx.globalAlpha = 1;
-          ctx.fillStyle = accentColors[(meta && meta.tone) || "b"];
-          ctx.fillRect(boxX + shadowOff, boxY + shadowOff, boxW, boxH);
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(boxX, boxY, boxW, boxH);
-          ctx.strokeStyle = labelCol;
-          ctx.lineWidth = 1.5 * DPR;
+          ctx.strokeStyle = "#d4d4d8";
+          ctx.lineWidth = 1 * DPR;
           ctx.strokeRect(boxX, boxY, boxW, boxH);
           ctx.fillStyle = labelCol;
           ctx.fillText(activeLbl.text, activeLbl.x, activeLbl.y);

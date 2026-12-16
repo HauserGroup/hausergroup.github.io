@@ -156,49 +156,48 @@ function rolesForTitle(title: string): string[] {
   .people-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 6px;
   }
   .filter-btn {
-    padding: 7px 11px;
+    padding: 6px 11px;
     background: var(--white);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    font: 500 12px/1.15 var(--f-mono);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    font: 500 12.5px/1.2 var(--f-sans);
     cursor: pointer;
     transition:
-      transform 70ms ease-out,
-      box-shadow 70ms ease-out,
+      border-color 120ms ease,
       background-color 120ms ease,
       color 120ms ease;
   }
   .filter-btn:hover:not([aria-pressed="true"]) {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--ink);
+    border-color: var(--ink);
+    color: var(--ink);
     background: var(--surface-alt);
-  }
-  .filter-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--ink);
   }
   .filter-btn.k[aria-pressed="true"] {
     background: var(--ink);
+    border-color: var(--ink);
     color: var(--white);
   }
   .filter-btn.b[aria-pressed="true"] {
     background: var(--blue);
+    border-color: var(--blue);
     color: var(--white);
   }
   .filter-btn.r[aria-pressed="true"] {
     background: var(--red);
+    border-color: var(--red);
     color: var(--white);
   }
   .filter-btn.g[aria-pressed="true"] {
     background: var(--green);
+    border-color: var(--green);
     color: var(--white);
   }
   .filter-btn.y[aria-pressed="true"] {
     background: var(--yellow);
+    border-color: var(--yellow);
     color: var(--ink);
     font-weight: 600;
   }
@@ -244,7 +243,7 @@ function rolesForTitle(title: string): string[] {
   .person:nth-child(4n) {
     --tilt: 2.3deg;
   }
-  /* Each portrait sits on a slightly tilted cut-paper sheet in a solid primary color. */
+  /* Solid LEGO-colored backing sheets behind portraits. */
   .frame {
     position: relative;
     margin: 0 8px 8px 0;
@@ -253,9 +252,9 @@ function rolesForTitle(title: string): string[] {
     position: absolute;
     inset: 0;
     background: var(--sheet);
-    border: 1.5px solid var(--ink);
+    border: 1px solid rgb(20 20 22 / 0.14);
     transform: translate(7px, 7px) rotate(var(--tilt));
-    transition: transform 150ms ease-out;
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .person:hover .paper,
   .person:focus-visible .paper {
@@ -265,41 +264,30 @@ function rolesForTitle(title: string): string[] {
     position: relative;
     overflow: hidden;
     aspect-ratio: 1;
-    border: 1.5px solid var(--ink);
+    border: 1px solid rgb(20 20 22 / 0.16);
     background: var(--sheet);
   }
   .open-profile {
     display: grid;
     place-items: center;
     position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 26px;
-    height: 26px;
-    border-top: 1.5px solid var(--ink);
-    border-left: 1.5px solid var(--ink);
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
     background: var(--sheet);
-    color: var(--ink);
-    font: 15px/1 var(--f-mono);
+    color: var(--arrow-fg);
+    font: 14px/1 var(--f-mono);
     opacity: 0;
-    transition:
-      opacity 120ms ease,
-      background-color 120ms ease,
-      color 120ms ease;
+    transition: opacity 120ms ease;
   }
   .person:hover .name,
   .person:focus-visible .name {
     color: var(--hover-c);
-    text-decoration: underline;
-    text-decoration-color: var(--sheet);
-    text-decoration-thickness: 2.5px;
-    text-underline-offset: 3px;
   }
   .person:hover .open-profile,
   .person:focus-visible .open-profile {
     opacity: 1;
-    background: var(--sheet);
-    color: var(--arrow-fg);
   }
   @media (prefers-reduced-motion: reduce) {
     .filter-btn,

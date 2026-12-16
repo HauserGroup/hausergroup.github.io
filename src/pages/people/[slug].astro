@@ -89,15 +89,16 @@ const breadcrumbs = breadcrumbJsonLd(
 </Base>
 <style>
   .personal-papers {
-    margin-top: clamp(45px, 7vw, 90px);
+    margin-top: clamp(45px, 7vw, 80px);
   }
   .personal-papers h2 {
-    font-size: clamp(1.9rem, 4vw, 3.5rem);
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    margin-bottom: 14px;
   }
   .personal-papers ol {
     list-style: none;
     padding: 0;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--ink);
   }
   .personal-papers li a {
     gap: 16px;
@@ -105,50 +106,53 @@ const breadcrumbs = breadcrumbJsonLd(
   .personal-papers small {
     display: block;
     font: 500 0.78rem/1.5 var(--f-mono);
+    color: var(--ink-2);
     margin-bottom: 5px;
   }
   .personal-papers strong {
     font-weight: 500;
-    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
   }
   .profile {
-    padding-block: clamp(36px, 6vw, 88px) clamp(72px, 11vw, 140px);
+    padding-block: clamp(32px, 5vw, 72px) clamp(64px, 9vw, 112px);
   }
   .back,
   .role {
     font: 500 0.85rem/1.5 var(--f-mono);
+    color: var(--ink-2);
   }
   .back {
-    text-underline-offset: 4px;
+    text-decoration: none;
     transition: color 120ms ease;
   }
   .back:hover,
   .back:focus-visible {
     color: var(--accent);
-    text-decoration-color: var(--c);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .profile-grid {
     display: grid;
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.35fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 96px);
-    margin-top: 40px;
+    gap: clamp(32px, 5.5vw, 80px);
+    margin-top: 32px;
   }
   .portrait-frame {
-    border: 2px solid var(--ink);
-    box-shadow: 8px 8px 0 var(--c);
-    background: var(--t);
+    border: 1px solid rgb(20 20 22 / 0.14);
+    box-shadow: 7px 7px 0 var(--c);
+    background: var(--c);
   }
   h1 {
-    font-size: clamp(2.75rem, 6.4vw, 6.5rem);
-    line-height: 0.98;
-    margin: 12px 0 32px;
+    font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+    line-height: 1.04;
+    margin: 10px 0 28px;
   }
   ul {
     padding: 0;
     list-style: none;
     margin: 0;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1px solid var(--line);
   }
   li {
     border-bottom: 1px solid var(--line);

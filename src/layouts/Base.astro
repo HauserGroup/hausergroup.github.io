@@ -1,9 +1,6 @@
 ---
 // Fonts are self-hosted from npm (Fontsource) so visitors make no requests to
-// Google: Fraunces (with SOFT/WONK axes) for playful display headings,
-// KU's EB Garamond for publications/Greek coverage, Inter for body, IBM Plex Mono for data.
-import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/fraunces/full-italic.css";
+// Google: Inter for headings & body (KU web sans), EB Garamond for quotes, IBM Plex Mono for coordinates/dates.
 import "@fontsource-variable/eb-garamond";
 import "@fontsource-variable/eb-garamond/wght-italic.css";
 import "@fontsource-variable/inter";
@@ -103,8 +100,6 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     ))}
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="site-header">
       <div class="wrap top">
         <a class="mark" href="/">
