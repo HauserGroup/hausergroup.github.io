@@ -12,6 +12,7 @@ const roleOrder = {
   "Research Assistant / PhD Fellow": 2,
   "Master’s student": 3,
   "Former group member": 4,
+  "Former Master’s student": 5,
 } as const;
 
 interface Member {
@@ -139,6 +140,19 @@ const members: Member[] = [
     linkedin: "pablo-baceiredo-macho",
   },
   {
+    slug: "riddhish-thakare",
+    portrait: true,
+    name: "Riddhish Thakare",
+    familyName: "Thakare",
+    title: "PhD Fellow",
+    color: "r",
+    universityId: "riddhish-harshal-thakare",
+    scholar: "https://scholar.google.com/citations?user=Q9SmoTIAAAAJ&hl=en",
+    orcid: "https://orcid.org/0009-0002-7569-7087",
+    linkedin: "riddhish-thakare",
+    github: "riddhisht",
+  },
+  {
     slug: "luis-herfurth",
     portrait: true,
     linkedin: "luis-herfurth-3b698923a",
@@ -151,6 +165,15 @@ const members: Member[] = [
     email: "luis.herfurth@sund.ku.dk",
   },
   {
+    slug: "evi-potsi",
+    portrait: true,
+    name: "Evi Potsi",
+    familyName: "Potsi",
+    title: "Master’s student",
+    color: "g",
+    universityId: "paraskevi-potsi",
+  },
+  {
     slug: "david-reiner-link",
     orcid: "https://orcid.org/0000-0003-1514-2215",
     name: "David Reiner-Link",
@@ -161,6 +184,42 @@ const members: Member[] = [
     portrait: true,
     universityId: "david-reiner-link",
     linkedin: "david-reiner-link",
+  },
+  {
+    slug: "sara-angelucci",
+    name: "Sara Angelucci",
+    familyName: "Angelucci",
+    title: "Former Master’s student",
+    color: "b",
+    alumni: true,
+    universityId: "sara-angelucci",
+    orcid: "https://orcid.org/0009-0008-2287-5568",
+  },
+  {
+    slug: "joao-fiuza",
+    name: "João Fiuza",
+    familyName: "Fiuza",
+    title: "Former Master’s student",
+    color: "r",
+    alumni: true,
+  },
+  {
+    slug: "tereza-kubatova",
+    name: "Tereza Kubátová",
+    familyName: "Kubátová",
+    title: "Former Master’s student",
+    color: "g",
+    alumni: true,
+  },
+  {
+    slug: "javier-sanchez-lorente",
+    name: "Javier Sánchez Lorente",
+    familyName: "Sánchez Lorente",
+    title: "Former Master’s student",
+    color: "y",
+    alumni: true,
+    universityId: "javier-sanchez-lorente",
+    orcid: "https://orcid.org/0009-0006-2617-1571",
   },
 ];
 

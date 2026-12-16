@@ -28,7 +28,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     ...researchLines.map(
       (line) =>
-        `- **${line.title}:** ${line.text} [${line.link}](${line.href})`,
+        `- **${line.title}:** ${line.text} [Overview](${url(line.href)})`,
     ),
     "",
     "## Key pages",

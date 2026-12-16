@@ -22,7 +22,10 @@ const dateLabel = (value: string) =>
       <li>
         <a class="latest-paper" href={"https://doi.org/" + paper.doi}>
           <span class="latest-meta">
-            <span>{paper.journal}</span>
+            <span>
+              {paper.journal}
+              {paper.preprint ? " · Preprint" : ""}
+            </span>
             {paper.publishedOn && (
               <time datetime={paper.publishedOn}>
                 {dateLabel(paper.publishedOn)}

@@ -925,6 +925,9 @@ section[id],
 .people {
   padding-block: 80px 40px;
 }
+.people + .people {
+  padding-top: 28px;
+}
 .crew {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

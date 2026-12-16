@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getNewsEntries } from "../data/news";
 import { profiles } from "../data/profiles";
+import { researchLines } from "../data/site";
 
 const pageFiles = Object.keys(import.meta.glob("./**/*.astro"));
 
@@ -29,11 +30,12 @@ export const GET: APIRoute = async ({ site }) => {
     .map(fileToPath)
     .filter((p): p is string => p !== null);
   const peoplePaths = profiles.map((person) => `/people/${person.slug}/`);
+  const researchPaths = researchLines.map((line) => line.href);
   const newsEntries = await getNewsEntries();
   const newsPaths = newsEntries.map(({ entry }) => `/news/${entry.id}/`);
 
   const allPaths = Array.from(
-    new Set([...staticPaths, ...peoplePaths, ...newsPaths]),
+    new Set([...staticPaths, ...peoplePaths, ...researchPaths, ...newsPaths]),
   ).sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;
