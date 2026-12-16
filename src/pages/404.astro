@@ -8,22 +8,40 @@ import Base from "../layouts/Base.astro";
   noindex
 >
   <section class="wrap lost">
-    <div class="panel dots r">
+    <div class="lost-card">
+      <p class="lost-code">404</p>
       <h1>Page not found</h1>
-      <div class="win">
-        <div class="win-bar">
-          404.txt<span class="stripes"></span>
-        </div>
-        <div class="win-body">
-          There is nothing at this address. It may have moved, or the link may
-          have a typo.
-          <br />
-          <br />
-          <a class="btn" href="/">
-            Go to the homepage
-          </a>
-        </div>
-      </div>
+      <p class="lost-text">
+        There is nothing at this address. It may have moved, or the link may
+        have a typo.
+      </p>
+      <a class="btn" href="/">
+        Go to the homepage
+      </a>
     </div>
   </section>
 </Base>
+
+<style>
+  .lost {
+    padding-block: clamp(48px, 8vw, 96px);
+  }
+  .lost-card {
+    max-width: 52ch;
+    padding: 32px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .lost-code {
+    font: 600 13px/1 var(--f-mono);
+    color: var(--red);
+  }
+  .lost-text {
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+</style>

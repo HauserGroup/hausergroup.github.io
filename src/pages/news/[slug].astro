@@ -101,16 +101,18 @@ const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
   .back {
     display: inline-block;
     font: 500 0.85rem/1.5 var(--f-mono);
-    text-underline-offset: 4px;
+    color: var(--ink-2);
+    text-decoration: none;
     transition: color 120ms ease;
   }
   .back:hover,
   .back:focus-visible {
     color: var(--accent);
-    text-decoration-color: var(--c);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .article-head {
-    margin-top: 32px;
+    margin-top: 28px;
     max-width: 78ch;
   }
   .article-meta {
@@ -120,22 +122,20 @@ const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
     gap: 8px 14px;
     font: 500 12px/1.4 var(--f-mono);
     color: var(--ink-2);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .news-tag {
-    padding: 4px 8px;
+    padding: 3px 8px;
     background: var(--t);
     color: var(--accent);
-    border: 1px solid var(--c);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font: 500 11.5px/1.25 var(--f-sans);
   }
   h1 {
-    font-size: clamp(2rem, 4.4vw, 3.8rem);
-    line-height: 1.06;
+    font-size: clamp(1.95rem, 3.8vw, 3.2rem);
+    line-height: 1.08;
   }
   .article-figure {
-    margin: 32px 0 0;
+    margin: 28px 0 0;
     max-width: 72ch;
   }
   .article-figure img {
@@ -144,8 +144,7 @@ const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
     height: auto;
     max-height: 520px;
     object-fit: cover;
-    border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--c);
+    border: 1px solid var(--line);
   }
   .article-figure figcaption {
     margin-top: 10px;
@@ -153,11 +152,11 @@ const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
     color: var(--ink-2);
   }
   .article-body {
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 2px solid var(--ink);
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
     max-width: 65ch;
-    font-size: 16.5px;
+    font-size: 16px;
     line-height: 1.68;
   }
   .article-body :global(p + p),
@@ -202,13 +201,12 @@ const btnTone = color === "y" ? "y" : color === "r" ? "r" : undefined;
     max-width: 100%;
     height: auto;
     margin: 22px 0;
-    border: 1.5px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--c);
+    border: 1px solid var(--line);
   }
   .article-body :global(blockquote) {
     margin: 20px 0;
     padding: 4px 0 4px 18px;
-    border-left: 3px solid var(--c);
+    border-left: 2px solid var(--line);
     color: var(--ink-2);
     font-family: var(--f-serif);
     font-size: 1.2rem;
