@@ -8,8 +8,9 @@ const siteOrigin = Astro.site ?? new URL("https://hausergroup.org");
 
 <Base
   title="People · Hauser Group"
-  description="Meet the group leader, postdocs, PhD fellows and students of the Hauser Group in Pharmacoinformatics at the University of Copenhagen."
+  description="Meet the group leader, postdocs, PhD fellows, students and alumni of the Hauser Group in Pharmacoinformatics at the University of Copenhagen."
   jsonLd={breadcrumbJsonLd([{ name: "People", path: "/people/" }], siteOrigin)}
 >
   <PeopleSection standalone />
+  <PeopleSection alumni />
 </Base>

@@ -29,7 +29,10 @@ fails on unformatted files or failed SEO checks, so run both before you push.
 - `src/data/site.ts` — research scales, statement and ways to join.
 - `src/data/profiles.ts` — people, roles, portraits and external profile links.
 - `src/data/publications.ts` — curated publications with DOIs.
-- `src/data/news.ts` — group news, talks, poster prizes, grants and highlights (shown in the homepage carousel and `/news/`).
+- `src/content/news/` — group news as Markdown files (one file per story; see
+  `_TEMPLATE.md` for frontmatter fields).
+- `src/data/news.ts` — helper to load and sort `src/content/news/*.md` for the
+  homepage carousel, `/news/`, and `/news/<slug>/`.
 - `src/data/structuredData.ts` — Schema.org JSON-LD builders.
 - `src/layouts/Base.astro` — page head, metadata, header and footer.
 - `src/styles/site.css` — colors, type and components.

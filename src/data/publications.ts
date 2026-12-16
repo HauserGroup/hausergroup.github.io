@@ -39,6 +39,19 @@ export const publicationSections: PublicationSection[] = [
         credit: "Alexander Hauser · corresponding author",
       },
       {
+        year: "2026",
+        journal: "ChemRxiv",
+        title:
+          "ModernMolBERT: A Compact SELFIES Encoder for Molecular Representation Learning",
+        doi: "10.26434/chemrxiv.15004974/v1",
+        publishedOn: "2026-06-19",
+        preprint: true,
+        memberSlugs: ["jakob-madsen", "sara-angelucci", "alexander-hauser"],
+        authors: "Madsen JS, Angelucci S, Porterfield CL, Liu X & Hauser AS.",
+        credit:
+          "Jakob Sture Madsen, Sara Angelucci (alumna) & Alexander Hauser · corresponding author",
+      },
+      {
         year: "2025",
         journal: "Briefings in Bioinformatics",
         title:
@@ -193,10 +206,15 @@ export const publicationSections: PublicationSection[] = [
           "Global glucagon-like peptide-2 receptor activation linked to increased obesity risk in the UK Biobank",
         doi: "10.1016/j.metabol.2025.156489",
         publishedOn: "2026-01-08",
-        memberSlugs: ["jakob-madsen", "alexander-hauser"],
+        memberSlugs: [
+          "jakob-madsen",
+          "javier-sanchez-lorente",
+          "alexander-hauser",
+        ],
         authors:
           "Gerlach PA, Gadgaard S, Madsen JS, Lindquist P, Lorente JS, Faas F, Gabe MBN, Rosenkilde MM & Hauser AS.",
-        credit: "Jakob Sture Madsen & Alexander Hauser",
+        credit:
+          "Jakob Sture Madsen, Javier Sánchez Lorente (alumnus) & Alexander Hauser",
       },
       {
         year: "2026",
@@ -209,6 +227,17 @@ export const publicationSections: PublicationSection[] = [
         authors: "Cabeza de Vaca I, Trapkov B, Shen L et al.",
         credit: "Alexander Hauser",
         note: "Published online 9 December 2025; cited as Nature Communications 17, 129 (2026).",
+      },
+      {
+        year: "2025",
+        journal: "Science Advances",
+        title:
+          "Membrane curvature association of amphipathic helix 8 drives constitutive endocytosis of GPCRs",
+        doi: "10.1126/sciadv.adv1499",
+        publishedOn: "2025-08-13",
+        memberSlugs: ["alexander-hauser"],
+        authors: "Schmidt JH, Herlo R, Rombach J et al.",
+        credit: "Alexander Hauser",
       },
       {
         year: "2025",
@@ -234,14 +263,25 @@ export const publicationSections: PublicationSection[] = [
       },
       {
         year: "2025",
+        journal: "Science Advances",
+        title:
+          "The sodium leak channel NALCN is regulated by neuronal SNARE complex proteins",
+        doi: "10.1126/sciadv.ads6004",
+        publishedOn: "2025-03-14",
+        memberSlugs: ["alexander-hauser"],
+        authors: "Usher S, Toulmé E, Florea R et al.",
+        credit: "Alexander Hauser",
+      },
+      {
+        year: "2025",
         journal: "Nature Reviews Drug Discovery",
         title: "GPCR drug discovery: new agents, targets and indications",
         doi: "10.1038/s41573-025-01139-y",
         publishedOn: "2025-03-03",
-        memberSlugs: ["alexander-hauser"],
+        memberSlugs: ["javier-sanchez-lorente", "alexander-hauser"],
         authors:
           "Sánchez Lorente J, Sokolov AV, Ferguson G, Schiöth HB, Hauser AS & Gloriam DE.",
-        credit: "Alexander Hauser",
+        credit: "Javier Sánchez Lorente (alumnus) & Alexander Hauser",
       },
       {
         year: "2024",
@@ -333,12 +373,10 @@ export const publications = publicationSections.flatMap(
   (section) => section.papers,
 );
 
-// Sort the curated recent selection by verified first-online publication date.
-// The homepage lists journal papers. Preprints are labelled in the archive.
+// Sort the curated recent selection (including preprints) by verified first-online publication date.
 export const latestPapers = publicationSections
   .filter((section) => section.id !== "landmarks")
   .flatMap((section) => section.papers)
-  .filter((paper) => !paper.preprint)
   .sort((a, b) =>
     (b.publishedOn ?? b.year).localeCompare(a.publishedOn ?? a.year),
   )

@@ -150,10 +150,7 @@ const additionalPapers: MemberPaper[] = [
 ];
 
 export function recentPapersFor(slug: string) {
-  return [
-    ...publications.filter((paper) => !paper.preprint),
-    ...additionalPapers,
-  ]
+  return [...publications, ...additionalPapers]
     .filter((paper) => paper.memberSlugs.includes(slug))
     .sort((a, b) =>
       (b.publishedOn ?? b.year).localeCompare(a.publishedOn ?? a.year),

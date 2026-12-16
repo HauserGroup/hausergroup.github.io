@@ -74,6 +74,7 @@ const breadcrumbs = breadcrumbJsonLd(
                 <span>
                   <small>
                     {paper.year} · {paper.journal}
+                    {"preprint" in paper && paper.preprint ? " · Preprint" : ""}
                   </small>
                   <strong>{paper.title}</strong>
                 </span>

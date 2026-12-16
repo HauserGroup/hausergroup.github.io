@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
+import { getNewsEntries } from "../data/news";
 import { profiles } from "../data/profiles";
+import { researchLines } from "../data/site";
 
 const pageFiles = Object.keys(import.meta.glob("./**/*.astro"));
 
@@ -21,21 +23,24 @@ function escapeXml(value: string): string {
     .replaceAll("'", "&apos;");
 }
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL("https://hausergroup.org");
 
   const staticPaths = pageFiles
     .map(fileToPath)
     .filter((p): p is string => p !== null);
   const peoplePaths = profiles.map((person) => `/people/${person.slug}/`);
+  const researchPaths = researchLines.map((line) => line.href);
+  const newsEntries = await getNewsEntries();
+  const newsPaths = newsEntries.map(({ entry }) => `/news/${entry.id}/`);
 
-  const allPaths = Array.from(new Set([...staticPaths, ...peoplePaths])).sort(
-    (a, b) => {
-      if (a === "/") return -1;
-      if (b === "/") return 1;
-      return a.localeCompare(b);
-    },
-  );
+  const allPaths = Array.from(
+    new Set([...staticPaths, ...peoplePaths, ...researchPaths, ...newsPaths]),
+  ).sort((a, b) => {
+    if (a === "/") return -1;
+    if (b === "/") return 1;
+    return a.localeCompare(b);
+  });
 
   const urls = allPaths
     .map(

@@ -199,3 +199,29 @@ export function publicationsJsonLd(
     },
   };
 }
+
+export function newsArticleJsonLd(
+  article: {
+    slug: string;
+    title: string;
+    date: string;
+    description: string;
+    image?: string;
+    externalUrl?: string;
+  },
+  site: URL,
+): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    datePublished: article.date,
+    description: article.description,
+    url: new URL(`/news/${article.slug}/`, site).href,
+    publisher: { "@id": new URL("/#organization", site).href },
+    ...(article.image
+      ? { image: new URL(article.image, site).href }
+      : undefined),
+    ...(article.externalUrl ? { sameAs: article.externalUrl } : undefined),
+  };
+}
